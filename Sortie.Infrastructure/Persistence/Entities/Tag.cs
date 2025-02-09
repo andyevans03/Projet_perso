@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Sortie.Infrastructure.Persistence.Entities;
+
+public partial class Tag
+{
+    public int Id { get; set; }
+
+    public string Titre { get; set; } = null!;
+
+    public virtual ICollection<Sortie> IdSorties { get; set; } = new List<Sortie>();
+}

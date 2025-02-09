@@ -1,0 +1,27 @@
+﻿using AutoMapper;
+using Sortie.Domain.Models;
+using Sortie.Infrastructure.Persistence.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.ConstrainedExecution;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Sortie.Infrastructure.Mapping
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+
+            CreateMap<Utilisateur, UtilisateurDto>()
+                .ReverseMap();
+
+            CreateMap<Sortie.Infrastructure.Persistence.Entities.Sortie, SortieDto>()
+                .ForMember(s => s.Participants, opt => opt.MapFrom(src => src.Participations.Select(p => p.IdUtilisateurNavigation).ToList()))
+                .ReverseMap();
+
+        }
+    }
+}

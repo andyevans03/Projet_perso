@@ -1,0 +1,28 @@
+﻿using Sortie.Application.Contracts;
+using Sortie.Domain.Entities;
+using Sortie.Domain.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Sortie.Application
+{
+    public class SortieService : ISortieService
+    {
+        private readonly ISortieRepository SortieRepository;
+
+        public SortieService(ISortieRepository SortieRepository)
+        {
+            this.SortieRepository = SortieRepository;
+        }
+
+        public async Task<IEnumerable<SortieDto>> GetAll()
+        {
+
+            return await this.SortieRepository.GetAllAsync();
+        }
+
+    }
+}
