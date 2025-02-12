@@ -33,6 +33,7 @@ namespace Sortie.Infrastructure
             services.AddScoped<ISignalementSortieRepository, SignalementSortieRepository>();
             services.AddScoped<ICommentaireRepository, CommentaireRepository>();
             services.AddScoped<INoterSortieRepository, NoterSortieRepository>();
+            services.AddScoped<ISignalementCommentaireRepository, SignalementCommentaireRepository>();
 
             return services;
         }
