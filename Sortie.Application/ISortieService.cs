@@ -12,5 +12,8 @@ namespace Sortie.Application
     {
         Task<IEnumerable<SortieDto>> GetAll();
 
+        Task<SortieDto> GetById(int id);
+
+
     }
 }

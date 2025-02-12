@@ -24,8 +24,14 @@ namespace Sortie.Infrastructure
                 options.UseSqlServer(configuration.GetConnectionString("OrderingConnectionString")));
 
             services.AddScoped(typeof(IAsyncRepository<>), typeof(RepositoryBase<>));
-            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IUtilisateurRepository, UtilisateurRepository>();
             services.AddScoped<ISortieRepository, SortieRepository>();
+            services.AddScoped<ICategorieRepository, CategorieRepository>();
+            services.AddScoped<ITagRepository, TagRepository>();
+            services.AddScoped<IParticipationRepository, ParticipationRepository>();
+            services.AddScoped<ISortieFavoriteRepository, SortieFavoriteRepository>();
+            services.AddScoped<ISignalementSortieRepository, SignalementSortieRepository>();
+            services.AddScoped<ICommentaireRepository, CommentaireRepository>();
 
             return services;
         }

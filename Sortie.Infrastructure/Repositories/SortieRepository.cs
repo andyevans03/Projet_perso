@@ -32,5 +32,11 @@ namespace Sortie.Infrastructure.Repositories
 
             return sortieDtoList;
         }
+
+        public async Task<SortieDto> GetById(int id)
+        {
+            var sortie = await _dbContext.Sorties.Include(s => s.Participations).ThenInclude(u => u.IdUtilisateurNavigation).FirstOrDefaultAsync(x => x.Id == id);
+            return _mapper.Map<SortieDto>(sortie);
+        }
     }
 }

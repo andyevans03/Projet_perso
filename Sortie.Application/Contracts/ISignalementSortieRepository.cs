@@ -1,0 +1,14 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Sortie.Domain.Entities;
+using Sortie.Domain.Models;
+
+namespace Sortie.Application.Contracts
+{
+    public interface ISignalementSortieRepository : IAsyncRepository<SignalementSortieDto>
+    {
+        Task<IEnumerable<SignalementSortieDto>> GetAllAsync();
+    }
+}

@@ -19,7 +19,7 @@ namespace Sortie.API.Controllers
             this.Configuration = configuration;
         }
 
-        // GET: api/<UserController>
+        // GET: api/<SortieController>
         [HttpGet]
         [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
         public async Task<ActionResult<IList<SortieDto>>> GetAll()
@@ -27,5 +27,21 @@ namespace Sortie.API.Controllers
             var list = await this.SortieService.GetAll();
             return Ok(list);
         }
+
+
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(SortieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<SortieDto>> GetById(int id)
+        {
+            var sortie = await this.SortieService.GetById(id);
+            if (sortie == null)
+            {
+                return NotFound();
+            }
+            return Ok(sortie);
+        }
+
+        
     }
 }

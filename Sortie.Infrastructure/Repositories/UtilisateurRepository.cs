@@ -1,0 +1,56 @@
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using Sortie.Application.Contracts;
+using Sortie.Domain.Entities;
+using Sortie.Domain.Models;
+using Sortie.Infrastructure.Persistence.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Sortie.Infrastructure.Repositories
+{
+    public class UtilisateurRepository : RepositoryBase<UtilisateurDto>, IUtilisateurRepository
+    {
+        private readonly IMapper _mapper;
+
+        public UtilisateurRepository(M1i2425DbContext dbContext, IMapper mapper) : base(dbContext)
+        {
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetAllAsync()
+        {
+            var UtilisateurList = await _dbContext.Utilisateurs.ToListAsync();
+
+            var UtilisateurEntityList = _mapper.Map<List<UtilisateurDto>>(UtilisateurList);
+
+            return UtilisateurEntityList;
+        }
+
+        public async Task<UtilisateurDto> GetById(int id)
+        {
+            var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
+            return _mapper.Map<UtilisateurDto>(Utilisateur);
+        }
+        
+        public async Task<UtilisateurDto> GetByEmail(string email)
+        {
+            var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Email == email);
+            return _mapper.Map<UtilisateurDto>(Utilisateur);
+        }
+
+        //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
+        //{
+        //    //var Utilisateur = await _dbContext.Utilisateurs
+        //    //    //.Include(u => u.IdRoleNavigation)
+        //    //    //.Include(u => u.IdDepartementNavigation)
+        //    //    .FirstOrDefaultAsync(u => u.Email == login.Email && u.Password == login.Password);
+
+        //    //return _mapper.Map<UtilisateurDto>(Utilisateur);
+        //}
+
+    }
+}

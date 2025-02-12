@@ -22,6 +22,22 @@ namespace Sortie.Infrastructure.Mapping
                 .ForMember(s => s.Participants, opt => opt.MapFrom(src => src.Participations.Select(p => p.IdUtilisateurNavigation).ToList()))
                 .ReverseMap();
 
+            CreateMap<Categorie, CategorieDto>()
+                .ReverseMap();
+
+            CreateMap<Tag, TagDto>()
+                .ReverseMap();
+
+            CreateMap<Participation, ParticipationDto>()
+                .ReverseMap();
+
+            CreateMap<SortieFavorite, SortieFavoriteDto>()
+                .ReverseMap();
+
+            CreateMap<SignalementSortie, SignalementSortieDto>();
+            
+            CreateMap<Commentaire, CommentaireDto>()
+                .ReverseMap();
         }
     }
 }

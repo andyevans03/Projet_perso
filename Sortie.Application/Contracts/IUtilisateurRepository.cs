@@ -1,0 +1,17 @@
+﻿using Sortie.Domain.Entities;
+using Sortie.Domain.Models;
+
+namespace Sortie.Application.Contracts
+{
+    public interface IUtilisateurRepository : IAsyncRepository<UtilisateurDto>
+    {
+        Task<IEnumerable<UtilisateurDto>> GetAllAsync();
+
+        Task<UtilisateurDto> GetById(int id);
+
+
+        Task<UtilisateurDto> GetByEmail(string email);
+
+        //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
+    }
+}

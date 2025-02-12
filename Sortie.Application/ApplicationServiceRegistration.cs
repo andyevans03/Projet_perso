@@ -6,9 +6,21 @@ namespace Sortie.Application
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
-            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IUtilisateurService, UtilisateurService>();
 
             services.AddScoped<ISortieService, SortieService>();
+
+            services.AddScoped<ICategorieService, CategorieService>();
+
+            services.AddScoped<ITagService, TagService>();
+
+            services.AddScoped<IParticipationService, ParticipationService>();
+
+            services.AddScoped<ICommentaireService, CommentaireService>();
+            
+            services.AddScoped<ISortieFavoriteService, SortieFavoriteService>();
+
+            services.AddScoped<ISignalementSortieService, SignalementSortieService>();
 
             return services;
         }

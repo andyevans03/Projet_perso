@@ -1,0 +1,24 @@
+using System;
+using Sortie.Domain.Common;
+
+namespace Sortie.Domain.Models
+{
+    public class CommentaireDto : BaseDto
+    {
+        public int Id { get; set; }
+
+        public string Contenu { get; set; } = null!;
+
+        public DateTime? DateCreation { get; set; }
+
+        public int IdUtilisateur { get; set; }
+
+        public int IdSortie { get; set; }
+
+        public string? NomUtilisateur { get; set; }
+
+        public string? NomSortie { get; set; }
+
+        public int NombreSignalements { get; set; }
+    }
+}

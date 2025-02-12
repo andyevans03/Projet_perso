@@ -12,5 +12,8 @@ namespace Sortie.Application.Contracts
     {
         Task<IEnumerable<SortieDto>> GetAllAsync();
 
+        Task<SortieDto> GetById(int id);
+
+
     }
 }

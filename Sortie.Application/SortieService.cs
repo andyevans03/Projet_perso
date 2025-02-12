@@ -24,5 +24,10 @@ namespace Sortie.Application
             return await this.SortieRepository.GetAllAsync();
         }
 
+        public async Task<SortieDto> GetById(int id)
+        {
+            return await this.SortieRepository.GetById(id);
+        }
+
     }
 }

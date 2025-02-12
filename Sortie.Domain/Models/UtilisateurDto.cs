@@ -11,7 +11,7 @@ namespace Sortie.Domain.Models
 {
     public class UtilisateurDto : BaseDto
     {
-        public int IdUtilisateur { get; set; }
+        public int Id { get; set; }
 
         public string Nom { get; set; } = null!;
 

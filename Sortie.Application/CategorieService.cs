@@ -1,0 +1,33 @@
+using Sortie.Application.Contracts;
+using Sortie.Domain.Entities;
+using Sortie.Domain.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Sortie.Application
+{
+    public class CategorieService : ICategorieService
+    {
+        private readonly ICategorieRepository CategorieRepository;
+
+        public CategorieService(ICategorieRepository CategorieRepository)
+        {
+            this.CategorieRepository = CategorieRepository;
+        }
+
+        public async Task<IEnumerable<CategorieDto>> GetAll()
+        {
+
+            return await this.CategorieRepository.GetAllAsync();
+        }
+
+
+        //public async Task<CategorieDto> AuthenticateCategorie(LoginEntity login)
+        //{
+        //    //return await this.CategorieRepository.AuthenticateCategorie(login);
+        //}
+    }
+}

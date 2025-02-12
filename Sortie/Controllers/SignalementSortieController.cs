@@ -1,0 +1,33 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Sortie.Application;
+using Sortie.Domain.Entities;
+using Sortie.Domain.Models;
+using System.Net;
+
+namespace Sortie.API.Controllers
+
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class SignalementSortieController : ControllerBase
+    {
+        private readonly ISignalementSortieService SignalementSortieService;
+        private readonly IConfiguration Configuration;
+
+        public SignalementSortieController(ISignalementSortieService SignalementSortieService, IConfiguration configuration)
+        {
+            this.SignalementSortieService = SignalementSortieService;
+            this.Configuration = configuration;
+        }
+
+        // GET: api/<SignalementSortieController>
+        [HttpGet]
+        [ProducesResponseType(typeof(IEnumerable<SignalementSortieDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IList<SignalementSortieDto>>> GetAll()
+        {
+            var list = await this.SignalementSortieService.GetAll();
+            return Ok(list);
+        }
+
+    }
+}
