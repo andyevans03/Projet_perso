@@ -22,6 +22,7 @@ namespace Sortie.Application
 
             services.AddScoped<ISignalementSortieService, SignalementSortieService>();
 
+            services.AddScoped<INoterSortieService, NoterSortieService>();
             return services;
         }
     }

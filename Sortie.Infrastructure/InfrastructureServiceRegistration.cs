@@ -32,6 +32,7 @@ namespace Sortie.Infrastructure
             services.AddScoped<ISortieFavoriteRepository, SortieFavoriteRepository>();
             services.AddScoped<ISignalementSortieRepository, SignalementSortieRepository>();
             services.AddScoped<ICommentaireRepository, CommentaireRepository>();
+            services.AddScoped<INoterSortieRepository, NoterSortieRepository>();
 
             return services;
         }
