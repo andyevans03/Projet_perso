@@ -40,6 +40,12 @@ namespace Sortie.Infrastructure.Mapping
             
             CreateMap<Commentaire, CommentaireDto>()
                 .ReverseMap();
+
+            CreateMap<NoterSortie, NoterSortieDto>()
+                .ReverseMap();
+
+            CreateMap<SignalementCommentaire, SignalementCommentaireDto>()
+                .ReverseMap();
         }
     }
 }
