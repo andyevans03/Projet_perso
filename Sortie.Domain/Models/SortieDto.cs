@@ -55,5 +55,7 @@ namespace Sortie.Domain.Models
 
         public virtual ICollection<UtilisateurDto> Participants { get; set; } = new List<UtilisateurDto>();
 
+        public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
+
     }
 }

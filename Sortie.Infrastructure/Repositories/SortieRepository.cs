@@ -25,6 +25,8 @@ namespace Sortie.Infrastructure.Repositories
         {
             var sortieList = await _dbContext.Sorties
                 .Include(s => s.Participations)
+                .Include(s => s.Commentaires)
+
                 .ThenInclude(u => u.IdUtilisateurNavigation)
                 .ToListAsync();
 
