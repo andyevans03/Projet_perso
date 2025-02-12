@@ -21,8 +21,9 @@ namespace Sortie.Infrastructure.Mapping
             CreateMap<Sortie.Infrastructure.Persistence.Entities.Sortie, SortieDto>()
                 .ForMember(s => s.Participants, opt => opt.MapFrom(src => src.Participations.Select(p => p.IdUtilisateurNavigation).ToList()))
                 .ForMember(s => s.Commentaires, opt => opt.MapFrom(src => src.Commentaires))
+                .ForMember(s => s.Tags, opt => opt.MapFrom(src => src.IdTags))
                 .ReverseMap();
-
+                
             CreateMap<Categorie, CategorieDto>()
                 .ReverseMap();
 

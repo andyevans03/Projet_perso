@@ -25,9 +25,10 @@ namespace Sortie.Infrastructure.Repositories
         {
             var sortieList = await _dbContext.Sorties
                 .Include(s => s.Participations)
-                .Include(s => s.Commentaires)
-
                 .ThenInclude(u => u.IdUtilisateurNavigation)
+                .Include(s => s.Commentaires)
+                .Include(s => s.IdTags)
+
                 .ToListAsync();
 
             var sortieDtoList = _mapper.Map<List<SortieDto>>(sortieList);

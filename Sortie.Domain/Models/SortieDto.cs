@@ -1,4 +1,5 @@
 ﻿using Sortie.Domain.Common;
+using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -56,6 +57,7 @@ namespace Sortie.Domain.Models
         public virtual ICollection<UtilisateurDto> Participants { get; set; } = new List<UtilisateurDto>();
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
+        public virtual ICollection<TagDto> Tags { get; set; } = new List<TagDto>();
 
     }
 }
