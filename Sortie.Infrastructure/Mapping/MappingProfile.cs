@@ -31,6 +31,8 @@ namespace Sortie.Infrastructure.Mapping
                 .ReverseMap();
 
             CreateMap<Participation, ParticipationDto>()
+                .ForMember(p => p.Utilisateur, opt => opt.MapFrom(src => src.IdUtilisateurNavigation))
+                .ForMember(p => p.Sortie, opt => opt.MapFrom(src => src.IdSortieNavigation))
                 .ReverseMap();
 
             CreateMap<SortieFavorite, SortieFavoriteDto>()

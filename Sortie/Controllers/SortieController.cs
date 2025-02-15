@@ -42,6 +42,24 @@ namespace Sortie.API.Controllers
             return Ok(sortie);
         }
 
+
+        // Retourner toutes les réservations sur une sortie
+        // GET: api/<SortieController>/{id}/reservation
+        [HttpGet("{id}/reservation")]
+        [ProducesResponseType(typeof(IEnumerable<ParticipationDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<IList<ParticipationDto>>> GetReservations(int id)
+        {
+            var list = await this.SortieService.GetReservations(id);
+
+            if (list == null || !list.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(list);
+        }
+
         
     }
 }

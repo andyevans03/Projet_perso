@@ -41,5 +41,18 @@ namespace Sortie.Infrastructure.Repositories
             var sortie = await _dbContext.Sorties.Include(s => s.Participations).ThenInclude(u => u.IdUtilisateurNavigation).FirstOrDefaultAsync(x => x.Id == id);
             return _mapper.Map<SortieDto>(sortie);
         }
+
+        public async Task<IEnumerable<ParticipationDto>> GetReservations(int id)
+        {
+            var participationsList = await _dbContext.Participations
+                .Where(x => x.IdSortie == id)
+                .Include(p => p.IdUtilisateurNavigation)
+                .Include(p => p.IdSortieNavigation)
+                .ToListAsync();
+
+            var participationDtoList = _mapper.Map<List<ParticipationDto>>(participationsList);
+
+            return participationDtoList;
+        }
     }
 }

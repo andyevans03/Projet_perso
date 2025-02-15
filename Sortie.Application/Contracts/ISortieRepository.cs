@@ -1,5 +1,6 @@
 ﻿using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
+using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,7 @@ namespace Sortie.Application.Contracts
 
         Task<SortieDto> GetById(int id);
 
+        Task<IEnumerable<ParticipationDto>> GetReservations(int id);
 
     }
 }

@@ -29,5 +29,11 @@ namespace Sortie.Application
             return await this.SortieRepository.GetById(id);
         }
 
+        public async Task<IEnumerable<ParticipationDto>> GetReservations(int id)
+        {
+
+            return await this.SortieRepository.GetReservations(id);
+        }
+
     }
 }
