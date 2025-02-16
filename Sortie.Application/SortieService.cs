@@ -33,5 +33,11 @@ namespace Sortie.Application
         {
             return await this.SortieRepository.GetSortiesByFiltres(filtres);
         }
+        public async Task<IEnumerable<ParticipationDto>> GetReservations(int id)
+        {
+
+            return await this.SortieRepository.GetReservations(id);
+        }
+
     }
 }

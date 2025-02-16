@@ -101,6 +101,19 @@ namespace Sortie.Infrastructure.Repositories
             var sortieDtoList = query.ToList();
 
             return sortieDtoList;
+
+        }
+        public async Task<IEnumerable<ParticipationDto>> GetReservations(int id)
+        {
+            var participationsList = await _dbContext.Participations
+                .Where(x => x.IdSortie == id)
+                .Include(p => p.IdUtilisateurNavigation)
+                .Include(p => p.IdSortieNavigation)
+                .ToListAsync();
+
+            var participationDtoList = _mapper.Map<List<ParticipationDto>>(participationsList);
+
+            return participationDtoList;
         }
     }
 }
