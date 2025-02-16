@@ -59,7 +59,7 @@ public partial class Sortie
 
     public virtual ICollection<SortieFavorite> SortieFavorites { get; set; } = new List<SortieFavorite>();
 
-    public virtual ICollection<Categorie> IdCategories { get; set; } = new List<Categorie>();
+    public virtual ICollection<Categorie> Categories { get; set; } = new List<Categorie>();
 
-    public virtual ICollection<Tag> IdTags { get; set; } = new List<Tag>();
+    public virtual ICollection<Tag> Tags { get; set; } = new List<Tag>();
 }

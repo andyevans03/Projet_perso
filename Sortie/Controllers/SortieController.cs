@@ -42,6 +42,14 @@ namespace Sortie.API.Controllers
             return Ok(sortie);
         }
 
+        [HttpGet("search")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IList<SortieDto>>> GetSortiesByFiltres([FromQuery]FiltreSortie filtres)
+        {
+            var list = await this.SortieService.GetSortiesByFiltres(filtres);
+            return Ok(list);
+        }
+
         
     }
 }

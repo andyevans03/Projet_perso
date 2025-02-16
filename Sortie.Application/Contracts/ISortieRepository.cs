@@ -14,6 +14,7 @@ namespace Sortie.Application.Contracts
 
         Task<SortieDto> GetById(int id);
 
+       Task<IList<SortieDto>> GetSortiesByFiltres(FiltreSortie filtres);
 
     }
 }

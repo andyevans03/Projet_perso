@@ -29,5 +29,9 @@ namespace Sortie.Application
             return await this.SortieRepository.GetById(id);
         }
 
+        public async Task<IList<SortieDto>> GetSortiesByFiltres(FiltreSortie filtres)
+        {
+            return await this.SortieRepository.GetSortiesByFiltres(filtres);
+        }
     }
 }
