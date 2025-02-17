@@ -58,6 +58,7 @@ namespace Sortie.Domain.Models
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
         public virtual ICollection<TagDto> Tags { get; set; } = new List<TagDto>();
+        public virtual ICollection<CategorieDto> Categories { get; set; } = new List<CategorieDto>();
 
     }
 }

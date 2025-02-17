@@ -52,7 +52,7 @@ public partial class M1i2425DbContext : DbContext
                 .HasMaxLength(50)
                 .HasColumnName("titre");
 
-            entity.HasMany(d => d.IdSorties).WithMany(p => p.IdCategories)
+            entity.HasMany(d => d.IdSorties).WithMany(p => p.Categories)
                 .UsingEntity<Dictionary<string, object>>(
                     "SortieCategorie",
                     r => r.HasOne<Sortie>().WithMany()
@@ -263,7 +263,7 @@ public partial class M1i2425DbContext : DbContext
                 .HasMaxLength(255)
                 .HasColumnName("titre");
 
-            entity.HasMany(d => d.IdTags).WithMany(p => p.IdSorties)
+            entity.HasMany(d => d.Tags).WithMany(p => p.IdSorties)
                 .UsingEntity<Dictionary<string, object>>(
                     "SortieTag",
                     r => r.HasOne<Tag>().WithMany()
