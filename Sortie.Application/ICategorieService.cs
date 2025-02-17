@@ -11,6 +11,7 @@ namespace Sortie.Application
     public interface ICategorieService
     {
         Task<IEnumerable<CategorieDto>> GetAll();
+        Task<CategorieDto?> GetById(int id);
 
     }
 }

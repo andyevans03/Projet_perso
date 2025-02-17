@@ -30,5 +30,14 @@ namespace Sortie.Infrastructure.Repositories
             return CategorieEntityList;
         }
 
+
+        public async Task<CategorieDto?> GetByIdAsync(int id)
+        {
+            var categorie = await _dbContext.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            return categorie != null ? _mapper.Map<CategorieDto>(categorie) : null;
+        }
+
+        
+
     }
 }
