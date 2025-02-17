@@ -1,11 +1,13 @@
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
+using Sortie.Infrastructure.Persistence.Entities;
 using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+
 
 namespace Sortie.Application
 {
@@ -22,6 +24,11 @@ namespace Sortie.Application
         {
 
             return await this.CategorieRepository.GetAllAsync();
+        }
+
+        public async Task<CategorieDto?> GetById(int id)
+        {
+            return await this.CategorieRepository.GetByIdAsync(id);
         }
 
 

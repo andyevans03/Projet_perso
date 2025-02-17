@@ -27,5 +27,22 @@ namespace Sortie.API.Controllers
             var list = await this.CategorieService.GetAll();
             return Ok(list);
         }
+
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<CategorieDto>> GetById(int id)
+        {
+            var categorie = await this.CategorieService.GetById(id);
+            if (categorie == null)
+            {
+                return NotFound(); // Retourne un 404 si la catégorie n'existe pas
+            }
+            return Ok(categorie);
+        }
+
+        
+
+
     }
 }
