@@ -44,4 +44,6 @@ public partial class Utilisateur
     public virtual ICollection<SignalementSortie> SignalementSorties { get; set; } = new List<SignalementSortie>();
 
     public virtual ICollection<SortieFavorite> SortieFavorites { get; set; } = new List<SortieFavorite>();
+
+    public virtual ICollection<Sortie> Sorties { get; set; } = new List<Sortie>();
 }

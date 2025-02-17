@@ -16,6 +16,12 @@ namespace Sortie.Infrastructure.Mapping
         {
 
             CreateMap<Utilisateur, UtilisateurDto>()
+                .ForMember(s => s.Commentaires, opt => opt.MapFrom(src => src.Commentaires))
+                .ForMember(s => s.Notations, opt => opt.MapFrom(src => src.NoterSorties))
+                .ForMember(s => s.Participations, opt => opt.MapFrom(src => src.Participations.Select(p => p.IdSortie)))
+                .ForMember(s => s.SignalementCommentaires, opt => opt.MapFrom(src => src.SignalementCommentaires))
+                .ForMember(s => s.SignalementSorties, opt => opt.MapFrom(src => src.SignalementSorties))
+                .ForMember(s => s.SortieFavorites, opt => opt.MapFrom(src => src.SortieFavorites))
                 .ReverseMap();
 
             CreateMap<Sortie.Infrastructure.Persistence.Entities.Sortie, SortieDto>()

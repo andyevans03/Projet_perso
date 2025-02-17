@@ -49,7 +49,11 @@ public partial class Sortie
 
     public string StatutSortie { get; set; } = null!;
 
+    public int IdUtilisateur { get; set; }
+
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
+
+    public virtual Utilisateur IdUtilisateurNavigation { get; set; } = null!;
 
     public virtual ICollection<NoterSortie> NoterSorties { get; set; } = new List<NoterSortie>();
 

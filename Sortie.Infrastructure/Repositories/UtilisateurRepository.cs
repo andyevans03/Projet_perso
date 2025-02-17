@@ -23,7 +23,14 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<IEnumerable<UtilisateurDto>> GetAllAsync()
         {
-            var UtilisateurList = await _dbContext.Utilisateurs.ToListAsync();
+            var UtilisateurList = await _dbContext.Utilisateurs
+                .Include(u => u.Participations)
+                .Include(u => u.Commentaires)
+                .Include(u => u.NoterSorties)
+                .Include(u => u.SignalementSorties)
+                .Include(u => u.SignalementCommentaires)
+                .Include(u => u.SortieFavorites)
+                .ToListAsync();
 
             var UtilisateurEntityList = _mapper.Map<List<UtilisateurDto>>(UtilisateurList);
 

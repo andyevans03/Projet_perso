@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Common;
+using Sortie.Infrastructure.Persistence.Entities;
 
 
 
@@ -39,6 +40,17 @@ namespace Sortie.Domain.Models
 
         public string StatutUtilisateur { get; set; } = null!;
 
+        public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
+
+        public virtual ICollection<NoterSortieDto> Notations { get; set; } = new List<NoterSortieDto>();
+
+        public virtual ICollection<int> Participations { get; set; } = new List<int>();
+
+        public virtual ICollection<SignalementCommentaireDto> SignalementCommentaires { get; set; } = new List<SignalementCommentaireDto>();
+
+        public virtual ICollection<SignalementSortieDto> SignalementSorties { get; set; } = new List<SignalementSortieDto>();
+
+        public virtual ICollection<SortieFavoriteDto> SortieFavorites { get; set; } = new List<SortieFavoriteDto>();
 
     }
 }

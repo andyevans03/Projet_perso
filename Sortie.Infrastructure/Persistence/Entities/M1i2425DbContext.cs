@@ -226,6 +226,7 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.GooglePlaceId)
                 .HasMaxLength(255)
                 .HasColumnName("googlePlaceId");
+            entity.Property(e => e.IdUtilisateur).HasColumnName("idUtilisateur");
             entity.Property(e => e.Image1)
                 .HasMaxLength(2083)
                 .HasColumnName("image1");
@@ -262,6 +263,11 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.Titre)
                 .HasMaxLength(255)
                 .HasColumnName("titre");
+
+            entity.HasOne(d => d.IdUtilisateurNavigation).WithMany(p => p.Sorties)
+                .HasForeignKey(d => d.IdUtilisateur)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Sortie_Utilisateur");
 
             entity.HasMany(d => d.Tags).WithMany(p => p.IdSorties)
                 .UsingEntity<Dictionary<string, object>>(
