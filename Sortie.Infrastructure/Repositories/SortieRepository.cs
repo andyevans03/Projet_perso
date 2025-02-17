@@ -79,11 +79,13 @@ namespace Sortie.Infrastructure.Repositories
             if (filtres.NbrParticipant.HasValue)
             {
                 // TODO: Ajouter le filtrage sur le nombre de participants
+                query = query.Where(p => p.NbrParticipant == filtres.NbrParticipant);
             }
 
             if (filtres.Date.HasValue)
             {
                 // TODO: Ajouter le filtrage sur la date
+                
             }
 
             if (filtres.IdCategories != null && filtres.IdCategories.Any())
