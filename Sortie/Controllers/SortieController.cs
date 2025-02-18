@@ -11,11 +11,13 @@ namespace Sortie.API.Controllers
     public class SortieController : ControllerBase
     {
         private readonly ISortieService SortieService;
+        private readonly IParticipationService ParticipationService;
         private readonly IConfiguration Configuration;
 
-        public SortieController(ISortieService sortieService, IConfiguration configuration)
+        public SortieController(ISortieService sortieService, IParticipationService ParticipationService, IConfiguration configuration)
         {
             this.SortieService = sortieService;
+            this.ParticipationService = ParticipationService;
             this.Configuration = configuration;
         }
 
@@ -68,6 +70,21 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
-        
+       [HttpPost("{idSortie}/reserver/{idUtilisateur}")]
+       [ProducesResponseType(typeof(ParticipationDto), (int)HttpStatusCode.Created)]
+       [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+       public async Task<ActionResult<ParticipationDto>> ReserverSortie(int idSortie, int idUtilisateur)
+       {
+           var participation = await ParticipationService.ReserverSortie(idSortie, idUtilisateur);
+
+           if (participation == null)
+           {
+               return BadRequest("Impossible d'effectuer la réservation.");
+           }
+
+           return CreatedAtAction(nameof(ReserverSortie), new { id = participation.IdSortie }, participation);
+       }
+
+
     }
 }

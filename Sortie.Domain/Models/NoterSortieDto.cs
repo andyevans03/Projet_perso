@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Sortie.Domain.Common;
 
-namespace Sortie.Infrastructure.Persistence.Entities;
+namespace Sortie.Domain.Models;
 
 public partial class NoterSortieDto : BaseDto
 {

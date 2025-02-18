@@ -1,6 +1,5 @@
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 
 namespace Sortie.Application.Contracts
 {
@@ -8,5 +7,6 @@ namespace Sortie.Application.Contracts
     {
         Task<IEnumerable<ParticipationDto>> GetAllAsync();
 
+        public Task<ParticipationDto> AddParticipation(ParticipationDto participationDto);
     }
 }
