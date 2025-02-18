@@ -16,6 +16,9 @@ namespace Sortie.Application
 
         Task<SortieFavoriteDto> Create(SortieFavoriteDto s);
 
+        Task<bool> Delete(int idUtilisateur, int idSortie);
+
+
 
 
         // Task<SortieFavoriteDto> GetById(int id);

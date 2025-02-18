@@ -34,5 +34,10 @@ namespace Sortie.Application
 
             return await this.SortieFavoriteRepository.Create(s);
         }
+
+        public async Task<bool> Delete(int idUtilisateur, int idSortie)
+        {
+            return await this.SortieFavoriteRepository.Delete(idUtilisateur, idSortie);
+        }
     }
 }
