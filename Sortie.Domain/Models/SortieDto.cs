@@ -52,7 +52,8 @@ namespace Sortie.Domain.Models
 
         public string StatutSortie { get; set; } = null!;
 
-        public int IdUtilisateur { get; set; }
+        public virtual UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
+
         public virtual ICollection<UtilisateurDto> Participants { get; set; } = new List<UtilisateurDto>();
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();

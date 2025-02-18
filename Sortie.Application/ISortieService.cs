@@ -16,6 +16,8 @@ namespace Sortie.Application
 
         Task<IList<SortieDto>> GetSortiesByFiltres(FiltreSortie filtres);
 
+        Task<IEnumerable<UtilisateurDto>> GetParticipants(int sortieId);
+
 
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
 
