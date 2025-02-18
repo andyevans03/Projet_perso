@@ -47,6 +47,9 @@ namespace Sortie.Infrastructure.Mapping
                 .ReverseMap();
 
             CreateMap<SignalementSortie, SignalementSortieDto>();
+
+            CreateMap<SortieFavorite, SortieFavoriteDto>()
+                .ReverseMap();
             
             CreateMap<Commentaire, CommentaireDto>()
                 .ReverseMap();
