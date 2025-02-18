@@ -44,5 +44,22 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
+         // Créer une nouvelle sortie favorite
+        // POST: api/<SortieFavoriteController>
+        [HttpPost]
+        [ProducesResponseType(typeof(SortieFavoriteDto), (int)HttpStatusCode.Created)]
+        public async Task<ActionResult<SortieFavoriteDto>> Create([FromBody] SortieFavoriteDto sortieFavoriteDto)
+        {
+            if (sortieFavoriteDto == null)
+            {
+                return BadRequest("Donnees Invalide");
+            }
+
+            var createdSortieFavorite = await this.SortieFavoriteService.Create(sortieFavoriteDto);
+
+            return CreatedAtAction(nameof(GetAllById), new { id = createdSortieFavorite.IdSortie}, createdSortieFavorite);
+        }
+
+
     }
 }

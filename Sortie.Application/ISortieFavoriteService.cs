@@ -15,6 +15,9 @@ namespace Sortie.Application
 
         Task<IEnumerable<SortieFavoriteDto>> GetAllById(int id);
 
+        Task<SortieFavoriteDto> Create(SortieFavoriteDto s);
+
+
 
         // Task<SortieFavoriteDto> GetById(int id);
 

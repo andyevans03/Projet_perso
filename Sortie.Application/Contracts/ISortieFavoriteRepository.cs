@@ -10,6 +10,9 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<SortieFavoriteDto>> GetAllById(int id);
 
+        Task<SortieFavoriteDto> Create(SortieFavoriteDto s);
+
+
 
         // Task<SortieFavoriteDto> GetById(int id);
 

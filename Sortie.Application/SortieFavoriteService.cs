@@ -29,5 +29,11 @@ namespace Sortie.Application
         {
             return await this.SortieFavoriteRepository.GetAllById(id);
         }
+
+        public async Task<SortieFavoriteDto> Create(SortieFavoriteDto s)
+        {
+
+            return await this.SortieFavoriteRepository.Create(s);
+        }
     }
 }
