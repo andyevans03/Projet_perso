@@ -95,11 +95,11 @@ namespace Sortie.API.Controllers
 
             if (result)
             {
-                return NoContent(); // Retourne 204 No Content si la suppression est réussie
+                return Ok(new { message = "La participation a été supprimée avec succès." });
             }
             else
             {
-                return BadRequest("La réservation n'a pas pu être supprimée."); // Retourne 400 Bad Request si la suppression échoue
+                return BadRequest("La réservation n'a pas pu être supprimée.");
             }
         }
 

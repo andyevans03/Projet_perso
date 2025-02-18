@@ -120,7 +120,8 @@ namespace Sortie.Infrastructure.Repositories
         public async Task<bool> DeleteReservation(int idUtilisateur, int idSortie)
         {
             var participation = await _dbContext.Participations
-                .FirstOrDefaultAsync(p => p.IdUtilisateur == idUtilisateur && p.IdSortie == idSortie);
+                .Where(p => p.IdUtilisateur == idUtilisateur && p.IdSortie == idSortie)
+                .FirstOrDefaultAsync();
 
             if (participation == null)
                 return false;
