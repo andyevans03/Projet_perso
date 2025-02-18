@@ -41,45 +41,6 @@ namespace Sortie.API.Controllers
             return Ok(categorie);
         }
 
-        [HttpDelete("{id}")]
-        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> DeleteCategorie(int id)
-        {
-            var categorie = await this.CategorieService.DeleteCategorie(id);
-            if (!categorie)
-            {
-                return NotFound();
-            }
-            return Ok(categorie);
-        }
-
-        [HttpPost]
-        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> CreateCategorie([FromQuery]String titre)
-        {
-            var categorie = await this.CategorieService.CreateCategorie(titre);
-            if (!categorie)
-            {
-                return NotFound();
-            }
-            return Ok(categorie);
-        }
-
-        [HttpPut("{id}")]
-        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> ModifyCategorie([FromQuery]String titre, int id)
-        {
-            var categorie = await this.CategorieService.ModifyCategorie(titre, id);
-            if (!categorie)
-            {
-                return NotFound();
-            }
-            return Ok(categorie);
-        }
-
         [HttpPost]
         [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]
@@ -87,7 +48,7 @@ namespace Sortie.API.Controllers
         {
             if (categorieDto == null || string.IsNullOrWhiteSpace(categorieDto.Titre))
             {
-                return BadRequest("Données invalides.");
+                return BadRequest("Donnï¿½es invalides.");
             }
 
             var createdCategorie = await this.CategorieService.CreateAsync(categorieDto);
@@ -103,10 +64,10 @@ namespace Sortie.API.Controllers
         {
             if (categorieDto == null || string.IsNullOrWhiteSpace(categorieDto.Titre))
             {
-                return BadRequest("Données invalides.");
+                return BadRequest("Donnï¿½es invalides.");
             }
 
-            //// Vérification des droits d’accès (Admin uniquement)
+            //// Vï¿½rification des droits dï¿½accï¿½s (Admin uniquement)
             //var userRole = User.FindFirst("role")?.Value;
             //if (userRole != "Admin")
             //{
@@ -116,7 +77,7 @@ namespace Sortie.API.Controllers
             var updatedCategorie = await this.CategorieService.Update(id, categorieDto);
             if (updatedCategorie == null)
             {
-                return NotFound($"Catégorie avec ID {id} non trouvée.");
+                return NotFound($"Catï¿½gorie avec ID {id} non trouvï¿½e.");
             }
 
             return Ok(updatedCategorie);
@@ -128,7 +89,7 @@ namespace Sortie.API.Controllers
         [ProducesResponseType((int)HttpStatusCode.Forbidden)]
         public async Task<IActionResult> Delete(int id)
         {
-            //// Vérification des droits d’accès (Admin uniquement)
+            //// Vï¿½rification des droits dï¿½accï¿½s (Admin uniquement)
             //var userRole = User.FindFirst("role")?.Value;
             //if (userRole != "Admin")
             //{
@@ -138,7 +99,7 @@ namespace Sortie.API.Controllers
             var success = await this.CategorieService.DeleteAsync(id);
             if (!success)
             {
-                return NotFound($"Catégorie avec ID {id} non trouvée.");
+                return NotFound($"Catï¿½gorie avec ID {id} non trouvï¿½e.");
             }
 
             return NoContent();
