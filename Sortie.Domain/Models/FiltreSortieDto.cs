@@ -10,7 +10,7 @@ namespace Sortie.Domain.Models
     public class FiltreSortie
     {
         public string? Nom { get; set; }
-         
+
         public string? Lieu { get; set; }
 
         public int? PrixMinimum { get; set; }
@@ -19,6 +19,13 @@ namespace Sortie.Domain.Models
         public int? NbrParticipant { get; set; }
 
         public DateTime? Date { get; set; }
+        public bool AujourdHui { get; set; }
+        public bool Demain { get; set; }
+        public bool CetteSemaine { get; set; }
+        public bool CeWeekend { get; set; }
+
+        public bool? Gratuit { get; set; }
+
 
         public virtual ICollection<int>? IdCategories { get; set; } = new List<int>();
         public virtual ICollection<int>? IdTags { get; set; } = new List<int>();
