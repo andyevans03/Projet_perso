@@ -18,6 +18,7 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<UtilisateurDto>> GetParticipantsBySortieId(int sortieId);
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
+        Task<bool> DeleteReservation(int idUtilisateur, int idSortie);
 
     }
 }
