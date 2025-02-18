@@ -1,4 +1,6 @@
 using Sortie.Application.Contracts;
+using Sortie.Domain.Entities;
+// using Sortie.Infrastructure.Persistence.Entities;
 using Sortie.Domain.Models;
 
 
