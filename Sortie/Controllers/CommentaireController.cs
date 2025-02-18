@@ -32,5 +32,56 @@ namespace Sortie.API.Controllers
             var list = await this.CommentaireService.GetAll();
             return Ok(list);
         }
+
+        [HttpPost]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult> CreateCommentaire(CommentaireDto commentaire)
+        {
+                if (commentaire == null || string.IsNullOrWhiteSpace(commentaire.Contenu))
+                {
+                    return BadRequest("Le commentaire est invalide.");
+                }
+
+                var query = await this.CommentaireService.CreateCommentaire(commentaire);
+                if (query == null)
+                {
+                    return NotFound();
+                }
+                return Ok();
+        }
+
+        [HttpPut("{id}")]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<CategorieDto>> ModifyCommentaire(int id, String contenu)
+        {
+                if (contenu == null || string.IsNullOrWhiteSpace(contenu))
+                {
+                    return BadRequest("Le commentaire est invalide.");
+                }
+
+                var query = await this.CommentaireService.ModifyCommentaire(id, contenu);
+                if (query == null)
+                {
+                    return NotFound();
+                }
+                return Ok();
+        }
+
+        [HttpDelete("{id}")]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<CategorieDto>> DeleteCommentaire(int id)
+        {
+                var query = await this.CommentaireService.DeleteCommentaire(id);
+                if (!query)
+                {
+                    return NotFound();
+                }
+                return Ok();
+        }
+
+        
     }
 }

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 
@@ -6,6 +7,10 @@ namespace Sortie.Application.Contracts
     public interface ICommentaireRepository : IAsyncRepository<CommentaireDto>
     {
         Task<IEnumerable<CommentaireDto>> GetAllAsync();
+
+        Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire);
+        Task<CommentaireDto> ModifyCommentaire(int id, String contenu);
+        Task<bool> DeleteCommentaire(int id);
 
     }
 }

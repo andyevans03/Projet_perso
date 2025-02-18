@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
@@ -32,5 +33,61 @@ namespace Sortie.Infrastructure.Repositories
             return CommentaireEntityList;
         }
 
+        public async Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire)
+        {
+                var nouveauCommentaire = new Commentaire
+                {
+                    Contenu = commentaire.Contenu,
+                    DateCreation = DateTime.UtcNow,
+                    IdUtilisateur = commentaire.IdUtilisateur,
+                    IdSortie = commentaire.IdSortie,
+                };
+
+                _dbContext.Commentaires.Add(nouveauCommentaire);
+                await _dbContext.SaveChangesAsync();
+
+                return new CommentaireDto
+                {
+                    Id = commentaire.Id,
+                    Contenu = commentaire.Contenu,
+                    DateCreation = commentaire.DateCreation,
+                    IdUtilisateur = commentaire.IdUtilisateur,
+                    IdSortie = commentaire.IdSortie
+                };
+        }
+
+        public async Task<CommentaireDto> ModifyCommentaire(int id, string contenu)
+        {
+                var commentaire = await _dbContext.Commentaires.FindAsync(id);
+                if (commentaire == null)
+                {
+                    return null;
+                }
+
+                commentaire.Contenu = contenu;
+                await _dbContext.SaveChangesAsync();
+
+                return new CommentaireDto
+                {
+                    Id = commentaire.Id,
+                    Contenu = commentaire.Contenu,
+                    DateCreation = commentaire.DateCreation,
+                    IdUtilisateur = commentaire.IdUtilisateur,
+                    IdSortie = commentaire.IdSortie
+                };
+        }
+
+        public async Task<bool> DeleteCommentaire(int id)
+        {
+            var commentaire = await _dbContext.Commentaires.FindAsync(id);
+            if (commentaire == null)
+            {
+                return false;
+            }
+
+            _dbContext.Commentaires.Remove(commentaire);
+            await _dbContext.SaveChangesAsync();
+            return true; 
+        }
     }
 }

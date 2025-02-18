@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using System;
@@ -11,6 +12,10 @@ namespace Sortie.Application
     public interface ICommentaireService
     {
         Task<IEnumerable<CommentaireDto>> GetAll();
+
+        Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire);
+        Task<CommentaireDto> ModifyCommentaire(int id, String contenu);
+        Task<bool> DeleteCommentaire(int id);
 
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Sortie.Domain.Models;
 
 namespace Sortie.Infrastructure.Persistence.Entities;
 

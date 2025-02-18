@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
@@ -21,6 +22,21 @@ namespace Sortie.Application
         public async Task<IEnumerable<CommentaireDto>> GetAll()
         {
             return await this.CommentaireRepository.GetAllAsync();
+        }
+
+        public Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire)
+        {
+            return this.CommentaireRepository.CreateCommentaire(commentaire);
+        }
+
+        public Task<bool> DeleteCommentaire(int id)
+        {
+            return this.CommentaireRepository.DeleteCommentaire(id);
+        }
+
+        public Task<CommentaireDto> ModifyCommentaire(int id, string contenu)
+        {
+            return this.CommentaireRepository.ModifyCommentaire(id, contenu);
         }
     }
 }
