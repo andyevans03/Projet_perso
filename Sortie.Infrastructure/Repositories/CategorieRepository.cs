@@ -37,41 +37,57 @@ namespace Sortie.Infrastructure.Repositories
             return categorie != null ? _mapper.Map<CategorieDto>(categorie) : null;
         }
 
-        public async Task<bool> DeleteCategorie(int id){
-            var categorie = await _dbContext.Categories.FindAsync(id);
-            if (categorie == null){
-                return false;
+        public async Task<CategorieDto> CreateAsync(CategorieDto categorieDto)
+        {
+            if (categorieDto == null)
+            {
+                throw new ArgumentNullException(nameof(categorieDto), "CategorieDto ne peut pas �tre null.");
             }
 
-            _dbContext.Categories.Remove(categorie);
+            // Mapper le DTO en entit� `Categorie`
+            var categorieEntity = _mapper.Map<Categorie>(categorieDto);
+
+            // Ajouter l'entit� � la base de donn�es
+            _dbContext.Categories.Add(categorieEntity);
+            await _dbContext.SaveChangesAsync();
+
+            // Mapper l'entit� cr��e en DTO pour la r�ponse
+            var createdCategorieDto = _mapper.Map<CategorieDto>(categorieEntity);
+            return createdCategorieDto;
+        }
+
+
+        public async Task<CategorieDto?> UpdateAsync(int id, CategorieDto categorieDto)
+        {
+            var existingCategorie = await _dbContext.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            if (existingCategorie == null)
+            {
+                return null; // Retourne 404 Not Found
+            }
+
+            // Mapper les nouvelles valeurs dans l'entit� existante
+            _mapper.Map(categorieDto, existingCategorie);
+
+            // Sauvegarde des changements
+            await _dbContext.SaveChangesAsync();
+
+            // Retourner la cat�gorie mise � jour sous forme de DTO
+            return _mapper.Map<CategorieDto>(existingCategorie);
+        }
+
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var existingCategorie = await _dbContext.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            if (existingCategorie == null)
+            {
+                return false; // Retourne 404 Not Found
+            }
+
+            _dbContext.Categories.Remove(existingCategorie);
             await _dbContext.SaveChangesAsync();
             return true;
         }
-        public async Task<bool> CreateCategorie(String nouveauTitre){
-            if (string.IsNullOrWhiteSpace(nouveauTitre)){
-                return false;
-            }
-
-            var categorie = new Categorie { Titre = nouveauTitre };
-            _dbContext.Categories.Add(categorie);
-            await _dbContext.SaveChangesAsync();
-            return true;
-
-        }
-        public async Task<bool> ModifyCategorie(String titre,int id){
-            var categorie = await _dbContext.Categories.FindAsync(id);
-            if (categorie == null){
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(titre)){
-                return false;
-            }
-            categorie.Titre = titre;
-            await _dbContext.SaveChangesAsync();
-            return true;
-        }
-
-        
 
     }
 }
