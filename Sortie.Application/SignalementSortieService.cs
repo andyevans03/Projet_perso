@@ -22,5 +22,11 @@ namespace Sortie.Application
 
             return await this.SignalementSortieRepository.GetAllAsync();
         }
+
+        public async Task<SignalementSortieDto> Create(SignalementSortieDto s)
+        {
+
+            return await this.SignalementSortieRepository.Create(s);
+        }
     }
 }

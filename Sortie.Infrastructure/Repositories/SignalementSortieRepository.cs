@@ -28,5 +28,23 @@ namespace Sortie.Infrastructure.Repositories
 
             return SignalementSortieEntityList;
         }
+
+        public async Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto)
+        {
+            if (signalementSortieDto == null)
+            {
+                throw new ArgumentNullException(nameof(signalementSortieDto), "SignalementSortieDto cannot be null.");
+            }
+
+            var signalementSortieEntity = _mapper.Map<SignalementSortie>(signalementSortieDto);
+
+            _dbContext.SignalementSorties.Add(signalementSortieEntity);
+
+            await _dbContext.SaveChangesAsync();
+
+            var createdSignalementSortieDto = _mapper.Map<SignalementSortieDto>(signalementSortieEntity);
+
+            return createdSignalementSortieDto;
+        }
     }
 }

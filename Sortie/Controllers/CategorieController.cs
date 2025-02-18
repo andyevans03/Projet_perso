@@ -41,46 +41,72 @@ namespace Sortie.API.Controllers
             return Ok(categorie);
         }
 
-        [HttpDelete("{id}")]
-        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> DeleteCategorie(int id)
-        {
-            var categorie = await this.CategorieService.DeleteCategorie(id);
-            if (!categorie)
-            {
-                return NotFound();
-            }
-            return Ok(categorie);
-        }
-
         [HttpPost]
-        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> CreateCategorie([FromQuery]String titre)
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<CategorieDto>> Create([FromBody] CategorieDto categorieDto)
         {
-            var categorie = await this.CategorieService.CreateCategorie(titre);
-            if (!categorie)
+            if (categorieDto == null || string.IsNullOrWhiteSpace(categorieDto.Titre))
             {
-                return NotFound();
+                return BadRequest("Donn�es invalides.");
             }
-            return Ok(categorie);
+
+            var createdCategorie = await this.CategorieService.CreateAsync(categorieDto);
+            return CreatedAtAction(nameof(GetById), new { id = createdCategorie.Id }, createdCategorie);
         }
 
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> ModifyCategorie([FromQuery]String titre, int id)
+        [ProducesResponseType((int)HttpStatusCode.Forbidden)]
+        public async Task<ActionResult<CategorieDto>> Update(int id, [FromBody] CategorieDto categorieDto)
         {
-            var categorie = await this.CategorieService.ModifyCategorie(titre, id);
-            if (!categorie)
+            if (categorieDto == null || string.IsNullOrWhiteSpace(categorieDto.Titre))
             {
-                return NotFound();
+                return BadRequest("Donn�es invalides.");
             }
-            return Ok(categorie);
+
+            //// V�rification des droits d�acc�s (Admin uniquement)
+            //var userRole = User.FindFirst("role")?.Value;
+            //if (userRole != "Admin")
+            //{
+            //    return Forbid(); // Retourne 403 si l'utilisateur n'est pas admin
+            //}
+
+            var updatedCategorie = await this.CategorieService.Update(id, categorieDto);
+            if (updatedCategorie == null)
+            {
+                return NotFound($"Cat�gorie avec ID {id} non trouv�e.");
+            }
+
+            return Ok(updatedCategorie);
         }
 
-        
+        [HttpDelete("{id}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        [ProducesResponseType((int)HttpStatusCode.Forbidden)]
+        public async Task<IActionResult> Delete(int id)
+        {
+            //// V�rification des droits d�acc�s (Admin uniquement)
+            //var userRole = User.FindFirst("role")?.Value;
+            //if (userRole != "Admin")
+            //{
+            //    return Forbid(); // Retourne 403 si l'utilisateur n'est pas admin
+            //}
+
+            var success = await this.CategorieService.DeleteAsync(id);
+            if (!success)
+            {
+                return NotFound($"Cat�gorie avec ID {id} non trouv�e.");
+            }
+
+            return NoContent();
+        }
+
+
+
 
 
     }

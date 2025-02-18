@@ -29,5 +29,21 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
+        // Créer un nouveau signalement de sortie
+        // POST: api/<SignalementSortieController>
+        [HttpPost]
+        [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.Created)]
+        public async Task<ActionResult<SignalementSortieDto>> Create([FromBody] SignalementSortieDto signalementSortieDto)
+        {
+            if (signalementSortieDto == null)
+            {
+                return BadRequest("Données invalides.");
+            }
+
+            var createdSignalementSortie = await this.SignalementSortieService.Create(signalementSortieDto);
+
+            return CreatedAtAction(nameof(GetAll), new { id = createdSignalementSortie.Id }, createdSignalementSortie);
+        }
+
     }
 }
