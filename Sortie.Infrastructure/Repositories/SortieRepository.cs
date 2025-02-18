@@ -104,6 +104,28 @@ namespace Sortie.Infrastructure.Repositories
                 var sunday = saturday.AddDays(1);
                 query = query.Where(s => s.DateSortie.Date >= saturday && s.DateSortie.Date <= sunday);
             }
+
+            if (filtres.SemaineProchaine)
+            {
+                var startOfNextWeek = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + 7 + (int)DayOfWeek.Monday);
+                var endOfNextWeek = startOfNextWeek.AddDays(6);
+                query = query.Where(s => s.DateSortie.Date >= startOfNextWeek && s.DateSortie.Date <= endOfNextWeek);
+            }
+
+            if (filtres.WeekendProchain)
+            {
+                var nextSaturday = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + 7 + (int)DayOfWeek.Saturday);
+                var nextSunday = nextSaturday.AddDays(1);
+                query = query.Where(s => s.DateSortie.Date >= nextSaturday && s.DateSortie.Date <= nextSunday);
+            }
+
+            if (filtres.MoisProchain)
+            {
+                var firstDayNextMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(1);
+                var lastDayNextMonth = firstDayNextMonth.AddMonths(1).AddDays(-1);
+                query = query.Where(s => s.DateSortie.Date >= firstDayNextMonth && s.DateSortie.Date <= lastDayNextMonth);
+            }
+            
             if (filtres.Date.HasValue)
             {
                 query = query.Where(s => s.DateSortie.Date == filtres.Date.Value.Date);

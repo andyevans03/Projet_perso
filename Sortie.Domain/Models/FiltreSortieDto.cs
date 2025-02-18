@@ -24,6 +24,11 @@ namespace Sortie.Domain.Models
         public bool CetteSemaine { get; set; }
         public bool CeWeekend { get; set; }
 
+        public bool WeekendProchain { get; set; }
+        public bool SemaineProchaine { get; set; }
+
+        public bool MoisProchain { get; set; }
+
         public bool? Gratuit { get; set; }
 
 
