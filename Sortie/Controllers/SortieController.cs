@@ -2,7 +2,6 @@
 using Sortie.Application;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 using System.Net;
 
 namespace Sortie.API.Controllers
@@ -71,55 +70,6 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
-
-        [HttpGet("{id}/participants")]
-        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<IList<UtilisateurDto>>> GetParticipants(int id)
-        {
-            var participants = await this.SortieService.GetParticipants(id);
-
-            if (participants == null || !participants.Any())
-            {
-                return NotFound();
-            }
-
-            return Ok(participants);
-        }
-
-        [HttpGet("{id}/organisateur")]
-        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<UtilisateurDto>> GetOrganisateur(int id)
-        {
-            var sortie = await this.SortieService.GetById(id);
-
-            if (sortie == null || sortie.IdUtilisateurNavigation == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(sortie.IdUtilisateurNavigation);
-        }
-
-        [HttpGet("{id}/tags")]
-        [ProducesResponseType(typeof(IEnumerable<TagDto>), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<IList<TagDto>>> GetTags(int id)
-        {
-            var sortie = await this.SortieService.GetById(id);
-
-            if (sortie == null || sortie.Tags == null || !sortie.Tags.Any())
-            {
-                return NotFound();
-            }
-
-            return Ok(sortie.Tags);
-        }
-
-
-
-
        [HttpPost("{idSortie}/reserver/{idUtilisateur}")]
        [ProducesResponseType(typeof(ParticipationDto), (int)HttpStatusCode.Created)]
        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
@@ -134,7 +84,6 @@ namespace Sortie.API.Controllers
 
            return CreatedAtAction(nameof(ReserverSortie), new { id = participation.IdSortie }, participation);
        }
-
 
 
     }

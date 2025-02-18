@@ -19,6 +19,5 @@ namespace Sortie.Application
 
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
 
-        Task<IEnumerable<UtilisateurDto>> GetParticipants(int sortieId);
     }
 }
