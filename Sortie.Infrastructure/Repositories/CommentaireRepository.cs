@@ -23,7 +23,9 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<IEnumerable<CommentaireDto>> GetAllAsync()
         {
-            var CommentaireList = await _dbContext.Commentaires.ToListAsync();
+            var CommentaireList = await _dbContext.Commentaires
+            .Include(s => s.SignalementCommentaires)
+            .ToListAsync();
 
             var CommentaireEntityList = _mapper.Map<List<CommentaireDto>>(CommentaireList);
 

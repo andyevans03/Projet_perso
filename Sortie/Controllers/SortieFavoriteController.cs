@@ -44,5 +44,40 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
+         // Créer une nouvelle sortie favorite
+        // POST: api/<SortieFavoriteController>
+        [HttpPost]
+        [ProducesResponseType(typeof(SortieFavoriteDto), (int)HttpStatusCode.Created)]
+        public async Task<ActionResult<SortieFavoriteDto>> Create([FromBody] SortieFavoriteDto sortieFavoriteDto)
+        {
+            if (sortieFavoriteDto == null)
+            {
+                return BadRequest("Donnees Invalide");
+            }
+
+            var createdSortieFavorite = await this.SortieFavoriteService.Create(sortieFavoriteDto);
+
+            return CreatedAtAction(nameof(GetAllById), new { id = createdSortieFavorite.IdSortie}, createdSortieFavorite);
+        }
+
+
+        // Supprimer une sortie favorite par IdUtilisateur et IdSortie
+        // DELETE: api/<SortieFavoriteController>/{idUtilisateur}/{idSortie}
+        [HttpDelete("{idUtilisateur}/{idSortie}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> Delete(int idUtilisateur, int idSortie)
+        {
+            var isDeleted = await this.SortieFavoriteService.Delete(idUtilisateur, idSortie);
+
+            if (!isDeleted)
+            {
+                return NotFound("La sortie favorite n'a pas été trouvée.");
+            }
+
+            return NoContent();
+        }
+
+
     }
 }

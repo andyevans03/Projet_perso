@@ -1,6 +1,5 @@
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +11,6 @@ namespace Sortie.Application
     public interface IParticipationService
     {
         Task<IEnumerable<ParticipationDto>> GetAll();
-
+        public Task<ParticipationDto> ReserverSortie(int IdSortie, int IdUtilisateur);
     }
 }

@@ -1,6 +1,5 @@
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 
 namespace Sortie.Application.Contracts
 {
@@ -9,6 +8,12 @@ namespace Sortie.Application.Contracts
         Task<IEnumerable<SortieFavoriteDto>> GetAllAsync();
 
         Task<IEnumerable<SortieFavoriteDto>> GetAllById(int id);
+
+        Task<SortieFavoriteDto> Create(SortieFavoriteDto s);
+
+        Task<bool> Delete(int idUtilisateur, int idSortie);
+
+
 
 
         // Task<SortieFavoriteDto> GetById(int id);

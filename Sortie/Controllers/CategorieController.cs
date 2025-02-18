@@ -36,7 +36,46 @@ namespace Sortie.API.Controllers
             var categorie = await this.CategorieService.GetById(id);
             if (categorie == null)
             {
-                return NotFound(); // Retourne un 404 si la catégorie n'existe pas
+                return NotFound(); // Retourne un 404 si la catï¿½gorie n'existe pas
+            }
+            return Ok(categorie);
+        }
+
+        [HttpDelete("{id}")]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult> DeleteCategorie(int id)
+        {
+            var categorie = await this.CategorieService.DeleteCategorie(id);
+            if (!categorie)
+            {
+                return NotFound();
+            }
+            return Ok(categorie);
+        }
+
+        [HttpPost]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult> CreateCategorie([FromQuery]String titre)
+        {
+            var categorie = await this.CategorieService.CreateCategorie(titre);
+            if (!categorie)
+            {
+                return NotFound();
+            }
+            return Ok(categorie);
+        }
+
+        [HttpPut("{id}")]
+        [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult> ModifyCategorie([FromQuery]String titre, int id)
+        {
+            var categorie = await this.CategorieService.ModifyCategorie(titre, id);
+            if (!categorie)
+            {
+                return NotFound();
             }
             return Ok(categorie);
         }

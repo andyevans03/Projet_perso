@@ -1,5 +1,5 @@
-using System;
 using Sortie.Domain.Common;
+// using Sortie.Infrastructure.Persistence.Entities;
 
 namespace Sortie.Domain.Models
 {
@@ -20,5 +20,7 @@ namespace Sortie.Domain.Models
         public string? NomSortie { get; set; }
 
         public int NombreSignalements { get; set; }
+
+        public virtual ICollection<SignalementCommentaireDto> SignalementCommentaires { get; set; } = new List<SignalementCommentaireDto>();
     }
 }

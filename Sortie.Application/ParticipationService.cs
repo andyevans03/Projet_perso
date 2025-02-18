@@ -1,7 +1,6 @@
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,5 +23,18 @@ namespace Sortie.Application
 
             return await this.ParticipationRepository.GetAllAsync();
         }
+
+        public async Task<ParticipationDto> ReserverSortie(int IdSortie, int IdUtilisateur)
+        {
+            var participation = new ParticipationDto
+            {
+                IdSortie = IdSortie,
+                IdUtilisateur = IdUtilisateur,
+                DateParticipation = DateTime.Now
+            };
+
+            return await this.ParticipationRepository.AddParticipation(participation);
+        }
+
     }
 }

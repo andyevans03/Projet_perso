@@ -39,5 +39,43 @@ namespace Sortie.Infrastructure.Repositories
             return SortieFavoriteEntityList;
         }
 
+        public async Task<SortieFavoriteDto> Create(SortieFavoriteDto sortieFavoriteDto)
+        {
+            if (sortieFavoriteDto == null)
+            {
+                throw new ArgumentNullException(nameof(sortieFavoriteDto), "SortieFavoriteDto cannot be null.");
+            }
+
+            // Mapper SortieFavoriteDto vers l'entité SortieFavorite
+            var sortieFavoriteEntity = _mapper.Map<SortieFavorite>(sortieFavoriteDto);
+
+            // Ajouter l'entité à la base de données
+            _dbContext.SortieFavorites.Add(sortieFavoriteEntity);
+
+            // Sauvegarder les changements
+            await _dbContext.SaveChangesAsync();
+
+            // Mapper l'entité créée vers SortieFavoriteDto pour le retour
+            var createdSortieFavoriteDto = _mapper.Map<SortieFavoriteDto>(sortieFavoriteEntity);
+
+            return createdSortieFavoriteDto;
+        }
+
+        public async Task<bool> Delete(int idUtilisateur, int idSortie)
+        {
+            var sortieFavorite = await _dbContext.SortieFavorites
+                .FirstOrDefaultAsync(sf => sf.IdUtilisateur == idUtilisateur && sf.IdSortie == idSortie);
+
+            if (sortieFavorite == null)
+            {
+                return false;
+            }
+
+            _dbContext.SortieFavorites.Remove(sortieFavorite);
+            await _dbContext.SaveChangesAsync();
+
+            return true;
+        }
+
     }
 }

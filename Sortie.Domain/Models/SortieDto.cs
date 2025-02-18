@@ -1,5 +1,4 @@
 ﻿using Sortie.Domain.Common;
-using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +10,6 @@ namespace Sortie.Domain.Models
     public class SortieDto : BaseDto
     {
         public int Id { get; set; }
-         
         public string Titre { get; set; } = null!;
 
         public string? Description { get; set; }
@@ -53,7 +51,10 @@ namespace Sortie.Domain.Models
         public string Statut { get; set; } = null!;
 
         public string StatutSortie { get; set; } = null!;
+
         public virtual UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
+
+
         public virtual ICollection<UtilisateurDto> Participants { get; set; } = new List<UtilisateurDto>();
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
