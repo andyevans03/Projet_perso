@@ -26,7 +26,6 @@ namespace Sortie.Application
             return await this.CategorieRepository.GetByIdAsync(id);
         }
 
-<<<<<<< HEAD
         public async Task<bool> DeleteCategorie(int id){
             return await this.CategorieRepository.DeleteCategorie(id);
         }
@@ -42,22 +41,5 @@ namespace Sortie.Application
         //{
         //    //return await this.CategorieRepository.AuthenticateCategorie(login);
         //}
-=======
-        public async Task<CategorieDto> CreateAsync(CategorieDto categorieDto)
-        {
-            return await CategorieRepository.CreateAsync(categorieDto);
-        }
-
-        public async Task<CategorieDto?> Update(int id, CategorieDto categorieDto)
-        {
-            return await CategorieRepository.UpdateAsync(id, categorieDto);
-        }
-
-        public async Task<bool> DeleteAsync(int id)
-        {
-            return await CategorieRepository.DeleteAsync(id);
-        }
-
->>>>>>> d1e53be142f6c444d4544a5e7a66cb7f8d229086
     }
 }
