@@ -1,4 +1,3 @@
-using System;
 using Sortie.Domain.Common;
 // using Sortie.Infrastructure.Persistence.Entities;
 

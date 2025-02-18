@@ -12,6 +12,10 @@ namespace Sortie.Application
     {
         Task<IEnumerable<CategorieDto>> GetAll();
         Task<CategorieDto?> GetById(int id);
+        Task<bool> DeleteCategorie(int id);
+        Task<bool> CreateCategorie(String nouveauTitre);
+        Task<bool> ModifyCategorie(String titre, int id);
+
 
     }
 }
