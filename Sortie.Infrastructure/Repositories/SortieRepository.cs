@@ -29,6 +29,7 @@ namespace Sortie.Infrastructure.Repositories
                 .Include(s => s.Commentaires)
                 .Include(s => s.Tags)
                 .Include(s => s.Categories)
+                .Include(s => s.IdUtilisateurNavigation)
 
                 .ToListAsync();
 
@@ -39,7 +40,12 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<SortieDto> GetById(int id)
         {
-            var sortie = await _dbContext.Sorties.Include(s => s.Participations).ThenInclude(u => u.IdUtilisateurNavigation).FirstOrDefaultAsync(x => x.Id == id);
+            var sortie = await _dbContext.Sorties
+                .Include(s => s.Participations)
+                .ThenInclude(u => u.IdUtilisateurNavigation)
+                .Include(s => s.Tags)
+                .Include(s => s.IdUtilisateurNavigation)
+                .FirstOrDefaultAsync(x => x.Id == id);
             return _mapper.Map<SortieDto>(sortie);
         }
 
@@ -117,6 +123,19 @@ namespace Sortie.Infrastructure.Repositories
 
             return participationDtoList;
         }
+        public async Task<IEnumerable<UtilisateurDto>> GetParticipantsBySortieId(int sortieId)
+        {
+            var participants = await _dbContext.Participations
+                .Where(p => p.IdSortie == sortieId)
+                .Include(p => p.IdUtilisateurNavigation) 
+                .Select(p => p.IdUtilisateurNavigation)  
+                .ToListAsync();
+
+            return _mapper.Map<List<UtilisateurDto>>(participants);
+        }
+
+
+
     }
 }
 

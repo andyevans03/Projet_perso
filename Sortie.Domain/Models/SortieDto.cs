@@ -53,12 +53,13 @@ namespace Sortie.Domain.Models
         public string Statut { get; set; } = null!;
 
         public string StatutSortie { get; set; } = null!;
-
+        public virtual UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
         public virtual ICollection<UtilisateurDto> Participants { get; set; } = new List<UtilisateurDto>();
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
         public virtual ICollection<TagDto> Tags { get; set; } = new List<TagDto>();
         public virtual ICollection<CategorieDto> Categories { get; set; } = new List<CategorieDto>();
+     
 
     }
 }
