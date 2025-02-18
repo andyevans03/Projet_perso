@@ -10,5 +10,7 @@ namespace Sortie.Application
     public interface ISignalementSortieService
     {
         Task<IEnumerable<SignalementSortieDto>> GetAll();
+
+        Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto);
     }
 }

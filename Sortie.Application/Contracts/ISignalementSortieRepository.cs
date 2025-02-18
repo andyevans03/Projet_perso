@@ -10,5 +10,7 @@ namespace Sortie.Application.Contracts
     public interface ISignalementSortieRepository : IAsyncRepository<SignalementSortieDto>
     {
         Task<IEnumerable<SignalementSortieDto>> GetAllAsync();
+
+        Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto);
     }
 }
