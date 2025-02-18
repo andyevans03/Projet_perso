@@ -61,5 +61,23 @@ namespace Sortie.API.Controllers
         }
 
 
+        // Supprimer une sortie favorite par IdUtilisateur et IdSortie
+        // DELETE: api/<SortieFavoriteController>/{idUtilisateur}/{idSortie}
+        [HttpDelete("{idUtilisateur}/{idSortie}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> Delete(int idUtilisateur, int idSortie)
+        {
+            var isDeleted = await this.SortieFavoriteService.Delete(idUtilisateur, idSortie);
+
+            if (!isDeleted)
+            {
+                return NotFound("La sortie favorite n'a pas été trouvée.");
+            }
+
+            return NoContent();
+        }
+
+
     }
 }

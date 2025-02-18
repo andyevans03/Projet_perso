@@ -37,6 +37,7 @@ namespace Sortie.Infrastructure.Repositories
             return categorie != null ? _mapper.Map<CategorieDto>(categorie) : null;
         }
 
+<<<<<<< HEAD
         public async Task<CategorieDto> CreateAsync(CategorieDto categorieDto)
         {
             if (categorieDto == null)
@@ -88,6 +89,43 @@ namespace Sortie.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
             return true;
         }
+=======
+        public async Task<bool> DeleteCategorie(int id){
+            var categorie = await _dbContext.Categories.FindAsync(id);
+            if (categorie == null){
+                return false;
+            }
+
+            _dbContext.Categories.Remove(categorie);
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+        public async Task<bool> CreateCategorie(String nouveauTitre){
+            if (string.IsNullOrWhiteSpace(nouveauTitre)){
+                return false;
+            }
+
+            var categorie = new Categorie { Titre = nouveauTitre };
+            _dbContext.Categories.Add(categorie);
+            await _dbContext.SaveChangesAsync();
+            return true;
+
+        }
+        public async Task<bool> ModifyCategorie(String titre,int id){
+            var categorie = await _dbContext.Categories.FindAsync(id);
+            if (categorie == null){
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(titre)){
+                return false;
+            }
+            categorie.Titre = titre;
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+
+        
+>>>>>>> 8f718f00b361998713dae9bf74b601c48896da88
 
     }
 }

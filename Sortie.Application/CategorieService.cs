@@ -2,11 +2,6 @@ using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
 // using Sortie.Infrastructure.Persistence.Entities;
 using Sortie.Domain.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 
 namespace Sortie.Application
@@ -32,6 +27,7 @@ namespace Sortie.Application
             return await this.CategorieRepository.GetByIdAsync(id);
         }
 
+<<<<<<< HEAD
         public async Task<CategorieDto> CreateAsync(CategorieDto categorieDto)
         {
             return await CategorieRepository.CreateAsync(categorieDto);
@@ -46,6 +42,18 @@ namespace Sortie.Application
         {
             return await CategorieRepository.DeleteAsync(id);
         }
+=======
+        public async Task<bool> DeleteCategorie(int id){
+            return await this.CategorieRepository.DeleteCategorie(id);
+        }
+        public async Task<bool> CreateCategorie(String nouveauTitre){
+            return await this.CategorieRepository.CreateCategorie(nouveauTitre);
+        }
+        public async Task<bool> ModifyCategorie(String titre, int id){
+            return await this.CategorieRepository.ModifyCategorie(titre,id);
+        }
+
+>>>>>>> 8f718f00b361998713dae9bf74b601c48896da88
 
         //public async Task<CategorieDto> AuthenticateCategorie(LoginEntity login)
         //{

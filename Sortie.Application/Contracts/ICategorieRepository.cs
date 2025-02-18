@@ -13,5 +13,12 @@ namespace Sortie.Application.Contracts
         Task<bool> DeleteAsync(int id);
 
 
+<<<<<<< HEAD
+=======
+        Task<bool> DeleteCategorie(int id);
+        Task<bool> CreateCategorie(String nouveauTitre);
+        Task<bool> ModifyCategorie(String titre,int id);
+
+>>>>>>> 8f718f00b361998713dae9bf74b601c48896da88
     }
 }

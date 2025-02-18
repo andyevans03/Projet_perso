@@ -61,5 +61,21 @@ namespace Sortie.Infrastructure.Repositories
             return createdSortieFavoriteDto;
         }
 
+        public async Task<bool> Delete(int idUtilisateur, int idSortie)
+        {
+            var sortieFavorite = await _dbContext.SortieFavorites
+                .FirstOrDefaultAsync(sf => sf.IdUtilisateur == idUtilisateur && sf.IdSortie == idSortie);
+
+            if (sortieFavorite == null)
+            {
+                return false;
+            }
+
+            _dbContext.SortieFavorites.Remove(sortieFavorite);
+            await _dbContext.SaveChangesAsync();
+
+            return true;
+        }
+
     }
 }

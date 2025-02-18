@@ -38,6 +38,11 @@ namespace Sortie.Application
 
             return await this.SortieRepository.GetReservations(id);
         }
+        public async Task<IEnumerable<UtilisateurDto>> GetParticipants(int sortieId)
+        {
+            return await this.SortieRepository.GetParticipantsBySortieId(sortieId);
+        }
+
 
     }
 }
