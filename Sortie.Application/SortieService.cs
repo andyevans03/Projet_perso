@@ -49,5 +49,12 @@ namespace Sortie.Application
             return await SortieRepository.DeleteReservation(idUtilisateur, idSortie);
         }
 
+        public async Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays)
+        {
+            return await this.SortieRepository.GetRecentSorties(lastDays);
+        }
+
+
+
     }
 }
