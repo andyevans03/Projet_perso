@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Sortie.Domain.Common;
 using Sortie.Domain.Models;
 
-namespace Sortie.Infrastructure.Persistence.Entities;
+namespace Sortie.Domain.Models;
 
 public partial class SortieFavoriteDto: BaseDto
 {

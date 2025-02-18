@@ -6,6 +6,9 @@ namespace Sortie.Domain.Models;
 
 public partial class ParticipationDto : BaseDto
 {
+    public int IdUtilisateur { get; set; }
+    
+    public int IdSortie { get; set; }
     public DateTime DateParticipation { get; set; }
 
     public virtual UtilisateurDto Utilisateur { get; set; } = null!;

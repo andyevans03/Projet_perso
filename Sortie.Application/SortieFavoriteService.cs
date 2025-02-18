@@ -1,7 +1,6 @@
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -30,5 +30,15 @@ namespace Sortie.Infrastructure.Repositories
             return ParticipationEntityList;
         }
 
+        public async Task<ParticipationDto> AddParticipation(ParticipationDto participationDto)
+        {
+            var participation = _mapper.Map<Participation>(participationDto);
+
+            _dbContext.Participations.Add(participation);
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<ParticipationDto>(participation);
+        }
+
     }
 }

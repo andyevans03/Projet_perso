@@ -1,5 +1,4 @@
 using Sortie.Domain.Common;
-using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

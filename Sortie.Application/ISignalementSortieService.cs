@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 
 namespace Sortie.Application
 {
