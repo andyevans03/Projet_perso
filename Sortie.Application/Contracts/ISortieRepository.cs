@@ -15,7 +15,10 @@ namespace Sortie.Application.Contracts
         Task<SortieDto> GetById(int id);
 
        Task<IList<SortieDto>> GetSortiesByFiltres(FiltreSortie filtres);
+
+        Task<IEnumerable<UtilisateurDto>> GetParticipantsBySortieId(int sortieId);
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
+        Task<bool> DeleteReservation(int idUtilisateur, int idSortie);
 
     }
 }

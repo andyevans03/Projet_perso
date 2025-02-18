@@ -70,7 +70,44 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
-       [HttpPost("{idSortie}/reserver/{idUtilisateur}")]
+        [HttpGet("{id}/participants")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<IList<UtilisateurDto>>> GetParticipants(int id)
+        {
+            var participants = await this.SortieService.GetParticipants(id);
+            if (participants == null || !participants.Any())
+            {
+                return NotFound();
+            }
+            return Ok(participants);
+        }
+        [HttpGet("{id}/organisateur")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> GetOrganisateur(int id)
+        {
+            var sortie = await this.SortieService.GetById(id);
+            if (sortie == null || sortie.IdUtilisateurNavigation == null)
+            {
+                return NotFound();
+            }
+            return Ok(sortie.IdUtilisateurNavigation);
+        }
+        [HttpGet("{id}/tags")]
+        [ProducesResponseType(typeof(IEnumerable<TagDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<IList<TagDto>>> GetTags(int id)
+        {
+            var sortie = await this.SortieService.GetById(id);
+            if (sortie == null || sortie.Tags == null || !sortie.Tags.Any())
+            {
+                return NotFound();
+            }
+            return Ok(sortie.Tags);
+        }
+
+        [HttpPost("{idSortie}/reserver/{idUtilisateur}")]
        [ProducesResponseType(typeof(ParticipationDto), (int)HttpStatusCode.Created)]
        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
        public async Task<ActionResult<ParticipationDto>> ReserverSortie(int idSortie, int idUtilisateur)
@@ -84,6 +121,25 @@ namespace Sortie.API.Controllers
 
            return CreatedAtAction(nameof(ReserverSortie), new { id = participation.IdSortie }, participation);
        }
+
+
+        [HttpDelete("api/sorties/{idSortie}/reserver/{idUtilisateur}")]
+        [ProducesResponseType(typeof(void), (int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(string), (int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult> DeleteReservation(int idSortie, int idUtilisateur)
+        {
+            var result = await this.SortieService.DeleteReservation(idUtilisateur, idSortie);
+
+            if (result)
+            {
+                return Ok(new { message = "La participation a été supprimée avec succès." });
+            }
+            else
+            {
+                return BadRequest("La réservation n'a pas pu être supprimée.");
+            }
+        }
+
 
 
     }
