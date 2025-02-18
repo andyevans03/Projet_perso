@@ -19,5 +19,7 @@ namespace Sortie.Application
 
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
 
+        Task<bool> DeleteReservation(int idUtilisateur, int idSortie);
+
     }
 }

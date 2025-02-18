@@ -86,5 +86,24 @@ namespace Sortie.API.Controllers
        }
 
 
+        [HttpDelete("api/sorties/{idSortie}/reserver/{idUtilisateur}")]
+        [ProducesResponseType(typeof(void), (int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(string), (int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult> DeleteReservation(int idSortie, int idUtilisateur)
+        {
+            var result = await this.SortieService.DeleteReservation(idUtilisateur, idSortie);
+
+            if (result)
+            {
+                return NoContent(); // Retourne 204 No Content si la suppression est réussie
+            }
+            else
+            {
+                return BadRequest("La réservation n'a pas pu être supprimée."); // Retourne 400 Bad Request si la suppression échoue
+            }
+        }
+
+
+
     }
 }

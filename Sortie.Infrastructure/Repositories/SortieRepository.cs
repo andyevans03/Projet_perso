@@ -117,6 +117,20 @@ namespace Sortie.Infrastructure.Repositories
 
             return participationDtoList;
         }
+        public async Task<bool> DeleteReservation(int idUtilisateur, int idSortie)
+        {
+            var participation = await _dbContext.Participations
+                .FirstOrDefaultAsync(p => p.IdUtilisateur == idUtilisateur && p.IdSortie == idSortie);
+
+            if (participation == null)
+                return false;
+
+            _dbContext.Participations.Remove(participation);
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+
+
     }
 }
 

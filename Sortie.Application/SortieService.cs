@@ -39,5 +39,10 @@ namespace Sortie.Application
             return await this.SortieRepository.GetReservations(id);
         }
 
+        public async Task<bool> DeleteReservation(int idUtilisateur, int idSortie)
+        {
+            return await SortieRepository.DeleteReservation(idUtilisateur, idSortie);
+        }
+
     }
 }
