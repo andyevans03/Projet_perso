@@ -12,6 +12,9 @@ namespace Sortie.Application
     {
         Task<IEnumerable<CategorieDto>> GetAll();
         Task<CategorieDto?> GetById(int id);
+        Task<CategorieDto> CreateAsync(CategorieDto categorieDto);
+        Task<CategorieDto?> Update(int id, CategorieDto categorieDto);
+        Task<bool> DeleteAsync(int id);
 
     }
 }
