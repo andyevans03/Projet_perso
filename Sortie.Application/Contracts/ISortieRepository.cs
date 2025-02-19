@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Application.Contracts
 {
@@ -19,6 +20,24 @@ namespace Sortie.Application.Contracts
         Task<IEnumerable<UtilisateurDto>> GetParticipantsBySortieId(int sortieId);
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
         Task<bool> DeleteReservation(int idUtilisateur, int idSortie);
+
+        Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays);
+
+        Task<SortieDto?> ChangerStatutAsync(int Id, StatutSortieEnum nouveauStatut);
+
+        Task<int> AddAsync(SortieDto sortie);
+
+        Task<bool> UpdateAsync(SortieDto sortie);
+
+        Task<bool> DeleteAsync(int id);
+
+        Task<bool> PublierSorties(int id);
+
+        Task<bool> EnregistrerBrouillonAsync(int id);
+
+        Task<bool> SupprimerBrouillonsAsync(int id);
+
+
 
     }
 }
