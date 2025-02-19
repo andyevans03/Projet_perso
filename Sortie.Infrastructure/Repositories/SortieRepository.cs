@@ -87,11 +87,63 @@ namespace Sortie.Infrastructure.Repositories
                 query = query.Where(p => p.NbrParticipant == filtres.NbrParticipant);
             }
 
+            if (filtres.AujourdHui)
+            {
+                var today = DateTime.Today;
+                query = query.Where(s => s.DateSortie.Date == today);
+            }
+            if (filtres.Demain)
+            {
+                var tomorrow = DateTime.Today.AddDays(1);
+                query = query.Where(s => s.DateSortie.Date == tomorrow);
+            }
+            if (filtres.CetteSemaine)
+            {
+                var startOfWeek = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + (int)DayOfWeek.Monday);
+                var endOfWeek = startOfWeek.AddDays(6);
+                query = query.Where(s => s.DateSortie.Date >= startOfWeek && s.DateSortie.Date <= endOfWeek);
+            }
+            if (filtres.CeWeekend)
+            {
+                var saturday = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + (int)DayOfWeek.Saturday);
+                var sunday = saturday.AddDays(1);
+                query = query.Where(s => s.DateSortie.Date >= saturday && s.DateSortie.Date <= sunday);
+            }
+
+            if (filtres.SemaineProchaine)
+            {
+                var startOfNextWeek = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + 7 + (int)DayOfWeek.Monday);
+                var endOfNextWeek = startOfNextWeek.AddDays(6);
+                query = query.Where(s => s.DateSortie.Date >= startOfNextWeek && s.DateSortie.Date <= endOfNextWeek);
+            }
+
+            if (filtres.WeekendProchain)
+            {
+                var nextSaturday = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + 7 + (int)DayOfWeek.Saturday);
+                var nextSunday = nextSaturday.AddDays(1);
+                query = query.Where(s => s.DateSortie.Date >= nextSaturday && s.DateSortie.Date <= nextSunday);
+            }
+
+            if (filtres.MoisProchain)
+            {
+                var firstDayNextMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(1);
+                var lastDayNextMonth = firstDayNextMonth.AddMonths(1).AddDays(-1);
+                query = query.Where(s => s.DateSortie.Date >= firstDayNextMonth && s.DateSortie.Date <= lastDayNextMonth);
+            }
+            
             if (filtres.Date.HasValue)
             {
-                // TODO: Ajouter le filtrage sur la date
-                
+                query = query.Where(s => s.DateSortie.Date == filtres.Date.Value.Date);
             }
+
+            if (filtres.Gratuit.HasValue)
+            {
+                if (filtres.Gratuit.Value)
+                    query = query.Where(s => s.Prix == 0);
+                else
+                    query = query.Where(s => s.Prix > 0);
+            }
+
 
             if (filtres.IdCategories != null && filtres.IdCategories.Any())
             {
@@ -104,6 +156,7 @@ namespace Sortie.Infrastructure.Repositories
                 var tagIds = filtres.IdTags.ToHashSet();
                 query = query.Where(p => p.Tags.Any(t => tagIds.Contains(t.Id)));
             }
+            
 
             var sortieDtoList = query.ToList();
 
