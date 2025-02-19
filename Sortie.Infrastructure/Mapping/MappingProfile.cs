@@ -44,6 +44,8 @@ namespace Sortie.Infrastructure.Mapping
 
             CreateMap<Commentaire, CommentaireDto>()
                 .ForMember(c => c.SignalementCommentaires, opt => opt.MapFrom(src => src.SignalementCommentaires))
+                .ForMember(c => c.NomUtilisateur, opt => opt.MapFrom(src => src.IdUtilisateurNavigation.Nom))
+                .ForMember(c => c.NomSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.Titre))
                 .ReverseMap();
 
             CreateMap<SignalementSortieDto, SignalementSortie>()
@@ -53,9 +55,6 @@ namespace Sortie.Infrastructure.Mapping
             CreateMap<SignalementSortie, SignalementSortieDto>();
 
             CreateMap<SortieFavorite, SortieFavoriteDto>()
-                .ReverseMap();
-            
-            CreateMap<Commentaire, CommentaireDto>()
                 .ReverseMap();
 
             CreateMap<NoterSortie, NoterSortieDto>()

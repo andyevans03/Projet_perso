@@ -38,5 +38,11 @@ namespace Sortie.Application
         {
             return this.CommentaireRepository.ModifyCommentaire(id, contenu);
         }
+
+        public Task<ActionResult<IList<CommentaireDto>>> GetCommentaireBySortie(int id)
+        {
+            return this.CommentaireRepository.GetCommentaireBySortie(id);
+            
+        }
     }
 }

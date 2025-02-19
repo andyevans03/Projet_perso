@@ -89,5 +89,17 @@ namespace Sortie.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
             return true; 
         }
+
+        public async Task<ActionResult<IList<CommentaireDto>>> GetCommentaireBySortie(int id)
+        {
+            var commentaires = await _dbContext.Commentaires
+            .Where(c =>c.IdSortie == id)
+            .Include(c => c.IdSortieNavigation)
+            .Include(c => c.IdUtilisateurNavigation)
+            .ToListAsync();
+
+            var CommentaireEntityList = _mapper.Map<List<CommentaireDto>>(commentaires);
+            return CommentaireEntityList;
+        }
     }
 }

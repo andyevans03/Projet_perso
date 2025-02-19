@@ -33,6 +33,14 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
+        [HttpGet("sortie/{id}")]
+        [ProducesResponseType(typeof(IEnumerable<CommentaireDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IList<CommentaireDto>>> GetCommentaireBySortie(int id)
+        {
+            var list = await this.CommentaireService.GetCommentaireBySortie(id);
+            return Ok(list);
+        }
+
         [HttpPost]
         [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
