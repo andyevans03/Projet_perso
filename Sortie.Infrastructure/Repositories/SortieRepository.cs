@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Infrastructure.Repositories
 {
@@ -217,7 +218,116 @@ namespace Sortie.Infrastructure.Repositories
 
 
 
+        // Ajouter une nouvelle sortie
+        public async Task<int> AddAsync(SortieDto sortieDto)
+        {
+            var sortie = _mapper.Map<Sortie.Infrastructure.Persistence.Entities.Sortie>(sortieDto);
+            await _dbContext.Sorties.AddAsync(sortie);
+            await _dbContext.SaveChangesAsync();
+            return sortie.Id; // 'Id' edoit etre défini
+        }
 
+        public async Task<bool> UpdateAsync(SortieDto sortieDto)
+        {
+            var sortieExistante = await _dbContext.Sorties
+                .Include(s => s.Participations)
+                .Include(s => s.Commentaires)
+                .Include(s => s.Tags)
+                .Include(s => s.Categories)
+                .FirstOrDefaultAsync(s => s.Id == sortieDto.Id);
+
+            if (sortieExistante == null)
+                return false;
+
+            //Met à jour uniquement les champs
+            sortieExistante.Titre = sortieDto.Titre;
+            sortieExistante.Description = sortieDto.Description;
+            sortieExistante.DateSortie = sortieDto.DateSortie;
+            sortieExistante.Latitude = sortieDto.Latitude;
+            sortieExistante.Longitude = sortieDto.Longitude;
+            sortieExistante.Lieu = sortieDto.Lieu;
+            sortieExistante.MaxParticipant = sortieDto.MaxParticipant;
+            sortieExistante.ImageUrl = sortieDto.ImageUrl;
+            sortieExistante.Actif = sortieDto.Actif;
+            sortieExistante.Prix = sortieDto.Prix;
+            sortieExistante.GooglePlaceId = sortieDto.GooglePlaceId;
+            sortieExistante.NbrParticipant = sortieDto.NbrParticipant;
+            sortieExistante.DateMaj = sortieDto.DateMaj;
+            sortieExistante.Statut = sortieDto.Statut;
+            sortieExistante.StatutSortie = sortieDto.StatutSortie.ToString(); // Convertir en string
+
+            _mapper.Map(sortieDto, sortieExistante);
+
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+
+
+        // Supprimer une sortie par son ID
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var sortie = await _dbContext.Sorties.FindAsync(id);
+            if (sortie != null)
+            {
+                _dbContext.Sorties.Remove(sortie);
+                await _dbContext.SaveChangesAsync();
+                return true; // Suppression réussie
+            }
+            return false; // Aucune sortie trouvée
+        }
+
+
+        public async Task<SortieDto?> ChangerStatutAsync(int Id, StatutSortieEnum nouveauStatut)
+        {
+            var sortie = await _dbContext.Sorties.FindAsync(Id);
+            if (sortie == null)
+                return null; // Retourne null si la sortie n'existe pas
+
+            sortie.StatutSortie = nouveauStatut.ToString(); // Mise à jour du statut
+            await _dbContext.SaveChangesAsync(); // Sauvegarde en base
+
+            return _mapper.Map<SortieDto>(sortie); // Retourne la sortie modifiée
+        }
+
+
+        public async Task<bool> PublierSorties(int id)
+        {
+            var sortie = await _dbContext.Sorties.FindAsync(id);
+            if (sortie == null)
+                return false; // Si la sortie n'existe pas, on retourne false
+
+            sortie.StatutSortie = StatutSortieEnum.Publiee.ToString();
+            await _dbContext.SaveChangesAsync();
+
+            return true; // Retourne true si la sortie a été trouvée et modifiée
+        }
+
+
+        public async Task<bool> EnregistrerBrouillonAsync(int id)
+        {
+            var sortie = await _dbContext.Sorties.FindAsync(id);
+            if (sortie == null)
+                return false; // Si la sortie n'existe pas, on retourne false
+
+            sortie.StatutSortie = StatutSortieEnum.Brouillon.ToString();
+            await _dbContext.SaveChangesAsync();
+            return true; // Retourne true si la sortie a été trouvée et modifiée
+        }
+
+
+        // Supprimer une sortie en brouillon
+        public async Task<bool> SupprimerBrouillonsAsync(int id)
+        {
+            var sortie = await _dbContext.Sorties.FindAsync(id);
+            if (sortie == null || sortie.StatutSortie != StatutSortieEnum.Brouillon.ToString())
+            {
+                return false; // Si la sortie n'existe pas ou n'est pas en brouillon
+            }
+
+            _dbContext.Sorties.Remove(sortie);
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
 
 
     }

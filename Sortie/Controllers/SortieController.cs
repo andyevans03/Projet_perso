@@ -2,6 +2,7 @@
 using Sortie.Application;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
+using Sortie.Domain.Enums;
 using System.Net;
 
 namespace Sortie.API.Controllers
@@ -153,6 +154,65 @@ namespace Sortie.API.Controllers
             return Ok(sorties);
         }
 
+
+        [HttpPost]
+        public async Task<IActionResult> CreateSortie([FromBody] SortieDto sortie)
+        {
+            var sortieId = await this.SortieService.AddAsync(sortie);
+            return CreatedAtAction(nameof(GetById), new { id = sortieId }, sortie);
+        }
+
+
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> UpdateSortie(int id, [FromBody] SortieDto sortie)
+        {
+            sortie.Id = id;
+            var updated = await this.SortieService.UpdateAsync(sortie);
+            return updated ? NoContent() : NotFound();
+        }
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> SupprimerSortieBrouillon(int id)
+        {
+            var result = await this.SortieService.SupprimerBrouillonsAsync(id);
+            if (result)
+                return Ok();  // Suppression réussie
+            else
+                return NotFound();  // Sortie non trouvée
+        }
+
+
+        [HttpPost("{id}/enregistrer-brouillon")]
+        public async Task<IActionResult> EnregistrerBrouillon(int id)
+        {
+            var result = await this.SortieService.EnregistrerBrouillonAsync(id);
+            if (result)
+                return Ok();  // Statut changé avec succès
+            else
+                return NotFound();  // Sortie non trouvée
+        }
+
+        [HttpPost("{id}/publier")]
+        public async Task<IActionResult> PublierSortie(int id)
+        {
+            var result = await this.SortieService.PublierSorties(id);
+            if (result)
+                return Ok();
+            else
+                return NotFound();
+        }
+
+        [HttpPut("{id}/changer-statut")]
+        public async Task<IActionResult> ChangerStatut(int id, [FromBody] StatutSortieEnum statut)
+        {
+            var resultat = await this.SortieService.ChangerStatutAsync(id, statut);
+
+            if (resultat == null)
+                return NotFound();
+
+            return NoContent();
+        }
 
 
 

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Application
 {
@@ -54,7 +55,42 @@ namespace Sortie.Application
             return await this.SortieRepository.GetRecentSorties(lastDays);
         }
 
+        public async Task<int> AddAsync(SortieDto sortie)
+        {
+            return await SortieRepository.AddAsync(sortie);
+        }
 
+        public async Task<bool> UpdateAsync(SortieDto sortie)
+        {
+            return await SortieRepository.UpdateAsync(sortie);
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            return await SortieRepository.DeleteAsync(id);
+        }
+
+
+
+        public async Task<bool> PublierSorties(int id)
+        {
+            return await SortieRepository.PublierSorties(id);
+        }
+
+        public async Task<bool> EnregistrerBrouillonAsync(int id)
+        {
+            return await SortieRepository.EnregistrerBrouillonAsync(id);  // Appel de la méthode du repository
+        }
+
+        public async Task<bool> SupprimerBrouillonsAsync(int id)
+        {
+            return await SortieRepository.SupprimerBrouillonsAsync(id);  // Appel du repository pour changer le statut
+        }
+
+        public async Task<SortieDto?> ChangerStatutAsync(int Id, StatutSortieEnum nouveauStatut)
+        {
+            return await SortieRepository.ChangerStatutAsync(Id, nouveauStatut);
+        }
 
     }
 }

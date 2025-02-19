@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Domain.Models
 {
@@ -50,7 +51,7 @@ namespace Sortie.Domain.Models
 
         public string Statut { get; set; } = null!;
 
-        public string StatutSortie { get; set; } = null!;
+        public string StatutSortie { get; set; } = StatutSortieEnum.Brouillon.ToFriendlyString();
 
         public virtual UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
 
