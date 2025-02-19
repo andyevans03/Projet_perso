@@ -140,6 +140,20 @@ namespace Sortie.API.Controllers
             }
         }
 
+        [HttpGet("recent/{lastDays}")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> GetRecentSorties(int lastDays)
+        {
+            if (lastDays <= 0)
+            {
+                return BadRequest("Le nombre de jours doit être supérieur à zéro.");
+            }
+
+            var sorties = await this.SortieService.GetRecentSorties(lastDays);
+            return Ok(sorties);
+        }
+
+
 
 
     }

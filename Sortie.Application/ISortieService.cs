@@ -23,5 +23,9 @@ namespace Sortie.Application
 
         Task<bool> DeleteReservation(int idUtilisateur, int idSortie);
 
+        Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays);
+
+
+
     }
 }

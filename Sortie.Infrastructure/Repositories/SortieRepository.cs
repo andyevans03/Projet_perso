@@ -199,6 +199,26 @@ namespace Sortie.Infrastructure.Repositories
             return true;
         }
 
+        public async Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays)
+        {
+            var dateLimite = DateTime.UtcNow.AddDays(-lastDays); 
+
+            var sorties = await _dbContext.Sorties
+                .Where(s => s.DateCreation >= dateLimite) 
+                .OrderByDescending(s => s.DateCreation) 
+                .Include(s => s.Participations)
+                .ThenInclude(u => u.IdUtilisateurNavigation)
+                .Include(s => s.Tags)
+                .Include(s => s.Categories)
+                .ToListAsync();
+
+            return _mapper.Map<List<SortieDto>>(sorties);
+        }
+
+
+
+
+
 
     }
 }
