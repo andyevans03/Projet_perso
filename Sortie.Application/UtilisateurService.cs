@@ -33,10 +33,11 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetByEmail(email);
         }
+      
 
-        //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
-        //{
-        //    //return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
-        //}
+        public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
+        {
+            return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
+        }
     }
 }

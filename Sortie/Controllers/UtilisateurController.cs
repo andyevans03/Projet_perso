@@ -48,20 +48,20 @@ namespace Sortie.API.Controllers
 
 
 
-        //[HttpPost("login")]
-        //public async Task<IActionResult> LoginAsync(LoginEntity login)
-        //{
-        //    var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
-        //    if (user != null)
-        //    {
-        //        var token = GenerateJwtToken(user);
-        //        return Ok(new { token, user });
-        //    }
-        //    else
-        //    {
-        //        return Unauthorized();
-        //    }
-        //}
+        [HttpPost("login")]
+        public async Task<IActionResult> LoginAsync(LoginEntity login)
+        {
+            var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
+            if (Utilisateur != null)
+            {
+                var token = GenerateJwtToken(Utilisateur);
+                return Ok(new { token, Utilisateur});
+           }
+            else
+            {
+                return Unauthorized();
+            }
+        }
 
         private string GenerateJwtToken(UtilisateurDto user)
         {
