@@ -11,6 +11,8 @@ namespace Sortie.Application
     {
         Task<IEnumerable<SignalementSortieDto>> GetAll();
 
+        Task<SignalementSortieDto> GetById(int id);
+
         Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto);
     }
 }

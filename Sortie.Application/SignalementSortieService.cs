@@ -23,6 +23,11 @@ namespace Sortie.Application
             return await this.SignalementSortieRepository.GetAllAsync();
         }
 
+        public async Task<SignalementSortieDto> GetById(int id)
+        {
+            return await this.SignalementSortieRepository.GetById(id);
+        }
+
         public async Task<SignalementSortieDto> Create(SignalementSortieDto s)
         {
 

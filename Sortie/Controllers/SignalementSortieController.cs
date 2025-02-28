@@ -29,6 +29,20 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
+        // Obtenir un signalement de sortie par son id
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<SignalementSortieDto>> GetById(int id)
+        {
+            var signalementSortie = await this.SignalementSortieService.GetById(id);
+            if (signalementSortie == null)
+            {
+                return NotFound();
+            }
+            return Ok(signalementSortie);
+        }
+
         // Créer un nouveau signalement de sortie
         // POST: api/<SignalementSortieController>
         [HttpPost]
