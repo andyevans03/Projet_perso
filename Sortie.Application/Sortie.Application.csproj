@@ -17,4 +17,6 @@
     <ProjectReference Include="..\Sortie.Domain\Sortie.Domain.csproj" />
   </ItemGroup>
 
+	
+
 </Project>

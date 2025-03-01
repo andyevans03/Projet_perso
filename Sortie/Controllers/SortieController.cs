@@ -4,6 +4,7 @@ using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using Sortie.Domain.Enums;
 using System.Net;
+using Microsoft.EntityFrameworkCore;
 
 namespace Sortie.API.Controllers
 {
@@ -155,11 +156,51 @@ namespace Sortie.API.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> CreateSortie([FromBody] SortieDto sortie)
+        [HttpPost("Création sorties")]
+        public async Task<IActionResult> CreateSortie([FromBody] SortieDto sortieDto)
         {
-            var sortieId = await this.SortieService.AddAsync(sortie);
-            return CreatedAtAction(nameof(GetById), new { id = sortieId }, sortie);
+
+            if (sortieDto == null)
+            {
+                return BadRequest("Les données de la sortie sont invalides.");
+            }
+
+            // 🔍 Ajoute ces logs pour voir les valeurs reçues
+            Console.WriteLine($"IdUtilisateurNavigation: {sortieDto.IdUtilisateurNavigation}");
+            Console.WriteLine($"IdUtilisateur: {sortieDto.IdUtilisateurDto}");
+
+            if (sortieDto.IdUtilisateurNavigation == null)
+            {
+                return BadRequest("L'utilisateur associé à la sortie est invalide ou manquant.");
+            }
+
+            try
+            {
+                // Appeler la couche Application pour ajouter la sortie
+                var createdSortie = await SortieService.AddSortie(sortieDto);
+
+                // Retourner la sortie créée avec un code HTTP 201 (Created)
+                return CreatedAtAction("GetSortieById", new { id = createdSortie.Id }, createdSortie);
+            }
+            catch (DbUpdateException ex)
+            {
+                return StatusCode(500, $"Erreur lors de l'enregistrement : {ex.InnerException?.Message}");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Erreur du serveur : {ex.Message}");
+            }
+        }
+
+        [HttpGet("sortie/{id}")]
+        public async Task<ActionResult<SortieDto>> GetSortieById(int id)
+        {
+            var sortie = await SortieService.GetSortieById(id);
+            if (sortie == null)
+            {
+                return NotFound();
+            }
+            return Ok(sortie);
         }
 
 

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
+using Newtonsoft.Json;
 
 namespace Sortie.Domain.Models
 {
@@ -53,13 +54,17 @@ namespace Sortie.Domain.Models
 
         public string StatutSortie { get; set; } = StatutSortieEnum.Brouillon.ToFriendlyString();
 
-        public virtual UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
+        public int IdUtilisateurDto { get; set; }
 
+        [JsonIgnore]
+        public UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
+
+        [JsonIgnore]
         public virtual ICollection<UtilisateurDto> Participants { get; set; } = new List<UtilisateurDto>();
 
-        public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
-        public virtual ICollection<TagDto> Tags { get; set; } = new List<TagDto>();
-        public virtual ICollection<CategorieDto> Categories { get; set; } = new List<CategorieDto>();
+        [JsonIgnore] public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
+        [JsonIgnore] public virtual ICollection<TagDto> Tags { get; set; } = new List<TagDto>();
+        [JsonIgnore] public virtual ICollection<CategorieDto> Categories { get; set; } = new List<CategorieDto>();
 
     }
 }

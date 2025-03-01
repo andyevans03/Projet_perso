@@ -19,6 +19,7 @@ namespace Sortie.Application
 
         Task<IEnumerable<UtilisateurDto>> GetParticipants(int sortieId);
 
+        Task<SortieDto> GetSortieById(int id);
 
         Task<IEnumerable<ParticipationDto>> GetReservations(int id);
 
@@ -26,7 +27,7 @@ namespace Sortie.Application
 
         Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays);
 
-        Task<int> AddAsync(SortieDto sortie);
+        Task<SortieDto> AddSortie(SortieDto sortieDto);
 
         Task<bool> UpdateAsync(SortieDto sortie);
 

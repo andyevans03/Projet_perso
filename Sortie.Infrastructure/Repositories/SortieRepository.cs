@@ -22,7 +22,7 @@ namespace Sortie.Infrastructure.Repositories
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<SortieDto>> GetAllAsync()
+        public new async Task<IEnumerable<SortieDto>> GetAllAsync()
         {
             var sortieList = await _dbContext.Sorties
                 .Include(s => s.Participations)
@@ -219,12 +219,64 @@ namespace Sortie.Infrastructure.Repositories
 
 
         // Ajouter une nouvelle sortie
-        public async Task<int> AddAsync(SortieDto sortieDto)
+        public async Task<SortieDto> AddSortie(SortieDto sortieDto)
         {
-            var sortie = _mapper.Map<Sortie.Infrastructure.Persistence.Entities.Sortie>(sortieDto);
+            var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
+            {
+                Id = sortieDto.Id,
+                Titre = sortieDto.Titre,
+                Description = sortieDto.Description,
+                DateSortie = sortieDto.DateSortie,
+                Latitude = sortieDto.Latitude,
+                Longitude = sortieDto.Longitude,
+                GooglePlaceId = sortieDto.GooglePlaceId,
+                Lieu = sortieDto.Lieu,
+                NbrParticipant = sortieDto.NbrParticipant,
+                MaxParticipant = sortieDto.MaxParticipant,
+                DateMaj = sortieDto.DateMaj,
+                DateCreation = sortieDto.DateCreation,
+                ImageUrl = sortieDto.ImageUrl,
+                Image1 = sortieDto.Image1,
+                Image2 = sortieDto.Image2,
+                Image3 = sortieDto.Image3,
+                Image4 = sortieDto.Image4,
+                Image5 = sortieDto.Image5,
+                Actif = sortieDto.Actif,
+                Statut = sortieDto.Statut,
+                StatutSortie = sortieDto.StatutSortie,
+                IdUtilisateur = sortieDto.IdUtilisateurDto  // Associer l'utilisateur à la sortie
+            };
+            // Ajouter la sortie à la base de données
             await _dbContext.Sorties.AddAsync(sortie);
             await _dbContext.SaveChangesAsync();
-            return sortie.Id; // 'Id' edoit etre défini
+
+            // Mapper l'entité Sortie en SortieDto
+            return new SortieDto
+            {
+
+                Id = sortie.Id,
+                Titre = sortieDto.Titre,
+                Description = sortie.Description,
+                DateSortie = sortie.DateSortie,
+                Latitude = sortie.Latitude,
+                Longitude = sortie.Longitude,
+                GooglePlaceId = sortie.GooglePlaceId,
+                Lieu = sortie.Lieu,
+                NbrParticipant = sortie.NbrParticipant,
+                MaxParticipant = sortie.MaxParticipant,
+                DateMaj = sortie.DateMaj,
+                DateCreation = sortie.DateCreation,
+                ImageUrl = sortie.ImageUrl,
+                Image1 = sortie.Image1,
+                Image2 = sortie.Image2,
+                Image3 = sortie.Image3,
+                Image4 = sortie.Image4,
+                Image5 = sortie.Image5,
+                Actif = sortie.Actif,
+                Statut = sortie.Statut,
+                StatutSortie = sortie.StatutSortie,
+                IdUtilisateurDto = sortie.IdUtilisateur
+            };
         }
 
         public async Task<bool> UpdateAsync(SortieDto sortieDto)
@@ -260,6 +312,46 @@ namespace Sortie.Infrastructure.Repositories
 
             await _dbContext.SaveChangesAsync();
             return true;
+        }
+
+        // Méthode pour récupérer une sortie par son ID (si besoin)
+        public async Task<SortieDto> GetSortieById(int id)
+        {
+            var sortie = await _dbContext.Sorties
+                .Where(s => s.Id == id)
+                .FirstOrDefaultAsync();
+
+            if (sortie == null)
+            {
+                return null;
+            }
+
+            // Mapper l'entité Sortie en DTO et le retourner
+            return new SortieDto
+            {
+                Id = sortie.Id,
+                Titre = sortie.Titre,
+                Description = sortie.Description,
+                DateSortie = sortie.DateSortie,
+                Latitude = sortie.Latitude,
+                Longitude = sortie.Longitude,
+                GooglePlaceId = sortie.GooglePlaceId,
+                Lieu = sortie.Lieu,
+                NbrParticipant = sortie.NbrParticipant,
+                MaxParticipant = sortie.MaxParticipant,
+                DateMaj = sortie.DateMaj,
+                DateCreation = sortie.DateCreation,
+                ImageUrl = sortie.ImageUrl,
+                Image1 = sortie.Image1,
+                Image2 = sortie.Image2,
+                Image3 = sortie.Image3,
+                Image4 = sortie.Image4,
+                Image5 = sortie.Image5,
+                Actif = sortie.Actif,
+                Statut = sortie.Statut,
+                StatutSortie = sortie.StatutSortie,
+                IdUtilisateurDto = sortie.IdUtilisateur
+            };
         }
 
 

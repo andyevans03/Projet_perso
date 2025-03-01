@@ -8,15 +8,17 @@ using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
 
+
 namespace Sortie.Application
 {
     public class SortieService : ISortieService
     {
         private readonly ISortieRepository SortieRepository;
-
-        public SortieService(ISortieRepository SortieRepository)
+        private readonly IUtilisateurRepository  UtilisateurRepository;
+        public SortieService(ISortieRepository SortieRepository, IUtilisateurRepository UtilisateurRepository)
         {
             this.SortieRepository = SortieRepository;
+            this.UtilisateurRepository = UtilisateurRepository;
         }
 
         public async Task<IEnumerable<SortieDto>> GetAll()
@@ -55,9 +57,28 @@ namespace Sortie.Application
             return await this.SortieRepository.GetRecentSorties(lastDays);
         }
 
-        public async Task<int> AddAsync(SortieDto sortie)
+        public async Task<SortieDto> AddSortie(SortieDto sortieDto)
         {
-            return await SortieRepository.AddAsync(sortie);
+            // Vérifier que l'utilisateur existe dans la base de données
+            var utilisateur = await this.UtilisateurRepository.GetById(sortieDto.IdUtilisateurDto);
+
+            if (utilisateur == null)
+            {
+                throw new InvalidOperationException("Utilisateur non trouvé");
+            }
+
+            // Associer l'utilisateur à la sortie DTO avant d'envoyer au repository
+            sortieDto.IdUtilisateurDto = utilisateur.Id;
+
+            // Appel au repository pour ajouter la sortie
+            var createdSortie = await this.SortieRepository.AddSortie(sortieDto);
+
+            return createdSortie;
+        }
+
+        public async Task<SortieDto> GetSortieById(int id)
+        {
+            return await SortieRepository.GetSortieById(id);
         }
 
         public async Task<bool> UpdateAsync(SortieDto sortie)
