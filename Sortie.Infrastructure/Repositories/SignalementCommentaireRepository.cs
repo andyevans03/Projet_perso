@@ -30,5 +30,24 @@ namespace Sortie.Infrastructure.Repositories
             return SignalementCommentaireEntityList;
         }
 
+        public async Task<SignalementCommentaireDto> GetById(int id)
+        {
+            var signalementCom = await _dbContext.SignalementCommentaires.FirstOrDefaultAsync(x => x.Id == id);
+            
+            return _mapper.Map<SignalementCommentaireDto>(signalementCom);
+        }
+
+        public async Task<SignalementCommentaireDto> UpdateSignalement(int id,String statut)
+        {
+            var signalementCom = await _dbContext.SignalementCommentaires.FirstOrDefaultAsync(x=>x.Id == id);
+            if (signalementCom == null)
+            {
+                return null;
+            }
+            signalementCom.StatutSignalementCommentaire = statut;
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<SignalementCommentaireDto>(signalementCom);
+        }
     }
 }

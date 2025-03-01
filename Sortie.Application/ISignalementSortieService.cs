@@ -14,5 +14,7 @@ namespace Sortie.Application
         Task<SignalementSortieDto> GetById(int id);
 
         Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto);
+
+        Task<SignalementSortieDto> UpdateSignalement(int id, String statut);
     }
 }

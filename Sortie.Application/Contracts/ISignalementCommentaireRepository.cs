@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 
@@ -7,7 +8,9 @@ namespace Sortie.Application.Contracts
     {
         Task<IEnumerable<SignalementCommentaireDto>> GetAllAsync();
 
-        // Task<SignalementCommentaireDto> GetById(int id);
+        Task<SignalementCommentaireDto> GetById(int id);
+
+        Task<SignalementCommentaireDto> UpdateSignalement(int id, String statut);
 
 
     }
