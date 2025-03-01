@@ -1,4 +1,5 @@
 ﻿using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,10 @@ namespace Sortie.Application
 
 
         Task<UtilisateurDto> GetByEmail(string email);
+
+        Task<bool> UpdateAsync(UtilisateurDto utilisateur);
+
+        Task<UtilisateurDto?> ChangerStatutAsync(int Id, StatutUtilisateurEnum nouveauStatut);
 
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
     }

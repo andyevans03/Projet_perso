@@ -1,5 +1,6 @@
 ﻿using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
@@ -32,6 +33,15 @@ namespace Sortie.Application
         public async Task<UtilisateurDto> GetByEmail(string email)
         {
             return await this.UtilisateurRepository.GetByEmail(email);
+        }
+
+        public async Task<bool> UpdateAsync(UtilisateurDto utilisateur)
+        {
+            return await UtilisateurRepository.UpdateAsync(utilisateur);
+        }
+        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, StatutUtilisateurEnum nouveauStatut)
+        {
+            return await UtilisateurRepository.ChangerStatutAsync(Id, nouveauStatut);
         }
 
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
