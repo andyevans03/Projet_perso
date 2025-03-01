@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Sortie.Application;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
@@ -40,11 +41,11 @@ namespace Sortie.API.Controllers
         {
             var Utilisateur = await this.UtilisateurService.GetById(id);
             if (Utilisateur == null)
-        {
-            return NotFound();
+            {
+                return NotFound();
+            }
+            return Ok(Utilisateur);
         }
-        return Ok(Utilisateur);
-}
 
 
 
@@ -62,6 +63,14 @@ namespace Sortie.API.Controllers
         //        return Unauthorized();
         //    }
         //}
+
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> UpdateSortie(int id, [FromBody] UtilisateurDto sortie)
+        {
+            sortie.Id = id;
+            var updated = await this.UtilisateurService.UpdateAsync(sortie);
+            return updated ? NoContent() : NotFound();
+        }
 
         private string GenerateJwtToken(UtilisateurDto user)
         {
@@ -83,5 +92,17 @@ namespace Sortie.API.Controllers
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
+
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> ChangerStatut(int id, [FromBody] StatutUtilisateurEnum statut)
+        {
+            var resultat = await this.UtilisateurService.ChangerStatutAsync(id, statut);
+
+            if (resultat == null)
+                return NotFound();
+
+            return NoContent();
+        }
     }
 }
