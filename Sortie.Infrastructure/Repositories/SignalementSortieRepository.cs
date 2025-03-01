@@ -54,5 +54,19 @@ namespace Sortie.Infrastructure.Repositories
             return createdSignalementSortieDto;
         }
 
+        public async Task<SignalementSortieDto> UpdateSignalement(int id, String statut)
+        {
+            var signalementSortie = await _dbContext.SignalementSorties.FirstOrDefaultAsync(x=>x.Id == id);
+            if(signalementSortie == null)
+            {
+                return null;
+            }
+            signalementSortie.StatutSignalementSortie = statut;
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<SignalementSortieDto>(signalementSortie);
+
+        }
+
     }
 }

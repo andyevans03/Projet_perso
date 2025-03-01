@@ -23,5 +23,15 @@ namespace Sortie.Application
 
             return await this.SignalementCommentaireRepository.GetAllAsync();
         }
+
+        public async Task<SignalementCommentaireDto> GetById(int id)
+        {
+            return await this.SignalementCommentaireRepository.GetById(id);
+        }
+
+        public async Task<SignalementCommentaireDto> UpdateSignalement(int id, String statut)
+        {
+            return await this.SignalementCommentaireRepository.UpdateSignalement(id, statut);
+        }
     }
 }
