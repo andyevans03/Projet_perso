@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,6 +30,12 @@ namespace Sortie.Infrastructure.Repositories
             return SignalementSortieEntityList;
         }
 
+        public async Task<SignalementSortieDto> GetById(int id)
+        {
+            var signalementSortie = await _dbContext.SignalementSorties.FirstOrDefaultAsync(x => x.Id == id);
+            return _mapper.Map<SignalementSortieDto>(signalementSortie);
+        }
+
         public async Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto)
         {
             if (signalementSortieDto == null)
@@ -46,5 +53,6 @@ namespace Sortie.Infrastructure.Repositories
 
             return createdSignalementSortieDto;
         }
+
     }
 }
