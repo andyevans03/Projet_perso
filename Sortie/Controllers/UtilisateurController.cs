@@ -4,6 +4,8 @@ using Microsoft.IdentityModel.Tokens;
 using Sortie.Application;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
+using Sortie.Infrastructure.Persistence.Entities;
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Security.Claims;
@@ -46,6 +48,19 @@ namespace Sortie.API.Controllers
         return Ok(Utilisateur);
 }
 
+        [HttpPatch("{id}/mail")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> ChangeMail(int id, string mail)
+        {
+            var changeMail = await this.UtilisateurService.ChangeMail(id,mail);
+            if (changeMail == null)
+            {
+                return NotFound($"Utilisateur avec ID {id} non trouvé.");
+            }
+            return Ok(changeMail);
+
+        }
 
 
         //[HttpPost("login")]
