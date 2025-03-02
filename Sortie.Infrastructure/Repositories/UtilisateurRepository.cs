@@ -49,6 +49,21 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
+        public async Task<UtilisateurDto> ChangeMail(int id, string email)
+        {
+            var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
+
+            if (Utilisateur == null)
+            {
+                return null; // Utilisateur non trouvé
+            }
+
+            Utilisateur.Email = email; // Modifier l'email
+            await _dbContext.SaveChangesAsync(); // Sauvegarder les modifications
+
+            return _mapper.Map<UtilisateurDto>(Utilisateur);
+        }
+
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //var Utilisateur = await _dbContext.Utilisateurs

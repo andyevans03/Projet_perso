@@ -17,6 +17,8 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> GetByEmail(string email);
 
+        Task<UtilisateurDto> ChangeMail(int id, string email);
+
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
     }
 }
