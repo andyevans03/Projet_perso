@@ -113,5 +113,10 @@ namespace Sortie.Application
             return await SortieRepository.ChangerStatutAsync(Id, nouveauStatut);
         }
 
+            public async Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title)
+    {
+        return await this.SortieRepository.SearchSortiesByTitle(title);
+    }
+
     }
 }
