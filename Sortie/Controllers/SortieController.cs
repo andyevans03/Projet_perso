@@ -256,18 +256,33 @@ namespace Sortie.API.Controllers
         }
 
         [HttpGet("search/title")]
-[ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
-[ProducesResponseType((int)HttpStatusCode.BadRequest)]
-public async Task<ActionResult<IEnumerable<SortieDto>>> SearchSortiesByTitle([FromQuery] string title)
-{
-    if (string.IsNullOrEmpty(title))
-    {
-        return BadRequest("Title query cannot be empty.");
-    }
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> SearchSortiesByTitle([FromQuery] string title)
+        {
+            if (string.IsNullOrEmpty(title))
+            {
+                return BadRequest("Title query cannot be empty.");
+            }
 
-    var sorties = await this.SortieService.SearchSortiesByTitle(title);
-    return Ok(sorties);
-}
+            var sorties = await this.SortieService.SearchSortiesByTitle(title);
+            return Ok(sorties);
+        }
+
+
+        [HttpGet("search/description")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> SearchSortiesByDescription([FromQuery] string description)
+        {
+            if (string.IsNullOrEmpty(description))
+            {
+                return BadRequest("Description query cannot be empty.");
+            }
+
+            var sorties = await this.SortieService.SearchSortiesByDescription(description);
+            return Ok(sorties);
+        }
 
 
 
