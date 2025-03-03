@@ -41,6 +41,7 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title);
 
+        Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description);
 
     }
 }
