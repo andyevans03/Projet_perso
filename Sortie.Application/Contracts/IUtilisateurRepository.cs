@@ -14,6 +14,8 @@ namespace Sortie.Application.Contracts
 
         Task<UtilisateurDto> ChangeMail(int id,string email);
 
+        Task<UtilisateurDto> ChangePassword(int id, string password);
+
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
     }
 }

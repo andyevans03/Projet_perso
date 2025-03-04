@@ -39,6 +39,13 @@ namespace Sortie.Application
             return await this.UtilisateurRepository.ChangeMail(id,email);
 
         }
+
+        public async Task<UtilisateurDto> ChangePassword(int id, string password)
+        {
+            return await this.UtilisateurRepository.ChangePassword(id, password);
+        }
+
+
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //return await this.UtilisateurRepository.AuthenticateUtilisateur(login);

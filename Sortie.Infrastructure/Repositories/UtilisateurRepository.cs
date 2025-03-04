@@ -64,6 +64,19 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
+        public async Task<UtilisateurDto> ChangePassword(int id, string password)
+        {
+            var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
+
+            if (Utilisateur == null)
+            {
+                return null; // Utilisateur non trouvé
+            }
+            Utilisateur.MotDePasse = password;
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<UtilisateurDto>(Utilisateur);
+        }
+
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //var Utilisateur = await _dbContext.Utilisateurs
