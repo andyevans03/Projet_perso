@@ -22,6 +22,7 @@ namespace Sortie.Application
         Task<UtilisateurDto> BlockUser(int id); 
 
 
+        Task<UtilisateurDto> ChangePassword(int id, string password);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
     }
 }

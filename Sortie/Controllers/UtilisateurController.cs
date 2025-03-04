@@ -62,6 +62,18 @@ namespace Sortie.API.Controllers
 
         }
 
+        [HttpPatch("{id}/mot-de-passe")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> ChangePassword(int id, string password)
+        {
+            var changePassword = await this.UtilisateurService.ChangePassword(id, password);
+            if (changePassword == null)
+            {
+                return NotFound($"Utilisateur avec ID {id} non trouvé.");
+            }
+            return Ok(changePassword);
+        }
 
         //[HttpPost("login")]
         //public async Task<IActionResult> LoginAsync(LoginEntity login)
