@@ -42,18 +42,18 @@ namespace Sortie.API.Controllers
         {
             var Utilisateur = await this.UtilisateurService.GetById(id);
             if (Utilisateur == null)
-        {
-            return NotFound();
+            {
+                return NotFound();
+            }
+            return Ok(Utilisateur);
         }
-        return Ok(Utilisateur);
-}
 
         [HttpPatch("{id}/mail")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
         public async Task<ActionResult<UtilisateurDto>> ChangeMail(int id, string mail)
         {
-            var changeMail = await this.UtilisateurService.ChangeMail(id,mail);
+            var changeMail = await this.UtilisateurService.ChangeMail(id, mail);
             if (changeMail == null)
             {
                 return NotFound($"Utilisateur avec ID {id} non trouvé.");
@@ -97,6 +97,21 @@ namespace Sortie.API.Controllers
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+        [HttpPost("{id}/block")]
+        [ProducesResponseType((int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> BlockUser(int id)
+        {
+            var utilisateur = await this.UtilisateurService.GetById(id);
+            if (utilisateur == null)
+                return NotFound();
+
+            await this.UtilisateurService.BlockUser(id);
+            return Ok();
+        }
+
+
+
 
     }
 }
