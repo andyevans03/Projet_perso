@@ -52,7 +52,7 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<bool> UpdateAsync(UtilisateurDto utililisateurDto)
         {
-            var utilisateurExistante = await _dbContext.Utilisateurs
+            var utilisateurExistant = await _dbContext.Utilisateurs
                 .Include(u => u.Participations)
                 .Include(u => u.Commentaires)
                 .Include(u => u.NoterSorties)
@@ -61,21 +61,21 @@ namespace Sortie.Infrastructure.Repositories
                 .Include(u => u.SortieFavorites)
                 .FirstOrDefaultAsync(u => u.Id == utililisateurDto.Id);
 
-            if (utilisateurExistante == null)
+            if (utilisateurExistant == null)
                 return false;
 
             //Met à jour uniquement les champs
-            utilisateurExistante.Nom = utililisateurDto.Nom;
-            utilisateurExistante.Prenom = utililisateurDto.Prenom;
-            utilisateurExistante.Latitude = utililisateurDto.Latitude;
-            utilisateurExistante.Longitude = utililisateurDto.Longitude;
-            utilisateurExistante.GooglePlaceId = utililisateurDto.GooglePlaceId;
-            utilisateurExistante.DateDeNaissance = utililisateurDto.DateDeNaissance;
-            utilisateurExistante.ImageUrl = utililisateurDto.ImageUrl;
-            utilisateurExistante.Genre = utililisateurDto.Genre;
-            utilisateurExistante.StatutUtilisateur = utililisateurDto.StatutUtilisateur;
+            utilisateurExistant.Nom = utililisateurDto.Nom;
+            utilisateurExistant.Prenom = utililisateurDto.Prenom;
+            utilisateurExistant.Latitude = utililisateurDto.Latitude;
+            utilisateurExistant.Longitude = utililisateurDto.Longitude;
+            utilisateurExistant.GooglePlaceId = utililisateurDto.GooglePlaceId;
+            utilisateurExistant.DateDeNaissance = utililisateurDto.DateDeNaissance;
+            utilisateurExistant.ImageUrl = utililisateurDto.ImageUrl;
+            utilisateurExistant.Genre = utililisateurDto.Genre;
+            utilisateurExistant.StatutUtilisateur = utililisateurDto.StatutUtilisateur;
 
-            _mapper.Map(utililisateurDto, utilisateurExistante);
+            _mapper.Map(utililisateurDto, utilisateurExistant);
 
             await _dbContext.SaveChangesAsync();
             return true;

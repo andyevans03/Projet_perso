@@ -65,10 +65,10 @@ namespace Sortie.API.Controllers
         //}
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> UpdateSortie(int id, [FromBody] UtilisateurDto sortie)
+        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UtilisateurDto utilisateur)
         {
-            sortie.Id = id;
-            var updated = await this.UtilisateurService.UpdateAsync(sortie);
+            utilisateur.Id = id;
+            var updated = await this.UtilisateurService.UpdateAsync(utilisateur);
             return updated ? NoContent() : NotFound();
         }
 
