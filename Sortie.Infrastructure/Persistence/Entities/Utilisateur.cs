@@ -47,4 +47,5 @@ public partial class Utilisateur
     public virtual ICollection<SortieFavorite> SortieFavorites { get; set; } = new List<SortieFavorite>();
 
     public virtual ICollection<Sortie> Sorties { get; set; } = new List<Sortie>();
+    public DateTimeOffset LockoutEnd { get; internal set; }
 }

@@ -39,7 +39,9 @@ namespace Sortie.Application.Contracts
 
         Task<bool> SupprimerBrouillonsAsync(int id);
 
+        Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title);
 
+        Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description);
 
     }
 }

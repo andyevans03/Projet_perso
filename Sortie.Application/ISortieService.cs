@@ -41,6 +41,9 @@ namespace Sortie.Application
 
         Task<SortieDto?> ChangerStatutAsync(int Id, StatutSortieEnum nouveauStatut);
 
+        Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title);
+
+        Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description);
 
     }
 }

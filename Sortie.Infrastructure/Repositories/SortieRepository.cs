@@ -421,6 +421,59 @@ namespace Sortie.Infrastructure.Repositories
             return true;
         }
 
+        public async Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title)
+{
+    var sorties = await _dbContext.Sorties
+        .Where(s => s.Titre.Contains(title))
+        .ToListAsync();
+
+    return sorties.Select(s => new SortieDto
+    {
+        Id = s.Id,
+        Titre = s.Titre,
+        Description = s.Description,
+        DateSortie = s.DateSortie,
+        Latitude = s.Latitude,
+        Longitude = s.Longitude,
+        Lieu = s.Lieu,
+        NbrParticipant = s.NbrParticipant,
+        MaxParticipant = s.MaxParticipant,
+        DateMaj = s.DateMaj,
+        DateCreation = s.DateCreation,
+        ImageUrl = s.ImageUrl,
+        Statut = s.Statut,
+        StatutSortie = s.StatutSortie,
+        Actif = s.Actif,
+        Prix = s.Prix
+    }).ToList();
+}
+
+public async Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description)
+{
+    var sorties = await _dbContext.Sorties
+        .Where(s => s.Description != null && s.Description.Contains(description))
+        .ToListAsync();
+
+    return sorties.Select(s => new SortieDto
+    {
+        Id = s.Id,
+        Titre = s.Titre,
+        Description = s.Description,
+        DateSortie = s.DateSortie,
+        Latitude = s.Latitude,
+        Longitude = s.Longitude,
+        Lieu = s.Lieu,
+        NbrParticipant = s.NbrParticipant,
+        MaxParticipant = s.MaxParticipant,
+        DateMaj = s.DateMaj,
+        DateCreation = s.DateCreation,
+        ImageUrl = s.ImageUrl,
+        Statut = s.Statut,
+        StatutSortie = s.StatutSortie,
+        Actif = s.Actif,
+        Prix = s.Prix
+    }).ToList();
+}
 
     }
 }

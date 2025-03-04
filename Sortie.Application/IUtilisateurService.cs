@@ -1,4 +1,5 @@
-﻿using Sortie.Domain.Entities;
+﻿using Microsoft.AspNetCore.Mvc;
+using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,8 @@ namespace Sortie.Application
         Task<UtilisateurDto> GetByEmail(string email);
 
         Task<UtilisateurDto> ChangeMail(int id, string email);
+        Task<UtilisateurDto> BlockUser(int id); 
+
 
         Task<UtilisateurDto> ChangePassword(int id, string password);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
