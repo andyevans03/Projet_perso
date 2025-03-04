@@ -33,8 +33,23 @@ namespace Sortie.Infrastructure.Repositories
             return CommentaireEntityList;
         }
 
-        public async Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire)
+        public async Task<CommentaireDto> CreateCommentaire(CommentaireRequest commentaire)
         {
+            // Vérification de l'entrée utilisateur
+            if (commentaire == null)
+            {
+                throw new ArgumentNullException(
+                    "Erreur dans CreateCommentaire(CommentaireRepository) : La requête de commentaire ne peut pas être nulle.");
+            }
+
+            if (string.IsNullOrWhiteSpace(commentaire.Contenu))
+            {
+                throw new ArgumentException(
+                    "Erreur dans CreateCommentaire(CommentaireRepository) : Le contenu du commentaire ne peut pas être vide.");
+            }
+
+            try
+            {
                 var nouveauCommentaire = new Commentaire
                 {
                     Contenu = commentaire.Contenu,
@@ -46,15 +61,15 @@ namespace Sortie.Infrastructure.Repositories
                 _dbContext.Commentaires.Add(nouveauCommentaire);
                 await _dbContext.SaveChangesAsync();
 
-                return new CommentaireDto
-                {
-                    Id = commentaire.Id,
-                    Contenu = commentaire.Contenu,
-                    DateCreation = commentaire.DateCreation,
-                    IdUtilisateur = commentaire.IdUtilisateur,
-                    IdSortie = commentaire.IdSortie
-                };
+                return _mapper.Map<CommentaireDto>(nouveauCommentaire);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    "Erreur dans CreateCommentaire(CommentaireRepository) : Une erreur est survenue lors de la création du commentaire.", ex);
+            }
         }
+
 
         public async Task<CommentaireDto> ModifyCommentaire(int id, string contenu)
         {

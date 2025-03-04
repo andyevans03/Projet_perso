@@ -44,7 +44,7 @@ namespace Sortie.API.Controllers
         [HttpPost]
         [ProducesResponseType(typeof(CategorieDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult> CreateCommentaire(CommentaireDto commentaire)
+        public async Task<ActionResult> CreateCommentaire(CommentaireRequest commentaire)
         {
                 if (commentaire == null || string.IsNullOrWhiteSpace(commentaire.Contenu))
                 {
@@ -56,7 +56,7 @@ namespace Sortie.API.Controllers
                 {
                     return NotFound();
                 }
-                return Ok();
+                return Ok(query);
         }
 
         [HttpPut("{id}")]
