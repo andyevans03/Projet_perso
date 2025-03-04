@@ -95,14 +95,19 @@ namespace Sortie.API.Controllers
 
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> ChangerStatut(int id, [FromBody] StatutUtilisateurEnum statut)
+        public async Task<IActionResult> ArchiverUtilisateur(int id)
         {
-            var resultat = await this.UtilisateurService.ChangerStatutAsync(id, statut);
+            var utilisateur = await this.UtilisateurService.GetById(id);
+            if (utilisateur == null)
+            {
+                return NotFound("Utilisateur non trouvé.");
+            }
 
-            if (resultat == null)
-                return NotFound();
+            utilisateur.StatutUtilisateur = "Archivé";
+            var updated = await this.UtilisateurService.UpdateAsync(utilisateur);
 
-            return NoContent();
+            return updated ? NoContent() : StatusCode(500, "Erreur lors de l'archivage.");
         }
+
     }
 }

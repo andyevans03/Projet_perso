@@ -50,47 +50,30 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
-        public async Task<bool> UpdateAsync(UtilisateurDto utililisateurDto)
+        public async Task<bool> UpdateAsync(UtilisateurDto utilisateurDto)
         {
-            var utilisateurExistant = await _dbContext.Utilisateurs
-                .Include(u => u.Participations)
-                .Include(u => u.Commentaires)
-                .Include(u => u.NoterSorties)
-                .Include(u => u.SignalementSorties)
-                .Include(u => u.SignalementCommentaires)
-                .Include(u => u.SortieFavorites)
-                .FirstOrDefaultAsync(u => u.Id == utililisateurDto.Id);
-
+            var utilisateurExistant = await _dbContext.Utilisateurs.FindAsync(utilisateurDto.Id);
             if (utilisateurExistant == null)
                 return false;
 
-            //Met à jour uniquement les champs
-            utilisateurExistant.Nom = utililisateurDto.Nom;
-            utilisateurExistant.Prenom = utililisateurDto.Prenom;
-            utilisateurExistant.Latitude = utililisateurDto.Latitude;
-            utilisateurExistant.Longitude = utililisateurDto.Longitude;
-            utilisateurExistant.GooglePlaceId = utililisateurDto.GooglePlaceId;
-            utilisateurExistant.DateDeNaissance = utililisateurDto.DateDeNaissance;
-            utilisateurExistant.ImageUrl = utililisateurDto.ImageUrl;
-            utilisateurExistant.Genre = utililisateurDto.Genre;
-            utilisateurExistant.StatutUtilisateur = utililisateurDto.StatutUtilisateur;
-
-            _mapper.Map(utililisateurDto, utilisateurExistant);
+            utilisateurExistant.StatutUtilisateur = utilisateurDto.StatutUtilisateur; // 🔹 Mise à jour du statut
 
             await _dbContext.SaveChangesAsync();
             return true;
         }
-        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, StatutUtilisateurEnum nouveauStatut)
+
+        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, string nouveauStatut)
         {
             var utilisateur = await _dbContext.Utilisateurs.FindAsync(Id);
             if (utilisateur == null)
                 return null;
 
-            utilisateur.StatutUtilisateur = nouveauStatut.ToString(); // Mise à jour du statut
-            await _dbContext.SaveChangesAsync(); // Sauvegarde en base
+            utilisateur.StatutUtilisateur = nouveauStatut;
+            await _dbContext.SaveChangesAsync();
 
-            return _mapper.Map<UtilisateurDto>(utilisateur); // Retourne l'utilisateur modifiée
+            return _mapper.Map<UtilisateurDto>(utilisateur);
         }
+
 
 
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)

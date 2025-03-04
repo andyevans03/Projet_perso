@@ -39,10 +39,11 @@ namespace Sortie.Application
         {
             return await UtilisateurRepository.UpdateAsync(utilisateur);
         }
-        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, StatutUtilisateurEnum nouveauStatut)
-        {
+        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, string nouveauStatut){
             return await UtilisateurRepository.ChangerStatutAsync(Id, nouveauStatut);
+
         }
+
 
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{

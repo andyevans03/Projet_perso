@@ -41,8 +41,6 @@ namespace Sortie.Domain.Models
         public string Genre { get; set; } = null!;
 
         public string StatutUtilisateur { get; set; } = null!;
-
-        public string StatutUtilisateurArc { get; set; } = StatutUtilisateurEnum.Actif.ToString();
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
 
         public virtual ICollection<NoterSortieDto> Notations { get; set; } = new List<NoterSortieDto>();

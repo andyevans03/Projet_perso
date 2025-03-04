@@ -20,7 +20,8 @@ namespace Sortie.Application
 
         Task<bool> UpdateAsync(UtilisateurDto utilisateur);
 
-        Task<UtilisateurDto?> ChangerStatutAsync(int Id, StatutUtilisateurEnum nouveauStatut);
+        Task<UtilisateurDto?> ChangerStatutAsync(int Id, string nouveauStatut);
+
 
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
     }

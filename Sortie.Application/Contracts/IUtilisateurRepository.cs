@@ -13,7 +13,8 @@ namespace Sortie.Application.Contracts
 
         Task<UtilisateurDto> GetByEmail(string email);
 
-        Task<UtilisateurDto?> ChangerStatutAsync(int Id, StatutUtilisateurEnum nouveauStatut);
+        Task<UtilisateurDto?> ChangerStatutAsync(int Id, string nouveauStatut);
+
 
         Task<bool> UpdateAsync(UtilisateurDto utililisateur);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
