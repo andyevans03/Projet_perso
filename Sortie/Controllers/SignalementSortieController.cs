@@ -61,7 +61,7 @@ namespace Sortie.API.Controllers
 
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         public async Task<ActionResult<SignalementSortieDto>> UpdateSignalement(int id, String statut)
         {
             if (statut == null || string.IsNullOrWhiteSpace(statut))
@@ -70,6 +70,19 @@ namespace Sortie.API.Controllers
             }
 
             var query = await this.SignalementSortieService.UpdateSignalement(id, statut);
+            if (query == null)
+            {
+                return NotFound();
+            }
+            return Ok();
+        }
+
+        [HttpPut("{id}/supprimersortie")]
+        [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<SignalementSortieDto>> DeleteSortie(int id)
+        {
+            var query = await this.SignalementSortieService.DeleteSortie(id);
             if (query == null)
             {
                 return NotFound();

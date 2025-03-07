@@ -5,8 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sortie.Application.Contracts;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using Sortie.Infrastructure.Persistence.Entities;
 
@@ -23,7 +25,10 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<IEnumerable<SignalementSortieDto>> GetAllAsync()
         {
-            var SignalementSortieList = await _dbContext.SignalementSorties.ToListAsync();
+            var SignalementSortieList = await _dbContext.SignalementSorties
+                .Include(s=>s.IdUtilisateurNavigation)
+                .Include(s=> s.IdSortieNavigation)
+                .ToListAsync();
 
             var SignalementSortieEntityList = _mapper.Map<List<SignalementSortieDto>>(SignalementSortieList);
 
@@ -32,7 +37,11 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<SignalementSortieDto> GetById(int id)
         {
-            var signalementSortie = await _dbContext.SignalementSorties.FirstOrDefaultAsync(x => x.Id == id);
+            var signalementSortie = await _dbContext.SignalementSorties
+                .Include(s => s.IdUtilisateurNavigation)
+                .Include(s => s.IdSortieNavigation)
+                .FirstOrDefaultAsync(x => x.Id == id);
+
             return _mapper.Map<SignalementSortieDto>(signalementSortie);
         }
 
@@ -56,12 +65,30 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<SignalementSortieDto> UpdateSignalement(int id, String statut)
         {
-            var signalementSortie = await _dbContext.SignalementSorties.FirstOrDefaultAsync(x=>x.Id == id);
-            if(signalementSortie == null)
+            var signalementSortie = await _dbContext.SignalementSorties.FirstOrDefaultAsync(x => x.Id == id);
+            if (signalementSortie == null)
             {
                 return null;
             }
             signalementSortie.StatutSignalementSortie = statut;
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<SignalementSortieDto>(signalementSortie);
+
+        }
+
+        public async Task<SignalementSortieDto> DeleteSortie(int id)
+        {
+            var signalementSortie = await _dbContext.SignalementSorties
+                .Include(s=> s.IdSortieNavigation)
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (signalementSortie == null)
+            {
+                return null;
+            }
+ 
+            signalementSortie.IdSortieNavigation.StatutSortie = StatutSortieEnum.Refuse.ToFriendlyString();
             await _dbContext.SaveChangesAsync();
 
             return _mapper.Map<SignalementSortieDto>(signalementSortie);

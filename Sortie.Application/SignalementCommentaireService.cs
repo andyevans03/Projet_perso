@@ -33,5 +33,10 @@ namespace Sortie.Application
         {
             return await this.SignalementCommentaireRepository.UpdateSignalement(id, statut);
         }
+
+        public async Task<SignalementCommentaireDto> UpdateCommentaire(int id, String content)
+        {
+            return await this.SignalementCommentaireRepository.UpdateCommentaire(id, content);
+        }
     }
 }
