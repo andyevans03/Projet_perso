@@ -38,5 +38,11 @@ namespace Sortie.Application
         {
             return await this.SignalementSortieRepository.UpdateSignalement(id, statut);
         }
+
+        public async Task<SignalementSortieDto> DeleteSortie(int id)
+        {
+            return await this.SignalementSortieRepository.DeleteSortie(id);
+        }
+
     }
 }

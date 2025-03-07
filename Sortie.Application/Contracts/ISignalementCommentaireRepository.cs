@@ -12,6 +12,8 @@ namespace Sortie.Application.Contracts
 
         Task<SignalementCommentaireDto> UpdateSignalement(int id, String statut);
 
+        Task<SignalementCommentaireDto> UpdateCommentaire(int id, String content);
+
 
     }
 }

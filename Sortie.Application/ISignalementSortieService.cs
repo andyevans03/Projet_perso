@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Models;
 
 namespace Sortie.Application
@@ -16,5 +17,9 @@ namespace Sortie.Application
         Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto);
 
         Task<SignalementSortieDto> UpdateSignalement(int id, String statut);
+
+        Task<SignalementSortieDto> DeleteSortie(int id);
+
+
     }
 }

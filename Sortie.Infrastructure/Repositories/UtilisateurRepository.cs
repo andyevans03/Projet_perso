@@ -28,8 +28,8 @@ namespace Sortie.Infrastructure.Repositories
                 .Include(u => u.Participations)
                 .Include(u => u.Commentaires)
                 .Include(u => u.NoterSorties)
-                .Include(u => u.SignalementSorties)
-                .Include(u => u.SignalementCommentaires)
+                //.Include(u => u.SignalementSorties)
+                //.Include(u => u.SignalementCommentaires)
                 .Include(u => u.SortieFavorites)
                 .ToListAsync();
 

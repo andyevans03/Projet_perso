@@ -59,5 +59,24 @@ namespace Sortie.API.Controllers
             }
             return Ok();
         }
+
+      
+        [HttpPut("{id}/modifiercommentaire")]
+        [ProducesResponseType(typeof(SignalementCommentaireDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<SignalementCommentaireDto>> UpdateCommentaire(int id, String content)
+        {
+            if (content == null || string.IsNullOrWhiteSpace(content))
+            {
+                return BadRequest("Le texte n'est pas valide.");
+            }
+
+            var query = await this.SignalementCommentaireService.UpdateCommentaire(id, content);
+            if (query == null)
+            {
+                return NotFound();
+            }
+            return Ok();
+        }
     }
 }
