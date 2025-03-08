@@ -29,8 +29,6 @@ namespace Sortie.Application
 
         Task<SortieDto> AddSortie(SortieDto sortieDto);
 
-        Task<bool> UpdateAsync(SortieDto sortie);
-
         Task<bool> DeleteAsync(int id);
 
         Task<bool> PublierSorties(int id);

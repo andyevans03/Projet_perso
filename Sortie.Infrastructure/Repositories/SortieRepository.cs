@@ -279,39 +279,33 @@ namespace Sortie.Infrastructure.Repositories
             };
         }
 
-        public async Task<bool> UpdateAsync(SortieDto sortieDto)
+        public async Task UpdateAsync(SortieDto sortieDto)
         {
-            var sortieExistante = await _dbContext.Sorties
-                .Include(s => s.Participations)
-                .Include(s => s.Commentaires)
-                .Include(s => s.Tags)
-                .Include(s => s.Categories)
-                .FirstOrDefaultAsync(s => s.Id == sortieDto.Id);
-
-            if (sortieExistante == null)
-                return false;
-
-            //Met à jour uniquement les champs
-            sortieExistante.Titre = sortieDto.Titre;
-            sortieExistante.Description = sortieDto.Description;
-            sortieExistante.DateSortie = sortieDto.DateSortie;
-            sortieExistante.Latitude = sortieDto.Latitude;
-            sortieExistante.Longitude = sortieDto.Longitude;
-            sortieExistante.Lieu = sortieDto.Lieu;
-            sortieExistante.MaxParticipant = sortieDto.MaxParticipant;
-            sortieExistante.ImageUrl = sortieDto.ImageUrl;
-            sortieExistante.Actif = sortieDto.Actif;
-            sortieExistante.Prix = sortieDto.Prix;
-            sortieExistante.GooglePlaceId = sortieDto.GooglePlaceId;
-            sortieExistante.NbrParticipant = sortieDto.NbrParticipant;
-            sortieExistante.DateMaj = sortieDto.DateMaj;
-            sortieExistante.Statut = sortieDto.Statut;
-            sortieExistante.StatutSortie = sortieDto.StatutSortie.ToString(); // Convertir en string
-
-            _mapper.Map(sortieDto, sortieExistante);
-
+            var sortie = await _dbContext.Sorties.FindAsync(sortieDto.Id);
+            if (sortie != null)
+            {
+                 sortie.Titre = sortieDto.Titre;
+                 sortie.Description = sortieDto.Description;
+                 sortie.DateSortie = sortieDto.DateSortie;
+                 sortie.Latitude = sortieDto.Latitude;
+                 sortie.Longitude = sortieDto.Longitude;
+                 sortie.GooglePlaceId = sortieDto.GooglePlaceId;
+                 sortie.Lieu = sortieDto.Lieu;
+                 sortie.NbrParticipant = sortieDto.NbrParticipant;
+                 sortie.MaxParticipant = sortieDto.MaxParticipant;
+                 sortie.DateMaj = sortieDto.DateMaj;
+                 sortie.DateCreation = sortieDto.DateCreation;
+                 sortie.ImageUrl = sortieDto.ImageUrl;
+                 sortie.Image1 = sortieDto.Image1;
+    sortie.Image2 = sortieDto.Image2;
+    sortie.Image3 = sortieDto.Image3;
+    sortie.Image4 = sortieDto.Image4;
+    sortie.Image5 = sortieDto.Image5;
+    sortie.Actif = sortieDto.Actif;
+    sortie.Statut = sortieDto.Statut;
+    sortie.StatutSortie = sortieDto.StatutSortie;
+            }
             await _dbContext.SaveChangesAsync();
-            return true;
         }
 
         // Méthode pour récupérer une sortie par son ID (si besoin)

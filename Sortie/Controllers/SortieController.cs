@@ -5,6 +5,7 @@ using Sortie.Domain.Models;
 using Sortie.Domain.Enums;
 using System.Net;
 using Microsoft.EntityFrameworkCore;
+using MediatR;
 
 namespace Sortie.API.Controllers
 {
@@ -15,12 +16,14 @@ namespace Sortie.API.Controllers
         private readonly ISortieService SortieService;
         private readonly IParticipationService ParticipationService;
         private readonly IConfiguration Configuration;
+        private readonly IMediator Mediator;
 
-        public SortieController(ISortieService sortieService, IParticipationService ParticipationService, IConfiguration configuration)
+        public SortieController(ISortieService sortieService, IParticipationService ParticipationService, IConfiguration configuration, IMediator mediator)
         {
             this.SortieService = sortieService;
             this.ParticipationService = ParticipationService;
             this.Configuration = configuration;
+            this.Mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
         // GET: api/<SortieController>
@@ -204,12 +207,24 @@ namespace Sortie.API.Controllers
         }
 
 
-        [HttpPatch("{id}")]
-        public async Task<IActionResult> UpdateSortie(int id, [FromBody] SortieDto sortie)
+        [HttpPut("Màj")]
+        public async Task<IActionResult> UpdateSortie(int id, [FromBody] Sortie.Application.Dtos.UpdateSortieDto sortieDto)
         {
-            sortie.Id = id;
-            var updated = await this.SortieService.UpdateAsync(sortie);
-            return updated ? NoContent() : NotFound();
+            if (id <= 0)
+                return BadRequest();
+
+            // Créer une commande avec le DTO et l'ID
+            var command = new Sortie.Application.Usecases.UpdateSortieCommand
+            {
+                Id = id,
+                SortieDto = sortieDto
+            };
+
+            var success = await this.Mediator.Send(command);
+            if (!success)
+                return NotFound();
+
+            return NoContent();  // Retourner un code HTTP 204 pour une mise à jour réussie
         }
 
 

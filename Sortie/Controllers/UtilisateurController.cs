@@ -4,7 +4,6 @@ using Microsoft.IdentityModel.Tokens;
 using Sortie.Application;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
@@ -109,18 +108,18 @@ namespace Sortie.API.Controllers
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
-        [HttpPost("{id}/block")]
-        [ProducesResponseType((int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<UtilisateurDto>> BlockUser(int id)
-        {
-            var utilisateur = await this.UtilisateurService.GetById(id);
-            if (utilisateur == null)
-                return NotFound();
+        //[HttpPost("{id}/block")]
+        //[ProducesResponseType((int)HttpStatusCode.OK)]
+        //[ProducesResponseType((int)HttpStatusCode.NotFound)]
+        //public async Task<ActionResult<UtilisateurDto>> BlockUser(int id)
+        //{
+          //  var utilisateur = await this.UtilisateurService.GetById(id);
+            //if (utilisateur == null)
+              //  return NotFound();
 
-            await this.UtilisateurService.BlockUser(id);
-            return Ok();
-        }
+            //await this.UtilisateurService.BlockUser(id);
+            //return Ok();
+        //}
 
 
 

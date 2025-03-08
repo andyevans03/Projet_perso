@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-using Sortie.Infrastructure;
+using MediatR;
 
 internal class Program
 {
@@ -17,6 +17,8 @@ internal class Program
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
         // Add services to the container.
+        builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Sortie.Application.Usecases.UpdateSortieCommandHandler).Assembly));
+
         builder.Services.AddApplicationServices();
 
         builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -25,7 +27,7 @@ internal class Program
 
         builder.Services.AddControllers();
 
-        builder.Services.AddDbContext < Sortie.Infrastructure.Persistence.Entities.M1i2425DbContext>(options =>
+        builder.Services.AddDbContext <Sortie.Infrastructure.Persistence.Entities.M1i2425DbContext>(options =>
             options.UseSqlServer(connectionString)
                    .LogTo(Console.WriteLine, LogLevel.Error));
 

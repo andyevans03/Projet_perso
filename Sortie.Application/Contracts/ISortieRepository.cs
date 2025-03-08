@@ -1,11 +1,12 @@
-﻿using Sortie.Domain.Entities;
-using Sortie.Domain.Models;
+﻿using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
+
+
 
 namespace Sortie.Application.Contracts
 {
@@ -29,7 +30,7 @@ namespace Sortie.Application.Contracts
 
         Task<SortieDto> GetSortieById(int id);
 
-        Task<bool> UpdateAsync(SortieDto sortie);
+        Task UpdateAsync(SortieDto sortieDto);
 
         Task<bool> DeleteAsync(int id);
 

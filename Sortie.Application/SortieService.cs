@@ -81,11 +81,6 @@ namespace Sortie.Application
             return await SortieRepository.GetSortieById(id);
         }
 
-        public async Task<bool> UpdateAsync(SortieDto sortie)
-        {
-            return await SortieRepository.UpdateAsync(sortie);
-        }
-
         public async Task<bool> DeleteAsync(int id)
         {
             return await SortieRepository.DeleteAsync(id);

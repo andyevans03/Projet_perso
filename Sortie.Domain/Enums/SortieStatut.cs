@@ -20,7 +20,7 @@
             return statut switch
             {
                 StatutSortieEnum.Brouillon => "Brouillon",
-                StatutSortieEnum.Publiee => "Publiée",
+                StatutSortieEnum.Publiee => "Publié",
                 StatutSortieEnum.Archive => "Archivé",
                 StatutSortieEnum.Refuse => "Refusé",
                 StatutSortieEnum.EnAttente => "En Attente",

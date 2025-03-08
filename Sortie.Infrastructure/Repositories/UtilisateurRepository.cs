@@ -88,23 +88,23 @@ namespace Sortie.Infrastructure.Repositories
         //    //return _mapper.Map<UtilisateurDto>(Utilisateur);
         //}
        
-        public async Task<UtilisateurDto> BlockUser(int id)
-        {
+        //public async Task<UtilisateurDto> BlockUser(int id)
+        //{
             // Récupérer l'utilisateur
-            var utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
+          //  var utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
 
-            if (utilisateur == null)
-            {
-                throw new Exception("Utilisateur non trouvé");
-            }
+           // if (utilisateur == null)
+            //{
+              //  throw new Exception("Utilisateur non trouvé");
+            //}
 
             // Bloquer l'utilisateur en définissant une date de verrouillage dans le futur
-            utilisateur.LockoutEnd = DateTimeOffset.MaxValue;//UtcNow.AddMinutes(); // Bloque pendant 30 minutes, par exemple
+            //utilisateur.LockoutEnd = DateTimeOffset.MaxValue;//UtcNow.AddMinutes(); // Bloque pendant 30 minutes, par exemple
 
             // Sauvegarder les modifications dans la base de données
-            await _dbContext.SaveChangesAsync();
-            return _mapper.Map<UtilisateurDto>(utilisateur);
-        }
+            //await _dbContext.SaveChangesAsync();
+            //return _mapper.Map<UtilisateurDto>(utilisateur);
+        //}
 
     }
 
