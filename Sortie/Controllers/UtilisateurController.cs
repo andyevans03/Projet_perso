@@ -113,13 +113,32 @@ namespace Sortie.API.Controllers
         //[ProducesResponseType((int)HttpStatusCode.NotFound)]
         //public async Task<ActionResult<UtilisateurDto>> BlockUser(int id)
         //{
-          //  var utilisateur = await this.UtilisateurService.GetById(id);
-            //if (utilisateur == null)
-              //  return NotFound();
+        //  var utilisateur = await this.UtilisateurService.GetById(id);
+        //if (utilisateur == null)
+        //  return NotFound();
 
-            //await this.UtilisateurService.BlockUser(id);
-            //return Ok();
+        //await this.UtilisateurService.BlockUser(id);
+        //return Ok();
         //}
+
+        //Recherche de Modérateurs par Nom/Prénom
+        [HttpGet("search")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
+        public async Task<ActionResult<IList<UtilisateurDto>>> SearchModerators(
+        [FromQuery] string? search)
+        {
+            // Vérifier si l'utilisateur est un Administrateur
+            //var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
+            //if (userRole != "Administrateur")
+            //{
+            //    return Unauthorized("Accès réservé aux administrateurs.");
+            //}
+
+            // Appel du service pour récupérer les modérateurs filtrés
+            var moderators = await UtilisateurService.GetModeratorsBySearch(search);
+            return Ok(moderators);
+        }
 
 
 

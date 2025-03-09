@@ -87,34 +87,43 @@ namespace Sortie.Infrastructure.Repositories
 
         //    //return _mapper.Map<UtilisateurDto>(Utilisateur);
         //}
-       
+
         //public async Task<UtilisateurDto> BlockUser(int id)
         //{
-            // Récupérer l'utilisateur
-          //  var utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
+        // Récupérer l'utilisateur
+        //  var utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
 
-           // if (utilisateur == null)
-            //{
-              //  throw new Exception("Utilisateur non trouvé");
-            //}
-
-            // Bloquer l'utilisateur en définissant une date de verrouillage dans le futur
-            //utilisateur.LockoutEnd = DateTimeOffset.MaxValue;//UtcNow.AddMinutes(); // Bloque pendant 30 minutes, par exemple
-
-            // Sauvegarder les modifications dans la base de données
-            //await _dbContext.SaveChangesAsync();
-            //return _mapper.Map<UtilisateurDto>(utilisateur);
+        // if (utilisateur == null)
+        //{
+        //  throw new Exception("Utilisateur non trouvé");
         //}
 
+        // Bloquer l'utilisateur en définissant une date de verrouillage dans le futur
+        //utilisateur.LockoutEnd = DateTimeOffset.MaxValue;//UtcNow.AddMinutes(); // Bloque pendant 30 minutes, par exemple
+
+        // Sauvegarder les modifications dans la base de données
+        //await _dbContext.SaveChangesAsync();
+        //return _mapper.Map<UtilisateurDto>(utilisateur);
+        //}
+
+        /// Recherche des modérateurs par nom ou prénom.
+        public async Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search)
+        {
+            return await _dbContext.Utilisateurs
+                .Where(u => u.StatutUtilisateur == "Modérateur"
+                    && (string.IsNullOrEmpty(search) || u.Nom.Contains(search) || u.Prenom.Contains(search)))
+                .Select(u => new UtilisateurDto
+                {
+                    Id = u.Id,
+                    Nom = u.Nom,
+                    Prenom = u.Prenom,
+                    Email = u.Email,
+                    ImageUrl = u.ImageUrl,
+                    DateCreation = u.DateCreation
+                })
+                .ToListAsync();
+        }
     }
-
-
-
-
-
-
-
-
 }
 
     
