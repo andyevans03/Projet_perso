@@ -9,10 +9,16 @@ namespace Sortie.Application.Contracts
 
         Task<UtilisateurDto> GetById(int id);
 
+        Task<bool> EmailExistsAsync(string email);
 
         Task<UtilisateurDto> GetByEmail(string email);
 
         Task<UtilisateurDto> ChangeMail(int id,string email);
+
+        Task<UtilisateurDto> AddUtilisateur(UtilisateurDto utilisateurDto);
+
+        Task<UtilisateurDto> GetUserById(int id);
+
         //Task<UtilisateurDto> BlockUser(int id);
 
         Task<UtilisateurDto> ChangePassword(int id, string password);

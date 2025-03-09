@@ -242,6 +242,7 @@ namespace Sortie.Infrastructure.Repositories
                 Image4 = sortieDto.Image4,
                 Image5 = sortieDto.Image5,
                 Actif = sortieDto.Actif,
+                //Prix= sortieDto.Prix,
                 Statut = sortieDto.Statut,
                 StatutSortie = sortieDto.StatutSortie,
                 IdUtilisateur = sortieDto.IdUtilisateurDto  // Associer l'utilisateur à la sortie
@@ -255,7 +256,7 @@ namespace Sortie.Infrastructure.Repositories
             {
 
                 Id = sortie.Id,
-                Titre = sortieDto.Titre,
+                Titre = sortie.Titre,
                 Description = sortie.Description,
                 DateSortie = sortie.DateSortie,
                 Latitude = sortie.Latitude,
@@ -273,6 +274,7 @@ namespace Sortie.Infrastructure.Repositories
                 Image4 = sortie.Image4,
                 Image5 = sortie.Image5,
                 Actif = sortie.Actif,
+                //Prix = sortie.Prix,
                 Statut = sortie.Statut,
                 StatutSortie = sortie.StatutSortie,
                 IdUtilisateurDto = sortie.IdUtilisateur
@@ -297,13 +299,14 @@ namespace Sortie.Infrastructure.Repositories
                  sortie.DateCreation = sortieDto.DateCreation;
                  sortie.ImageUrl = sortieDto.ImageUrl;
                  sortie.Image1 = sortieDto.Image1;
-    sortie.Image2 = sortieDto.Image2;
-    sortie.Image3 = sortieDto.Image3;
-    sortie.Image4 = sortieDto.Image4;
-    sortie.Image5 = sortieDto.Image5;
-    sortie.Actif = sortieDto.Actif;
-    sortie.Statut = sortieDto.Statut;
-    sortie.StatutSortie = sortieDto.StatutSortie;
+                 sortie.Image2 = sortieDto.Image2;
+                 sortie.Image3 = sortieDto.Image3;
+                 sortie.Image4 = sortieDto.Image4;
+                 sortie.Image5 = sortieDto.Image5;
+                 sortie.Actif = sortieDto.Actif;
+                 sortie.Prix = sortieDto.Prix;
+                 sortie.Statut = sortieDto.Statut;
+                 sortie.StatutSortie = sortieDto.StatutSortie;
             }
             await _dbContext.SaveChangesAsync();
         }
@@ -341,6 +344,7 @@ namespace Sortie.Infrastructure.Repositories
                 Image3 = sortie.Image3,
                 Image4 = sortie.Image4,
                 Image5 = sortie.Image5,
+                Prix = sortie.Prix,
                 Actif = sortie.Actif,
                 Statut = sortie.Statut,
                 StatutSortie = sortie.StatutSortie,

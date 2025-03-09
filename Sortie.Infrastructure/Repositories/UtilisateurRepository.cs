@@ -78,6 +78,57 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
+        public async Task<bool> EmailExistsAsync(string email)
+        {
+            return await _dbContext.Utilisateurs.AnyAsync(u => u.Email == email);
+        }
+
+        // Ajouter une nouvelle utilisateur
+        public async Task<UtilisateurDto> AddUtilisateur(UtilisateurDto utilisateurDto)
+        {
+            var utilisateur = new Sortie.Infrastructure.Persistence.Entities.Utilisateur
+            {
+                Id = utilisateurDto.Id,
+                Nom = utilisateurDto.Nom,
+                Prenom = utilisateurDto.Prenom,
+                Email = utilisateurDto.Email,
+                MotDePasse = utilisateurDto.MotDePasse,
+                Longitude = utilisateurDto.Longitude,
+                Latitude = utilisateurDto.Latitude,
+                GooglePlaceId = utilisateurDto.GooglePlaceId,
+                DateDeNaissance = utilisateurDto.DateDeNaissance,
+                DateMaj = utilisateurDto.DateMaj,
+                DateCreation = utilisateurDto.DateCreation,
+                ImageUrl = utilisateurDto.ImageUrl,
+                Genre = utilisateurDto.Genre,
+                StatutUtilisateur = utilisateurDto.StatutUtilisateur
+            };
+            // Ajouter la sortie à la base de données
+            await _dbContext.Utilisateurs.AddAsync(utilisateur);
+            await _dbContext.SaveChangesAsync();
+
+            // Mapper l'entité Sortie en SortieDto
+            return new UtilisateurDto
+            {
+
+                Id = utilisateur.Id,
+                Nom = utilisateur.Nom,
+                Prenom = utilisateur.Prenom,
+                Email = utilisateur.Email,
+                MotDePasse = utilisateur.MotDePasse,
+                Longitude = utilisateur.Longitude,
+                Latitude = utilisateur.Latitude,
+                GooglePlaceId = utilisateur.GooglePlaceId,
+                DateDeNaissance = utilisateur.DateDeNaissance,
+                DateMaj = utilisateur.DateMaj,
+                DateCreation = utilisateur.DateCreation,
+                ImageUrl = utilisateur.ImageUrl,
+                Genre = utilisateur.Genre,
+                StatutUtilisateur = utilisateur.StatutUtilisateur
+            };
+        }
+
+
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //var Utilisateur = await _dbContext.Utilisateurs
@@ -87,25 +138,54 @@ namespace Sortie.Infrastructure.Repositories
 
         //    //return _mapper.Map<UtilisateurDto>(Utilisateur);
         //}
-       
+
         //public async Task<UtilisateurDto> BlockUser(int id)
         //{
-            // Récupérer l'utilisateur
-          //  var utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
+        // Récupérer l'utilisateur
+        //  var utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
 
-           // if (utilisateur == null)
-            //{
-              //  throw new Exception("Utilisateur non trouvé");
-            //}
-
-            // Bloquer l'utilisateur en définissant une date de verrouillage dans le futur
-            //utilisateur.LockoutEnd = DateTimeOffset.MaxValue;//UtcNow.AddMinutes(); // Bloque pendant 30 minutes, par exemple
-
-            // Sauvegarder les modifications dans la base de données
-            //await _dbContext.SaveChangesAsync();
-            //return _mapper.Map<UtilisateurDto>(utilisateur);
+        // if (utilisateur == null)
+        //{
+        //  throw new Exception("Utilisateur non trouvé");
         //}
 
+        // Bloquer l'utilisateur en définissant une date de verrouillage dans le futur
+        //utilisateur.LockoutEnd = DateTimeOffset.MaxValue;//UtcNow.AddMinutes(); // Bloque pendant 30 minutes, par exemple
+
+        // Sauvegarder les modifications dans la base de données
+        //await _dbContext.SaveChangesAsync();
+        //return _mapper.Map<UtilisateurDto>(utilisateur);
+        //}
+
+        public async Task<UtilisateurDto> GetUserById(int id)
+        {
+            var utilisateur = await _dbContext.Utilisateurs
+                .Where(s => s.Id == id)
+                .FirstOrDefaultAsync();
+
+            if (utilisateur == null)
+            {
+                return null;
+            }
+
+            // Mapper l'entité Utilisateur en DTO et le retourner
+            return new UtilisateurDto
+            {
+                Id = utilisateur.Id,
+                Nom = utilisateur.Nom,
+                Prenom = utilisateur.Prenom,
+                Email = utilisateur.Email,
+                MotDePasse = utilisateur.MotDePasse,
+                Longitude = utilisateur.Longitude,
+                Latitude = utilisateur.Latitude,
+                GooglePlaceId = utilisateur.GooglePlaceId,
+                DateDeNaissance = utilisateur.DateDeNaissance,
+                DateMaj = utilisateur.DateMaj,
+                DateCreation = utilisateur.DateCreation,
+                ImageUrl = utilisateur.ImageUrl,
+                Genre = utilisateur.Genre
+            };
+        }
     }
 
 

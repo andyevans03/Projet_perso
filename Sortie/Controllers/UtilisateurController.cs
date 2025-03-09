@@ -61,6 +61,35 @@ namespace Sortie.API.Controllers
 
         }
 
+        [HttpPost("Création Utilisateurs")]
+        public async Task<IActionResult> CreateUser([FromBody] UtilisateurDto utilisateurDto)
+        {
+
+            if (utilisateurDto == null)
+            {
+                return BadRequest("Les données de la sortie sont invalides.");
+            }
+
+          
+
+            try
+            {
+                // Appeler la couche Application pour ajouter la sortie
+                var createdUser = await UtilisateurService.AddUser(utilisateurDto);
+
+                // Retourner l'utilisateur créé avec un code HTTP 201 (Created)
+                return CreatedAtAction(nameof(GetById), new { id = createdUser.Id }, createdUser);
+            }
+            catch (DbUpdateException ex)
+            {
+                return StatusCode(500, $"Erreur lors de l'enregistrement : {ex.InnerException?.Message}");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Erreur du serveur : {ex.Message}");
+            }
+        }
+
         [HttpPatch("{id}/mot-de-passe")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
