@@ -17,5 +17,7 @@ namespace Sortie.Application
         Task<CommentaireDto> ModifyCommentaire(int id, String contenu);
         Task<bool> DeleteCommentaire(int id);
 
+        Task<IEnumerable<CommentaireDto>> GetCommentairesRecents();
+
     }
 }

@@ -116,5 +116,17 @@ namespace Sortie.Infrastructure.Repositories
             var CommentaireEntityList = _mapper.Map<List<CommentaireDto>>(commentaires);
             return CommentaireEntityList;
         }
+
+        public async Task<IEnumerable<CommentaireDto>> GetCommentairesRecents()
+        {
+
+            var commentaires = await _dbContext.Commentaires
+                .OrderByDescending(s => s.DateCreation)
+                .Include(s => s.IdUtilisateurNavigation)
+                .Include(s=> s.IdSortieNavigation)
+                .ToListAsync();
+
+            return _mapper.Map<List<CommentaireDto>>(commentaires);
+        }
     }
 }
