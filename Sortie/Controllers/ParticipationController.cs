@@ -27,5 +27,13 @@ namespace Sortie.API.Controllers
             var list = await this.ParticipationService.GetAll();
             return Ok(list);
         }
+
+        [HttpPost("{idSortie}/{idUtilisateur}/decision")]
+        [ProducesResponseType(typeof(IEnumerable<ParticipationDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IList<ParticipationDto>>> DecideParticipationSortie(int idSortie, int idUtilisateur, [FromBody] bool decision)
+        {
+            var list = await this.ParticipationService.DecideParticipationSortie(idSortie, idUtilisateur, decision);
+            return Ok(list);
+        }
     }
 }
