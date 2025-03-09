@@ -299,6 +299,16 @@ namespace Sortie.API.Controllers
             return Ok(sorties);
         }
 
+        [HttpGet("organisateur/{idUtilisateur}")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> GetSortiesCreerParUtilisateur(int idUtilisateur)
+        {
+
+            var sorties = await this.SortieService.GetSortiesCreerParUtilisateur(idUtilisateur);
+            return Ok(sorties);
+        }
+
 
 
     }

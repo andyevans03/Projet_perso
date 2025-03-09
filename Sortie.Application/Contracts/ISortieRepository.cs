@@ -44,5 +44,8 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description);
 
+        Task<IEnumerable<SortieDto>> GetSortiesCreerParUtilisateur( int idUtilisateur);
+        
+
     }
 }

@@ -118,5 +118,9 @@ namespace Sortie.Application
             return await this.SortieRepository.SearchSortiesByDescription(description);
         }
 
+        public async Task<IEnumerable<SortieDto>> GetSortiesCreerParUtilisateur(int idUtilisateur)
+        {
+            return await this.SortieRepository.GetSortiesCreerParUtilisateur(idUtilisateur);
+        }
     }
 }

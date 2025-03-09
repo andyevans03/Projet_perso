@@ -43,5 +43,8 @@ namespace Sortie.Application
 
         Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description);
 
+        Task<IEnumerable<SortieDto>> GetSortiesCreerParUtilisateur( int idUtilisateur);
+
+
     }
 }

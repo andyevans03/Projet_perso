@@ -469,6 +469,13 @@ public async Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string desc
     }).ToList();
 }
 
+        public async Task<IEnumerable<SortieDto>> GetSortiesCreerParUtilisateur(int idUtilisateur)
+        {
+            var sorties = await _dbContext.Sorties.Where(s => s.IdUtilisateur == idUtilisateur).ToListAsync();
+
+            return _mapper.Map<List<SortieDto>>(sorties);
+
+        }
     }
 }
 
