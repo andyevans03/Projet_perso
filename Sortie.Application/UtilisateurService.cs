@@ -1,4 +1,5 @@
-﻿using Sortie.Application.Contracts;
+﻿using Microsoft.EntityFrameworkCore;
+using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using System;
@@ -123,5 +124,13 @@ namespace Sortie.Application
         //{
         //    //return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
         //}
+
+
+        /// Recherche des modérateurs par nom ou prénom.
+        /// Accessible uniquement aux administrateurs.
+        public async Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search)
+        {
+            return await this.UtilisateurRepository.GetModeratorsBySearch(search);
+        }
     }
 }

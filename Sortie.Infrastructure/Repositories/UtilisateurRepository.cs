@@ -157,6 +157,7 @@ namespace Sortie.Infrastructure.Repositories
         //return _mapper.Map<UtilisateurDto>(utilisateur);
         //}
 
+<<<<<<< HEAD
         public async Task<UtilisateurDto> GetUserById(int id)
         {
             var utilisateur = await _dbContext.Utilisateurs
@@ -185,16 +186,26 @@ namespace Sortie.Infrastructure.Repositories
                 ImageUrl = utilisateur.ImageUrl,
                 Genre = utilisateur.Genre
             };
+=======
+        /// Recherche des modérateurs par nom ou prénom.
+        public async Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search)
+        {
+            return await _dbContext.Utilisateurs
+                .Where(u => u.StatutUtilisateur == "Modérateur"
+                    && (string.IsNullOrEmpty(search) || u.Nom.Contains(search) || u.Prenom.Contains(search)))
+                .Select(u => new UtilisateurDto
+                {
+                    Id = u.Id,
+                    Nom = u.Nom,
+                    Prenom = u.Prenom,
+                    Email = u.Email,
+                    ImageUrl = u.ImageUrl,
+                    DateCreation = u.DateCreation
+                })
+                .ToListAsync();
+>>>>>>> searchModerator
         }
     }
-
-
-
-
-
-
-
-
 }
 
     
