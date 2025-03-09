@@ -84,6 +84,10 @@ public partial class M1i2425DbContext : DbContext
                 .HasColumnName("dateCreation");
             entity.Property(e => e.IdSortie).HasColumnName("idSortie");
             entity.Property(e => e.IdUtilisateur).HasColumnName("idUtilisateur");
+            entity.Property(e => e.StatutCommentaire)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('Actif')")
+                .HasColumnName("statutCommentaire");
 
             entity.HasOne(d => d.IdSortieNavigation).WithMany(p => p.Commentaires)
                 .HasForeignKey(d => d.IdSortie)
@@ -132,6 +136,10 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.DateParticipation)
                 .HasColumnType("date")
                 .HasColumnName("dateParticipation");
+            entity.Property(e => e.StatutParticipation)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('En attente')")
+                .HasColumnName("statutParticipation");
 
             entity.HasOne(d => d.IdSortieNavigation).WithMany(p => p.Participations)
                 .HasForeignKey(d => d.IdSortie)

@@ -21,6 +21,8 @@ namespace Sortie.Domain.Models
 
         public int NombreSignalements { get; set; }
 
+        public string StatutCommentaire { get; set; } = null!;
+
         public virtual ICollection<SignalementCommentaireDto> SignalementCommentaires { get; set; } = new List<SignalementCommentaireDto>();
     }
 }

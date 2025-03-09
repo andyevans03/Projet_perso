@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using Sortie.Domain.Models;
 
 namespace Sortie.Infrastructure.Persistence.Entities;
 
@@ -15,6 +14,8 @@ public partial class Commentaire
     public int IdUtilisateur { get; set; }
 
     public int IdSortie { get; set; }
+
+    public string StatutCommentaire { get; set; } = null!;
 
     public virtual Sortie IdSortieNavigation { get; set; } = null!;
 
