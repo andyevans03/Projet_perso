@@ -44,5 +44,11 @@ namespace Sortie.Application
             return this.CommentaireRepository.GetCommentaireBySortie(id);
             
         }
+
+        public Task<IEnumerable<CommentaireDto>> GetCommentairesRecents()
+        {
+            return this.CommentaireRepository.GetCommentairesRecents();
+
+        }
     }
 }

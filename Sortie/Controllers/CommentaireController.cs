@@ -90,6 +90,20 @@ namespace Sortie.API.Controllers
                 return Ok();
         }
 
-        
+        [HttpGet("recents")]
+        [ProducesResponseType(typeof(IEnumerable<CommentaireDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<IEnumerable<CommentaireDto>>> GetCommentairesRecents()
+        {
+
+            var commentaires = await this.CommentaireService.GetCommentairesRecents();
+            if (commentaires == null)
+            {
+                return NotFound();
+            }
+            return Ok(commentaires);
+        }
+
+
     }
 }
