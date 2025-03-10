@@ -248,6 +248,22 @@ namespace Sortie.API.Controllers
         }
 
 
+        [HttpPut("moderators/{id}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> UpdateModerator(int id, [FromBody] UtilisateurDto updatedModerator)
+        {
+            var success = await this.UtilisateurService.UpdateModerator(id, updatedModerator);
+
+            if (!success)
+            {
+                return NotFound();
+            }
+
+            return NoContent(); // 204 No Content response
+        }
+
+
 
     }
 }
