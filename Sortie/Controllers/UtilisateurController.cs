@@ -219,6 +219,21 @@ namespace Sortie.API.Controllers
 
         }
 
+        [HttpGet("moderators")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetModerators()
+        {
+            var moderators = await this.UtilisateurService.GetModerators();
+            
+            if (moderators == null || !moderators.Any())
+            {
+                return NotFound("No moderators found.");
+            }
+
+            return Ok(moderators);
+        }
+
 
 
     }

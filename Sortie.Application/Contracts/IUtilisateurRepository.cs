@@ -29,5 +29,8 @@ namespace Sortie.Application.Contracts
 
         Task<UtilisateurDto> BloquerUtilisateur(int id);
 
+        Task<IEnumerable<UtilisateurDto>> GetModerators();
+
+
     }
 }
