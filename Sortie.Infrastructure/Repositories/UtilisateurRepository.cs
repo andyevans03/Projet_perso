@@ -128,6 +128,25 @@ namespace Sortie.Infrastructure.Repositories
             };
         }
 
+         public async Task UpdateUser(UtilisateurDto utilisateurDto)
+        {
+            var utilisateur = await _dbContext.Utilisateurs.FindAsync(utilisateurDto.Id);
+            if (utilisateur != null)
+            {
+                utilisateur.Nom = utilisateurDto.Nom;
+                utilisateur.Prenom = utilisateurDto.Prenom;
+                utilisateur.Longitude = utilisateurDto.Longitude;
+                utilisateur.Latitude = utilisateurDto.Latitude;
+                utilisateur.GooglePlaceId = utilisateurDto.GooglePlaceId;
+                utilisateur.DateDeNaissance = utilisateurDto.DateDeNaissance;
+                utilisateur.DateMaj = utilisateurDto.DateMaj;
+                utilisateur.ImageUrl = utilisateurDto.ImageUrl;
+                utilisateur.Genre = utilisateurDto.Genre;
+            }
+            await _dbContext.SaveChangesAsync();
+        }
+
+
 
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
@@ -157,36 +176,7 @@ namespace Sortie.Infrastructure.Repositories
         //return _mapper.Map<UtilisateurDto>(utilisateur);
         //}
 
-<<<<<<< HEAD
-        public async Task<UtilisateurDto> GetUserById(int id)
-        {
-            var utilisateur = await _dbContext.Utilisateurs
-                .Where(s => s.Id == id)
-                .FirstOrDefaultAsync();
 
-            if (utilisateur == null)
-            {
-                return null;
-            }
-
-            // Mapper l'entité Utilisateur en DTO et le retourner
-            return new UtilisateurDto
-            {
-                Id = utilisateur.Id,
-                Nom = utilisateur.Nom,
-                Prenom = utilisateur.Prenom,
-                Email = utilisateur.Email,
-                MotDePasse = utilisateur.MotDePasse,
-                Longitude = utilisateur.Longitude,
-                Latitude = utilisateur.Latitude,
-                GooglePlaceId = utilisateur.GooglePlaceId,
-                DateDeNaissance = utilisateur.DateDeNaissance,
-                DateMaj = utilisateur.DateMaj,
-                DateCreation = utilisateur.DateCreation,
-                ImageUrl = utilisateur.ImageUrl,
-                Genre = utilisateur.Genre
-            };
-=======
         /// Recherche des modérateurs par nom ou prénom.
         public async Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search)
         {
@@ -203,7 +193,6 @@ namespace Sortie.Infrastructure.Repositories
                     DateCreation = u.DateCreation
                 })
                 .ToListAsync();
->>>>>>> searchModerator
         }
     }
 }

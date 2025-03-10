@@ -15,9 +15,9 @@ namespace Sortie.Application.Contracts
 
         Task<UtilisateurDto> ChangeMail(int id,string email);
 
-        Task<UtilisateurDto> AddUtilisateur(UtilisateurDto utilisateurDto);
+        Task UpdateUser(UtilisateurDto utilisateurDto);
 
-        Task<UtilisateurDto> GetUserById(int id);
+        Task<UtilisateurDto> AddUtilisateur(UtilisateurDto utilisateurDto);
 
         //Task<UtilisateurDto> BlockUser(int id);
 

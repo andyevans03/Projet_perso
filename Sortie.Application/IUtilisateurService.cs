@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Sortie.Application.Dtos;
 
 namespace Sortie.Application
 {
@@ -18,13 +19,12 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> GetByEmail(string email);
 
+        Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
+
         Task<UtilisateurDto> ChangeMail(int id, string email);
         //Task<UtilisateurDto> BlockUser(int id); 
 
         Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto);
-
-        Task<UtilisateurDto> GetUserById(int id);
-
 
         Task<UtilisateurDto> ChangePassword(int id, string password);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);

@@ -9,6 +9,9 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Security.Claims;
 using System.Text;
+using MediatR;
+using Sortie.Application.Usecases;
+using Sortie.Application.Dtos;
 
 namespace Sortie.API.Controllers
 {
@@ -19,10 +22,13 @@ namespace Sortie.API.Controllers
         private readonly IUtilisateurService UtilisateurService;
         private readonly IConfiguration Configuration;
 
-        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration)
+        private readonly IMediator Mediator;
+
+        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration, IMediator mediator)
         {
             this.UtilisateurService = UtilisateurService;
             this.Configuration = configuration;
+            this.Mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
         // GET: api/<UtilisateurController>
@@ -70,7 +76,7 @@ namespace Sortie.API.Controllers
                 return BadRequest("Les données de la sortie sont invalides.");
             }
 
-          
+
 
             try
             {
@@ -87,6 +93,35 @@ namespace Sortie.API.Controllers
             catch (Exception ex)
             {
                 return StatusCode(500, $"Erreur du serveur : {ex.Message}");
+            }
+        }
+
+        [HttpPut("Màj User")]
+        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
+        {
+            try
+            {
+                if (id != utilisateurDto.Id)
+                    return BadRequest("L'ID fourni dans l'URL ne correspond pas à celui de l'utilisateur.");
+
+                var result = await this.Mediator.Send(new UpdateUtilisateurCommand { UtilisateurDto = utilisateurDto });
+
+                if (!result)
+                    return NotFound($"Utilisateur avec l'ID {id} non trouvé.");
+
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Une erreur interne est survenue.");
             }
         }
 

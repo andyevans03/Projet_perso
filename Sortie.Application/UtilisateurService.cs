@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Sortie.Application.Contracts;
+using Sortie.Application.Dtos;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using System;
@@ -7,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Globalization;
 
 namespace Sortie.Application
 {
@@ -39,11 +41,6 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.ChangeMail(id, email);
 
-        }
-
-        public async Task<UtilisateurDto> GetUserById(int id)
-        {
-            return await this.UtilisateurRepository.GetUserById(id);
         }
 
         public async Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto)
@@ -109,8 +106,43 @@ namespace Sortie.Application
                    motDePasse.Any(char.IsUpper) &&
                    motDePasse.Any(ch => !char.IsLetterOrDigit(ch));
         }
-        
-        
+
+
+        public async Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto)
+        {
+            var utilisateur = await this.UtilisateurRepository.GetById(utilisateurDto.Id);
+            if (utilisateur == null)
+            {
+                throw new KeyNotFoundException("Utilisateur non trouvé.");
+            }
+
+            // Vérification que le nom et le prénom commencent par une majuscule
+            utilisateurDto.Nom = FormatName(utilisateurDto.Nom);
+            utilisateurDto.Prenom = FormatName(utilisateurDto.Prenom);
+
+            // Mise à jour de l'utilisateur
+            utilisateur.Nom = utilisateurDto.Nom;
+            utilisateur.Prenom = utilisateurDto.Prenom;
+            utilisateur.Longitude = utilisateurDto.Longitude;
+            utilisateur.Latitude = utilisateurDto.Latitude;
+            utilisateur.GooglePlaceId = utilisateurDto.GooglePlaceId;
+            utilisateur.DateDeNaissance = utilisateurDto.DateDeNaissance;
+            utilisateur.DateMaj = DateTime.UtcNow;
+            utilisateur.ImageUrl = utilisateurDto.ImageUrl;
+            utilisateur.Genre = utilisateurDto.Genre;
+
+            await this.UtilisateurRepository.UpdateUser(utilisateur);
+            return true;
+        }
+
+        private string FormatName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return name;
+
+            return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name.ToLower());
+        }
+
         public async Task<UtilisateurDto> ChangePassword(int id, string password)
         {
             return await this.UtilisateurRepository.ChangePassword(id, password);
