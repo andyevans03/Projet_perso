@@ -264,6 +264,22 @@ namespace Sortie.API.Controllers
         }
 
 
+        [HttpDelete("moderators/{id}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> DeleteModerator(int id)
+        {
+            var success = await this.UtilisateurService.DeleteModerator(id);
+
+            if (!success)
+            {
+                return NotFound();
+            }
+
+            return NoContent(); // 204 No Content response
+        }
+
+
 
     }
 }

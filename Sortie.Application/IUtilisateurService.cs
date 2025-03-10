@@ -40,6 +40,9 @@ namespace Sortie.Application
 
         Task<bool> UpdateModerator(int id, UtilisateurDto updatedModerator);
 
+        Task<bool> DeleteModerator(int id);
+
+
 
     }
 }
