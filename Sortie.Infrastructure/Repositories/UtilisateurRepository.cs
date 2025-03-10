@@ -239,20 +239,7 @@ namespace Sortie.Infrastructure.Repositories
 
         }
 
-        public async Task<IEnumerable<UtilisateurDto>> GetModerators()
-        {
-            return await _dbContext.Utilisateurs
-                .Where(u => u.StatutUtilisateur == "Modérateur") // Assuming "Moderator" is the role name
-                .Select(u => new UtilisateurDto
-                {
-                    Id = u.Id,
-                    Nom = u.Nom,
-                    Prenom = u.Prenom,
-                    Email = u.Email,
-                    StatutUtilisateur = u.StatutUtilisateur
-                })
-                .ToListAsync();
-        }
+        
     }
 }
 
