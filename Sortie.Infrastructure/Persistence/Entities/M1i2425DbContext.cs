@@ -345,6 +345,9 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.DateDeNaissance)
                 .HasColumnType("date")
                 .HasColumnName("dateDeNaissance");
+            entity.Property(e => e.DateEmbauche)
+                .HasColumnType("datetime")
+                .HasColumnName("dateEmbauche");
             entity.Property(e => e.DateMaj)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime")
