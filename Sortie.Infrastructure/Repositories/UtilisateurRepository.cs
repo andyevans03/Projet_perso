@@ -203,6 +203,18 @@ namespace Sortie.Infrastructure.Repositories
                 })
                 .ToListAsync();
         }
+
+        public async Task<UtilisateurDto> BloquerUtilisateur(int id)
+        {
+            var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x=> x.Id == id);
+            if(user == null)
+            {
+                return null;
+            }
+            user.StatutUtilisateur = "Bloqué";
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<UtilisateurDto>(user);
+        }
     }
 }
 

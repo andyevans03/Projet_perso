@@ -170,6 +170,20 @@ namespace Sortie.API.Controllers
         }
 
 
+        [HttpPatch("{id}/bloquer")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> BloquerUtilisateur(int id)
+        {
+            var bloquerUser = await this.UtilisateurService.BloquerUtilisateur(id);
+            if (bloquerUser == null)
+            {
+                return NotFound($"Utilisateur avec ID {id} non trouvé.");
+            }
+            return Ok(bloquerUser);
+
+        }
+
 
 
     }
