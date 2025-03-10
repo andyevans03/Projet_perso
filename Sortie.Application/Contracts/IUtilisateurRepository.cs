@@ -34,6 +34,9 @@ namespace Sortie.Application.Contracts
         Task<UtilisateurDto?> GetModeratorById(int id);
 
 
+        Task<bool> UpdateAsync(UtilisateurDto utilisateur);
+
+
 
     }
 }

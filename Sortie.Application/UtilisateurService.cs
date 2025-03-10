@@ -179,5 +179,24 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetModeratorById(id);
         }
+
+
+                public async Task<bool> UpdateModerator(int id, UtilisateurDto updatedModerator)
+        {
+            var existingModerator = await this.UtilisateurRepository.GetModeratorById(id);
+
+            if (existingModerator == null)
+            {
+                return false; // Not found
+            }
+
+            // Update only the necessary fields
+            existingModerator.Nom = updatedModerator.Nom;
+            existingModerator.Prenom = updatedModerator.Prenom;
+            existingModerator.Email = updatedModerator.Email;
+            existingModerator.StatutUtilisateur = "Modérateur"; // Ensure it's still a moderator
+
+            return await this.UtilisateurRepository.UpdateAsync(existingModerator);
+        }
     }
 }

@@ -269,6 +269,28 @@ namespace Sortie.Infrastructure.Repositories
                 })
                 .FirstOrDefaultAsync();
         }
+
+
+        public async Task<bool> UpdateAsync(UtilisateurDto utilisateur)
+            {
+                var existingUser = await _dbContext.Utilisateurs.FindAsync(utilisateur.Id);
+
+                if (existingUser == null)
+                {
+                    return false;
+                }
+
+                // Update fields
+                existingUser.Nom = utilisateur.Nom;
+                existingUser.Prenom = utilisateur.Prenom;
+                existingUser.Email = utilisateur.Email;
+                existingUser.StatutUtilisateur = "Modérateur"; // Ensure it's a moderator
+
+                _dbContext.Utilisateurs.Update(existingUser);
+                await _dbContext.SaveChangesAsync();
+
+                return true;
+            }
     }
 }
 
