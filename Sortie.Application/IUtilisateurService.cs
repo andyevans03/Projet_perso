@@ -30,5 +30,7 @@ namespace Sortie.Application
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 
         Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search);
+
+        Task<UtilisateurDto> BloquerUtilisateur(int id);
     }
 }
