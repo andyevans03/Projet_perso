@@ -31,6 +31,9 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<UtilisateurDto>> GetModerators();
 
+        Task<UtilisateurDto?> GetModeratorById(int id);
+
+
 
     }
 }
