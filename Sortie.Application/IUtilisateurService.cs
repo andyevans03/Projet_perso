@@ -38,5 +38,8 @@ namespace Sortie.Application
         Task<UtilisateurDto?> GetModeratorById(int id);
 
 
+        Task<bool> UpdateModerator(int id, UtilisateurDto updatedModerator);
+
+
     }
 }
