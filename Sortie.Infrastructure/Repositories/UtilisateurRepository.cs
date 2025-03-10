@@ -291,6 +291,23 @@ namespace Sortie.Infrastructure.Repositories
 
                 return true;
             }
+
+
+            public async Task<bool> DeleteAsync(int id)
+            {
+                var existingUser = await _dbContext.Utilisateurs.FindAsync(id);
+
+                if (existingUser == null)
+                {
+                    return false;
+                }
+
+                _dbContext.Utilisateurs.Remove(existingUser);
+                await _dbContext.SaveChangesAsync();
+
+                return true;
+            }
+
     }
 }
 

@@ -198,5 +198,18 @@ namespace Sortie.Application
 
             return await this.UtilisateurRepository.UpdateAsync(existingModerator);
         }
+
+
+        public async Task<bool> DeleteModerator(int id)
+{
+    var moderator = await this.UtilisateurRepository.GetModeratorById(id);
+
+    if (moderator == null)
+    {
+        return false; // Not found
+    }
+
+    return await this.UtilisateurRepository.DeleteAsync(id);
+}
     }
 }

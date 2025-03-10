@@ -36,6 +36,9 @@ namespace Sortie.Application.Contracts
 
         Task<bool> UpdateAsync(UtilisateurDto utilisateur);
 
+        Task<bool> DeleteAsync(int id);
+
+
 
 
     }
