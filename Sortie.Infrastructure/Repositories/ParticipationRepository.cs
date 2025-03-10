@@ -45,18 +45,20 @@ namespace Sortie.Infrastructure.Repositories
             var participation = await _dbContext.Participations
             .FirstOrDefaultAsync(s => s.IdSortie == idSortie && s.IdUtilisateur == idUtilisateur);
 
-            if(participation == null)
+            if (participation == null)
             {
                 return false;
             }
 
-            if(decision)
+            if (decision)
             {
                 participation.StatutParticipation = "Validé";
-            }else
+            }
+            else
             {
                 participation.StatutParticipation = "Refusé";
             }
+
 
             await _dbContext.SaveChangesAsync();
 

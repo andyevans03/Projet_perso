@@ -18,10 +18,36 @@ namespace Sortie.Application
             this.NoterSortieRepository = NoterSortieRepository;
         }
 
+        public Task<NoterSortieDto> CreateNoteSortie(NoterSortieDto note)
+        {
+            return this.NoterSortieRepository.CreateNoteSortie(note);
+        }
+
+        public Task<bool> DeleteNoteSortie(int idSortie, int idUtilisateur)
+        {
+            return this.NoterSortieRepository.DeleteNoteSortie(idSortie, idUtilisateur);
+
+        }
+
         public async Task<IEnumerable<NoterSortieDto>> GetAll()
         {
 
             return await this.NoterSortieRepository.GetAllAsync();
+        }
+
+        public Task<IEnumerable<UtilisateurDto>> GetNoteursDeSortie(int idSortie)
+        {
+            return this.NoterSortieRepository.GetNoteursDeSortie(idSortie);
+        }
+
+        public Task<IEnumerable<SortieDto>> GetSortiesNoterParUtilisateur(int idUtilisateur)
+        {
+            return this.NoterSortieRepository.GetSortiesNoterParUtilisateur(idUtilisateur);
+        }
+
+        public Task<NoterSortieDto> ModifyNoteSortie(NoterSortieDto note)
+        {
+            return this.NoterSortieRepository.ModifyNoteSortie(note);
         }
     }
 }

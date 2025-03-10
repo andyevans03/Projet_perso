@@ -30,7 +30,7 @@ namespace Sortie.Infrastructure.Repositories
                 .Include(s => s.Commentaires)
                 .Include(s => s.Tags)
                 .Include(s => s.Categories)
-
+                .Include(s => s.NoterSorties)
                 .ToListAsync();
 
             var sortieDtoList = _mapper.Map<List<SortieDto>>(sortieList);
@@ -45,6 +45,7 @@ namespace Sortie.Infrastructure.Repositories
                  .ThenInclude(u => u.IdUtilisateurNavigation)
                  .Include(s => s.Tags)
                  .Include(s => s.IdUtilisateurNavigation)
+                 .Include(s => s.NoterSorties)
                  .FirstOrDefaultAsync(x => x.Id == id);
             return _mapper.Map<SortieDto>(sortie);
         }

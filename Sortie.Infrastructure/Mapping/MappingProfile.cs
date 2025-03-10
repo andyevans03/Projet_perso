@@ -31,14 +31,15 @@ namespace Sortie.Infrastructure.Mapping
                 .ForMember(s => s.Commentaires, opt => opt.MapFrom(src => src.Commentaires))
                 .ForMember(s => s.Tags, opt => opt.MapFrom(src => src.Tags))
                 .ForMember(s => s.Categories, opt => opt.MapFrom(src => src.Categories))
-                .ForMember(s => s.IdUtilisateurDto, opt => opt.MapFrom(src => src.IdUtilisateur));  // Mapper simplement IdUtilisateur
-                
- 
+                .ForMember(s => s.IdUtilisateurDto, opt => opt.MapFrom(src => src.IdUtilisateur)) // Mapper simplement IdUtilisateur
+                .ForMember(s => s.Note, opt => opt.MapFrom(src => src.NoterSorties.Any() ? src.NoterSorties.Average(n => n.Note) : 0)); // Moyenne des notes 
+
+
             CreateMap<SortieDto, Sortie.Infrastructure.Persistence.Entities.Sortie>()
                 .ForMember(s => s.IdUtilisateur, opt => opt.MapFrom(src => src.IdUtilisateurDto))// Mapper IdUtilisateur de SortieDto à Sortie
-                .ForMember(s => s.IdUtilisateurNavigation, opt => opt.Ignore()) ;// Ignorer la propriété de navigation  
-  
-                
+                .ForMember(s => s.IdUtilisateurNavigation, opt => opt.Ignore());// Ignorer la propriété de navigation  
+
+
             CreateMap<Categorie, CategorieDto>()
                 .ReverseMap();
 
@@ -57,12 +58,12 @@ namespace Sortie.Infrastructure.Mapping
                 .ReverseMap();
 
             CreateMap<SignalementSortie, SignalementSortieDto>()
-                .ForMember(s=> s.TitreSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.Titre))
+                .ForMember(s => s.TitreSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.Titre))
                 .ForMember(s => s.DescritpionSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.Description))
                 .ForMember(s => s.DateCreationSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.DateCreation))
                 .ForMember(s => s.LieuSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.Lieu))
                 .ForMember(s => s.StatutSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.StatutSortie))
-                .ForMember(s=> s.NomUtilisateur, opt => opt.MapFrom(src=> src.IdUtilisateurNavigation.Nom))
+                .ForMember(s => s.NomUtilisateur, opt => opt.MapFrom(src => src.IdUtilisateurNavigation.Nom))
                 .ReverseMap();
 
 
@@ -73,7 +74,7 @@ namespace Sortie.Infrastructure.Mapping
                 .ReverseMap();
 
             CreateMap<SignalementCommentaire, SignalementCommentaireDto>()
-                .ForMember(s=> s.ContentCommentaire, opt => opt.MapFrom(src => src.IdCommentaireNavigation.Contenu))
+                .ForMember(s => s.ContentCommentaire, opt => opt.MapFrom(src => src.IdCommentaireNavigation.Contenu))
                 .ForMember(s => s.NomUtilisateur, opt => opt.MapFrom(src => src.IdUtilisateurNavigation.Nom))
                 .ForMember(s => s.PrenomUtilisateur, opt => opt.MapFrom(src => src.IdUtilisateurNavigation.Prenom))
                 .ForMember(s => s.IdSortie, opt => opt.MapFrom(src => src.IdCommentaireNavigation.IdSortie))
