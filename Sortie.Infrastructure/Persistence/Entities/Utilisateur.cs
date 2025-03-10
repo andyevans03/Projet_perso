@@ -33,6 +33,8 @@ public partial class Utilisateur
 
     public string StatutUtilisateur { get; set; } = null!;
 
+    public DateTime? DateEmbauche { get; set; }
+
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
 
     public virtual ICollection<NoterSortie> NoterSorties { get; set; } = new List<NoterSortie>();

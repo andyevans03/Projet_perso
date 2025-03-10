@@ -56,6 +56,8 @@ namespace Sortie.Domain.Models
 
         public int IdUtilisateurDto { get; set; }
 
+        public double? Note { get; set; }
+
         [JsonIgnore]
         public UtilisateurDto IdUtilisateurNavigation { get; set; } = null!;
 

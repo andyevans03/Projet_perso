@@ -39,6 +39,7 @@ namespace Sortie.Domain.Models
         public string Genre { get; set; } = null!;
 
         public string StatutUtilisateur { get; set; } = null!;
+        public DateTime? DateEmbauche { get; set; }
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
 

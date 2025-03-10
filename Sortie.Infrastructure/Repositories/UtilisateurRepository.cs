@@ -177,6 +177,35 @@ namespace Sortie.Infrastructure.Repositories
         //}
 
 
+        public async Task<UtilisateurDto> GetUserById(int id)
+        {
+            var utilisateur = await _dbContext.Utilisateurs
+                .Where(s => s.Id == id)
+                .FirstOrDefaultAsync();
+
+            if (utilisateur == null)
+            {
+                return null;
+            }
+
+            // Mapper l'entité Utilisateur en DTO et le retourner
+            return new UtilisateurDto
+            {
+                Id = utilisateur.Id,
+                Nom = utilisateur.Nom,
+                Prenom = utilisateur.Prenom,
+                Email = utilisateur.Email,
+                MotDePasse = utilisateur.MotDePasse,
+                Longitude = utilisateur.Longitude,
+                Latitude = utilisateur.Latitude,
+                GooglePlaceId = utilisateur.GooglePlaceId,
+                DateDeNaissance = utilisateur.DateDeNaissance,
+                DateMaj = utilisateur.DateMaj,
+                DateCreation = utilisateur.DateCreation,
+                ImageUrl = utilisateur.ImageUrl,
+                Genre = utilisateur.Genre
+            };
+        }
         /// Recherche des modérateurs par nom ou prénom.
         public async Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search)
         {
@@ -193,6 +222,21 @@ namespace Sortie.Infrastructure.Repositories
                     DateCreation = u.DateCreation
                 })
                 .ToListAsync();
+
+
+        }
+
+        public async Task<UtilisateurDto> BloquerUtilisateur(int id)
+        {
+            var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x=> x.Id == id);
+            if(user == null)
+            {
+                return null;
+            }
+            user.StatutUtilisateur = "Bloqué";
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<UtilisateurDto>(user);
+
         }
     }
 }

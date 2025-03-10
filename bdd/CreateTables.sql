@@ -10,11 +10,12 @@ CREATE TABLE Utilisateur (
     dateDeNaissance DATE NOT NULL,
     dateCreation DATETIME DEFAULT GETDATE(),
     dateMaj DATETIME DEFAULT GETDATE(),
+    dateEmbauche DATETIME,
     imageUrl NVARCHAR(500) NULL,
     genre NVARCHAR(50) NOT NULL 
         CONSTRAINT CK_Utilisateur_Genre CHECK (genre IN ('Homme', 'Femme', 'Non binaire')),
     statutUtilisateur NVARCHAR(50) NOT NULL DEFAULT 'Utilisateur' 
-        CONSTRAINT CK_StatutUtilisateur CHECK (statutUtilisateur IN ('Utilisateur', 'Modérateur', 'Administrateur', 'Bloqué'))
+        CONSTRAINT CK_StatutUtilisateur CHECK (statutUtilisateur IN ('Utilisateur', 'Modérateur', 'Administrateur', 'Bloqué', 'Archivé'))
 );
 
 CREATE TABLE Sortie (

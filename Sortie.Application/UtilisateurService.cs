@@ -164,5 +164,10 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetModeratorsBySearch(search);
         }
+
+        public async Task<UtilisateurDto> BloquerUtilisateur(int id)
+        {
+            return await this.UtilisateurRepository.BloquerUtilisateur(id);
+        }
     }
 }
