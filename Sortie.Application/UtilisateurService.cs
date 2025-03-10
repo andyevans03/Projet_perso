@@ -174,5 +174,10 @@ namespace Sortie.Application
         {
             return await UtilisateurRepository.GetModerators();
         }
+
+        public async Task<UtilisateurDto?> GetModeratorById(int id)
+        {
+            return await this.UtilisateurRepository.GetModeratorById(id);
+        }
     }
 }

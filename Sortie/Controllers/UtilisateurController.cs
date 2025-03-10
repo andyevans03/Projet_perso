@@ -234,6 +234,19 @@ namespace Sortie.API.Controllers
             return Ok(moderators);
         }
 
+        [HttpGet("moderators/{id}")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> GetModeratorById(int id)
+        {
+            var moderator = await this.UtilisateurService.GetModeratorById(id);
+            if (moderator == null)
+            {
+                return NotFound();
+            }
+            return Ok(moderator);
+        }
+
 
 
     }
