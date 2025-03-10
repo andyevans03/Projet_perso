@@ -29,7 +29,7 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetById(id);
         }
-        
+
         public async Task<UtilisateurDto> GetByEmail(string email)
         {
             return await this.UtilisateurRepository.GetByEmail(email);
@@ -39,10 +39,13 @@ namespace Sortie.Application
         {
             return await UtilisateurRepository.UpdateAsync(utilisateur);
         }
-        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, string nouveauStatut){
-            return await UtilisateurRepository.ChangerStatutAsync(Id, nouveauStatut);
 
+        public async Task<bool> ArchiverUtilisateur(int id)
+        {
+            return await UtilisateurRepository.ArchiverUtilisateur(id);
         }
+
+
 
 
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)

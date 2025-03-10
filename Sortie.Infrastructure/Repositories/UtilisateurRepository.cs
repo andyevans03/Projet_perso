@@ -62,17 +62,20 @@ namespace Sortie.Infrastructure.Repositories
             return true;
         }
 
-        public async Task<UtilisateurDto?> ChangerStatutAsync(int Id, string nouveauStatut)
+        public async Task<bool> ArchiverUtilisateur(int id)
         {
-            var utilisateur = await _dbContext.Utilisateurs.FindAsync(Id);
+            var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
             if (utilisateur == null)
-                return null;
+                return false; // L'utilisateur n'existe pas
 
-            utilisateur.StatutUtilisateur = nouveauStatut;
-            await _dbContext.SaveChangesAsync();
+            utilisateur.StatutUtilisateur = "Archivé"; // Modification du statut
+            await _dbContext.SaveChangesAsync(); // Sauvegarde en base
 
-            return _mapper.Map<UtilisateurDto>(utilisateur);
+            return true;
         }
+
+
+
 
 
 

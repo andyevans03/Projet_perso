@@ -97,17 +97,14 @@ namespace Sortie.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> ArchiverUtilisateur(int id)
         {
-            var utilisateur = await this.UtilisateurService.GetById(id);
-            if (utilisateur == null)
-            {
-                return NotFound("Utilisateur non trouvé.");
-            }
+            var success = await this.UtilisateurService.ArchiverUtilisateur(id);
 
-            utilisateur.StatutUtilisateur = "Archivé";
-            var updated = await this.UtilisateurService.UpdateAsync(utilisateur);
+            if (!success)
+                return NotFound(new { message = "Utilisateur non trouvé." });
 
-            return updated ? NoContent() : StatusCode(500, "Erreur lors de l'archivage.");
+            return Ok(new { message = "Utilisateur archivé avec succès." });
         }
+
 
     }
 }
