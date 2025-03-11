@@ -252,9 +252,6 @@ namespace Sortie.Infrastructure.Repositories
                 .Where(u=> u.StatutUtilisateur == "Utilisateur")
                 .FirstOrDefaultAsync(x=> x.Id == id);
 
-            if(user == null)
-
-            var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
             if (user == null)
 
             {

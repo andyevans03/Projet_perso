@@ -192,6 +192,7 @@ namespace Sortie.Application
         public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
         {
             return await this.UtilisateurRepository.DebloquerUtilisateur(id);
+        }
 
         public async Task<IEnumerable<UtilisateurDto>> GetModerators()
         {
