@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using Sortie.Infrastructure.Persistence.Entities;
 using System;
@@ -43,7 +44,7 @@ namespace Sortie.Infrastructure.Repositories
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
-        
+
         public async Task<UtilisateurDto> GetByEmail(string email)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Email == email);
@@ -144,6 +145,18 @@ namespace Sortie.Infrastructure.Repositories
                 utilisateur.Genre = utilisateurDto.Genre;
             }
             await _dbContext.SaveChangesAsync();
+
+        }
+        public async Task<bool> ArchiverUtilisateur(int id)
+        {
+            var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
+            if (utilisateur == null)
+                return false; // L'utilisateur n'existe pas
+
+            utilisateur.StatutUtilisateur = "Archivé"; // Modification du statut
+            await _dbContext.SaveChangesAsync(); // Sauvegarde en base
+
+            return true;
         }
 
 

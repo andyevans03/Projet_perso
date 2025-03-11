@@ -1,5 +1,6 @@
 ﻿using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Application.Contracts
 {
@@ -22,6 +23,8 @@ namespace Sortie.Application.Contracts
         //Task<UtilisateurDto> BlockUser(int id);
 
         Task<UtilisateurDto> ChangePassword(int id, string password);
+
+        Task<bool> ArchiverUtilisateur(int id);
 
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 

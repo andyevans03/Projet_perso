@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Sortie.Application;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
@@ -47,11 +48,11 @@ namespace Sortie.API.Controllers
         {
             var Utilisateur = await this.UtilisateurService.GetById(id);
             if (Utilisateur == null)
-            {
-                return NotFound();
-            }
-            return Ok(Utilisateur);
-        }
+                {
+                    return NotFound();
+                }
+                return Ok(Utilisateur);
+                }
 
         [HttpPatch("{id}/mail")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
@@ -295,6 +296,20 @@ namespace Sortie.API.Controllers
                 var moderators = await UtilisateurService.FilterModeratorsByDate(dateEmbaucheMin.Value, dateEmbaucheMax.Value);
                 return Ok(moderators);
             }
+
+
+
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> ArchiverUtilisateur(int id)
+        {
+            var success = await this.UtilisateurService.ArchiverUtilisateur(id);
+
+            if (!success)
+                return NotFound(new { message = "Utilisateur non trouvé." });
+
+            return Ok(new { message = "Utilisateur archivé avec succès." });
+        }
 
 
     }
