@@ -9,12 +9,14 @@ using System.Threading.Tasks;
 using Sortie.Domain.Enums;
 
 
+
 namespace Sortie.Application
 {
     public class SortieService : ISortieService
     {
         private readonly ISortieRepository SortieRepository;
         private readonly IUtilisateurRepository  UtilisateurRepository;
+   
         public SortieService(ISortieRepository SortieRepository, IUtilisateurRepository UtilisateurRepository)
         {
             this.SortieRepository = SortieRepository;
@@ -122,5 +124,16 @@ namespace Sortie.Application
         {
             return await this.SortieRepository.GetSortiesCreerParUtilisateur(idUtilisateur);
         }
+
+
+        public async Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top)
+        {
+            return await SortieRepository.GetPopularSortiesAsync(top);
+        }
+       
+
+
+
+
     }
 }
