@@ -440,6 +440,15 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<List<UtilisateurDto>>(utilisateurs);
         }
 
+        public async Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom)
+        {
+            var utilisateurs = await _dbContext.Utilisateurs
+                .Where(u => u.Nom.Contains(nom) && u.StatutUtilisateur == "Utilisateur")
+                .ToListAsync();
+
+            return _mapper.Map<List<UtilisateurDto>>(utilisateurs);
+        }
+
     }
 }
 

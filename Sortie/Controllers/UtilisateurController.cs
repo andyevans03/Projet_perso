@@ -369,6 +369,20 @@ namespace Sortie.API.Controllers
             return Ok(utilisateurs);
         }
 
+        [HttpGet("searchByName")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetUsersByName([FromQuery] string nom)
+        {
+            if (string.IsNullOrWhiteSpace(nom))
+            {
+                return BadRequest("Le nom est obligatoire pour la recherche.");
+            }
+
+            var users = await this.UtilisateurService.GetUsersByName(nom);
+            return Ok(users);
+        }
+
 
 
 
