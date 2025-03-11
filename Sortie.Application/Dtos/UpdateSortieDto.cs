@@ -2,7 +2,7 @@ namespace Sortie.Application.Dtos
 {
     public class UpdateSortieDto
     {
-        public string Titre { get; set; } = null!;
+        public string Titre { get; set; }
 
         public string? Description { get; set; }
 
@@ -14,7 +14,7 @@ namespace Sortie.Application.Dtos
 
         public string? GooglePlaceId { get; set; }
 
-        public string Lieu { get; set; } = null!;
+        public string Lieu { get; set; }
 
         public int NbrParticipant { get; set; }
 
@@ -40,7 +40,7 @@ namespace Sortie.Application.Dtos
 
         public double? Prix { get; set; }
 
-        public string Statut { get; set; } = null!;
+        public string Statut { get; set; }
 
         public string StatutSortie { get; set; }
     }

@@ -105,48 +105,39 @@ namespace Sortie.API.Controllers
             }
         }
 
-        [HttpPut("{id}/MAJ USER")]
-        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UtilisateurDto utilisateurDto)
+        [HttpPut("MajUser/{id}")]
+        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
         {
+            if (id != utilisateurDto.Id)
+            {
+                return BadRequest("L'ID fourni dans l'URL ne correspond pas à celui de l'utilisateur.");
+            }
+
             try
             {
-                // Vérification que l'ID dans l'URL correspond à celui du DTO
-                if (id != utilisateurDto.Id)
-                {
-                    _logger.LogWarning($"L'ID dans l'URL ({id}) ne correspond pas à celui du DTO ({utilisateurDto.Id}).");
-                    return BadRequest("L'ID fourni dans l'URL ne correspond pas à celui de l'utilisateur.");
-                }
-
-                // Appel du service pour mettre à jour l'utilisateur
-                var result = await this.UtilisateurService.UpdateUser(utilisateurDto);
+                var result = await this.Mediator.Send(new UpdateUtilisateurCommand { UtilisateurDto = utilisateurDto });
 
                 if (!result)
                 {
-                    _logger.LogWarning($"Utilisateur avec l'ID {id} non trouvé.");
                     return NotFound($"Utilisateur avec l'ID {id} non trouvé.");
                 }
 
-                // Mise à jour réussie
-                _logger.LogInformation($"Utilisateur avec l'ID {id} mis à jour avec succès.");
-                return NoContent();
+                return NoContent(); // Retourne 204 No Content en cas de succès
             }
             catch (KeyNotFoundException ex)
             {
-                // Gestion de l'exception où l'utilisateur n'est pas trouvé
                 _logger.LogWarning($"Utilisateur non trouvé : {ex.Message}");
-                return NotFound(ex.Message);
+                return NotFound(ex.Message); // Renvoie un code 404 avec le message d'erreur
             }
-            catch (ArgumentException ex)
+            catch (DbUpdateException dbEx)
             {
-                // Gestion des erreurs de validation ou d'arguments
-                _logger.LogWarning($"Argument invalide : {ex.Message}");
-                return BadRequest(ex.Message);
+                _logger.LogError($"Erreur de mise à jour dans la base de données : {dbEx.Message}");
+                return StatusCode(500, "Une erreur est survenue lors de la mise à jour de l'utilisateur.");
             }
             catch (Exception ex)
             {
-                // Log des erreurs inattendues
-                _logger.LogError($"Erreur interne lors de la mise à jour de l'utilisateur : {ex.Message}");
-                return StatusCode(500, "Une erreur est survenue.");
+                _logger.LogError($"Erreur lors de la mise à jour de l'utilisateur : {ex.Message}");
+                return StatusCode(500, "Une erreur interne est survenue lors de la mise à jour de l'utilisateur.");
             }
         }
 

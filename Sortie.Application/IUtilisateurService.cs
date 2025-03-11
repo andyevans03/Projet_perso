@@ -23,7 +23,7 @@ namespace Sortie.Application
 
         Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId);
 
-        Task<bool> UpdateUser(UtilisateurDto utilisateurDto);
+        Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
 
         Task<UtilisateurDto> ChangeMail(int id, string email);
         //Task<UtilisateurDto> BlockUser(int id); 

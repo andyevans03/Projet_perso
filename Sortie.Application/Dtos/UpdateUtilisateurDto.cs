@@ -4,13 +4,13 @@ namespace Sortie.Application.Dtos
     {
         public int Id { get; set; }
 
-        public string Nom { get; set; } = null!;
+        public string Nom { get; set; }
 
-        public string Prenom { get; set; } = null!;
+        public string Prenom { get; set; }
 
-        public string Email { get; set; } = null!;
+        public string Email { get; set; }
 
-        public string MotDePasse { get; set; } = null!;
+        public string MotDePasse { get; set; }
 
         public double? Latitude { get; set; }
 
@@ -26,9 +26,9 @@ namespace Sortie.Application.Dtos
 
         public string? ImageUrl { get; set; }
 
-        public string Genre { get; set; } = null!;
+        public string Genre { get; set; }
 
-        public string StatutUtilisateur { get; set; } = null!;
+        public string StatutUtilisateur { get; set; }
 
     }
 }    

@@ -167,7 +167,6 @@ namespace Sortie.Infrastructure.Repositories
                 utilisateur.DateMaj = utilisateurDto.DateMaj;
                 utilisateur.ImageUrl = utilisateurDto.ImageUrl;
                 utilisateur.Genre = utilisateurDto.Genre;
-                utilisateur.StatutUtilisateur = utilisateurDto.StatutUtilisateur;
             }
             await _dbContext.SaveChangesAsync();
 
