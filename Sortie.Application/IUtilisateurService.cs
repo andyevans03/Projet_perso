@@ -1,6 +1,6 @@
 ﻿﻿using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Entities;
-﻿using Sortie.Domain.Entities;
+using Sortie.Domain.Entities;
 using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System;
@@ -18,7 +18,7 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> GetById(int id);
 
-
+        Task<bool> ArchiverUtilisateur(int id);
         Task<UtilisateurDto> GetByEmail(string email);
 
         Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
