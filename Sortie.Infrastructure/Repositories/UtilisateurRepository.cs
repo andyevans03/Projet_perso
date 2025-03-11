@@ -175,14 +175,15 @@ namespace Sortie.Infrastructure.Repositories
         {
             var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
             if (utilisateur == null)
-                return false; // L'utilisateur n'existe pas
+            {
+                return false;
+            }
 
-            utilisateur.StatutUtilisateur = "Archivé"; // Modification du statut
-            await _dbContext.SaveChangesAsync(); // Sauvegarde en base
+            utilisateur.StatutUtilisateur = "Archivé";
+            await _dbContext.SaveChangesAsync();
 
             return true;
         }
-
 
 
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)

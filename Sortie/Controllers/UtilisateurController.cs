@@ -73,7 +73,6 @@ namespace Sortie.API.Controllers
                 return NotFound($"Utilisateur avec ID {id} non trouvé.");
             }
             return Ok(changeMail);
-
         }
 
         [HttpPost("Création Utilisateurs")]

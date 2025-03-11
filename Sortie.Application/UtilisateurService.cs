@@ -165,11 +165,6 @@ namespace Sortie.Application
             return await UtilisateurRepository.ArchiverUtilisateur(id);
         }
 
-
-        //public async Task<UtilisateurDto> BlockUser(int id)
-        //{
-        //  return await this.UtilisateurRepository.BlockUser(id);
-        //}
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
