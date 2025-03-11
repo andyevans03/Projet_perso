@@ -481,6 +481,42 @@ public async Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string desc
             return _mapper.Map<List<SortieDto>>(sorties);
 
         }
+
+
+        public async Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top)
+        {
+            return await _dbContext.Sorties
+                .Include(s => s.Participations)
+                .OrderByDescending(s => s.Participations.Count)
+                .Take(top)
+                .Select(s => new SortieDto
+                {
+                    Id = s.Id,
+                    Titre = s.Titre,
+                    Description = s.Description,
+                    DateSortie = s.DateSortie,
+                    Latitude = s.Latitude,
+                    Longitude = s.Longitude,
+                    GooglePlaceId = s.GooglePlaceId,
+                    Lieu = s.Lieu,
+                    NbrParticipant = s.Participations.Count,
+                    MaxParticipant = s.MaxParticipant,
+                    DateMaj = s.DateMaj,
+                    DateCreation = s.DateCreation,
+                    ImageUrl = s.ImageUrl,
+                    Actif = s.Actif,
+                    Prix = s.Prix,
+                    Statut = s.Statut,
+                    StatutSortie = s.StatutSortie,
+                    IdUtilisateurDto = s.IdUtilisateur,
+                    Note = s.NoterSorties.Any() ? s.NoterSorties.Average(ns => ns.Note) : 0
+                })
+                .ToListAsync();
+        }
+
+
+
+
     }
 }
 

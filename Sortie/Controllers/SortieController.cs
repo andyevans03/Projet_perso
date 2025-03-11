@@ -310,6 +310,22 @@ namespace Sortie.API.Controllers
         }
 
 
+        [HttpGet("popular")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> GetPopularSorties([FromQuery] int top = 5)
+        {
+            var sorties = await this.SortieService.GetPopularSortiesAsync(5);
+            return Ok(sorties);
+        }
+
+
+
+
+
+
+
+
+
 
     }
 }
