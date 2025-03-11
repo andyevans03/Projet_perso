@@ -30,12 +30,15 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto);
 
-        Task<UtilisateurDto> ChangePassword(int id, string password);
+        Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 
         Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search);
 
         Task<UtilisateurDto> BloquerUtilisateur(int id);
+
+
+        Task<UtilisateurDto> DebloquerUtilisateur(int id);
 
         Task<IEnumerable<UtilisateurDto>> GetModerators();
 
@@ -47,6 +50,7 @@ namespace Sortie.Application
         Task<bool> DeleteModerator(int id);
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
+
 
 
     }

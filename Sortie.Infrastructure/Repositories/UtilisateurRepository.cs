@@ -75,7 +75,7 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
-        public async Task<UtilisateurDto> ChangePassword(int id, string password)
+        public async Task<UtilisateurDto> ChangePassword(int id,string oldpassword, string newpassword)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
 
@@ -83,7 +83,13 @@ namespace Sortie.Infrastructure.Repositories
             {
                 return null; // Utilisateur non trouvé
             }
-            Utilisateur.MotDePasse = password;
+
+            if(Utilisateur.MotDePasse!= oldpassword)
+            {
+                return null; // Ancien mots de passe incorrect
+            }
+
+            Utilisateur.MotDePasse = newpassword;
             await _dbContext.SaveChangesAsync();
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
@@ -260,8 +266,13 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<UtilisateurDto> BloquerUtilisateur(int id)
         {
-            var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
+
+            var user = await _dbContext.Utilisateurs
+                .Where(u=> u.StatutUtilisateur == "Utilisateur")
+                .FirstOrDefaultAsync(x=> x.Id == id);
+
             if (user == null)
+
             {
                 return null;
             }
@@ -403,6 +414,21 @@ namespace Sortie.Infrastructure.Repositories
                     DateEmbauche = u.DateEmbauche
                 })
                 .ToListAsync();
+        }
+
+        public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
+        {
+            var user = await _dbContext.Utilisateurs
+                .Where(x=>x.StatutUtilisateur == "Bloqué")
+                .FirstOrDefaultAsync(x=>x.Id == id);
+            
+            if( user == null)
+            {
+                return null;
+            }
+            user.StatutUtilisateur = "Utilisateur";
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<UtilisateurDto>(user);
         }
     }
 }

@@ -23,7 +23,7 @@ namespace Sortie.Application.Contracts
 
         //Task<UtilisateurDto> BlockUser(int id);
 
-        Task<UtilisateurDto> ChangePassword(int id, string password);
+        Task<UtilisateurDto> ChangePassword(int id,string oldpassword, string newpassword);
 
         Task<bool> ArchiverUtilisateur(int id);
 
@@ -32,6 +32,7 @@ namespace Sortie.Application.Contracts
         Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search);
 
         Task<UtilisateurDto> BloquerUtilisateur(int id);
+        Task<UtilisateurDto> DebloquerUtilisateur(int id);
 
         Task<IEnumerable<UtilisateurDto>> GetModerators();
 

@@ -319,13 +319,5 @@ namespace Sortie.API.Controllers
         }
 
 
-
-
-
-
-
-
-
-
     }
 }
