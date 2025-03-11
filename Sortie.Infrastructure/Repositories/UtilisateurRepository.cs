@@ -429,6 +429,16 @@ namespace Sortie.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
             return _mapper.Map<UtilisateurDto>(user);
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin)
+        {
+            var utilisateurs = await _dbContext.Utilisateurs
+                .Where(u => u.DateCreation >= dateDebut && u.DateCreation <= dateFin)
+                .ToListAsync();
+
+            return _mapper.Map<List<UtilisateurDto>>(utilisateurs);
+        }
+
     }
 }
 

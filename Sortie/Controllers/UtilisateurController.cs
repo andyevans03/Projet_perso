@@ -355,6 +355,22 @@ namespace Sortie.API.Controllers
             return Ok(new { message = "Utilisateur archivé avec succès." });
         }
 
+        [HttpGet("par-date")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetUtilisateursParDate(
+    [FromQuery] DateTime? date_debut, [FromQuery] DateTime? date_fin)
+        {
+            if (!date_debut.HasValue || !date_fin.HasValue)
+            {
+                return BadRequest("Les dates de début et de fin sont obligatoires.");
+            }
+
+            var utilisateurs = await UtilisateurService.GetUtilisateursParDate(date_debut.Value, date_fin.Value);
+            return Ok(utilisateurs);
+        }
+
+
 
 
     }

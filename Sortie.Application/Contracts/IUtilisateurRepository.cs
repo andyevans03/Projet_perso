@@ -45,5 +45,7 @@ namespace Sortie.Application.Contracts
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
 
+        Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
+
     }
 }

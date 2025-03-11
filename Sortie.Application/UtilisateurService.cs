@@ -242,5 +242,11 @@ namespace Sortie.Application
             return await this.UtilisateurRepository.FilterModeratorsByDate(dateEmbaucheMin, dateEmbaucheMax);
 
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin)
+        {
+            return await UtilisateurRepository.GetUtilisateursParDate(dateDebut, dateFin);
+        }
+
     }
 }
