@@ -60,6 +60,8 @@ namespace Sortie.Infrastructure.Repositories
             }
 
             return _mapper.Map<UtilisateurDto>(utilisateur);
+          
+
         }
 
 

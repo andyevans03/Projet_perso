@@ -54,12 +54,12 @@ namespace Sortie.API.Controllers
             var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
             if (Utilisateur != null)
             {
-                var token = GenerateJwtToken(Utilisateur);
-                return Ok(new { token, Utilisateur});
-           }
+
+                return Ok("L'utilisateur est bien connecté");
+            }
             else
             {
-                return Unauthorized();
+                return Unauthorized("l'identifiant ou mot de passe incorrect");
             }
         }
 
