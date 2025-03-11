@@ -300,7 +300,7 @@ namespace Sortie.API.Controllers
         }
 
         // Permet de filtrer les modérateurs par date d'embauche 
-        [HttpGet("filter-by-date")]
+        [HttpGet("Moderator-filter-by-date")]
         [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         public async Task<ActionResult<IList<UtilisateurDto>>> FilterModeratorsByDate(
