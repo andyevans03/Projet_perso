@@ -7,7 +7,8 @@ namespace Sortie.Application.Contracts
     public interface IUtilisateurRepository : IAsyncRepository<UtilisateurDto>
     {
         Task<IEnumerable<UtilisateurDto>> GetAllAsync();
-
+        
+        Task<List<SortieDto>> GetSortiesByUtilisateurId(int utilisateurId);
         Task<UtilisateurDto> GetById(int id);
 
         Task<bool> EmailExistsAsync(string email);

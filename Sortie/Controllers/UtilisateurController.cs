@@ -48,11 +48,11 @@ namespace Sortie.API.Controllers
         {
             var Utilisateur = await this.UtilisateurService.GetById(id);
             if (Utilisateur == null)
-                {
-                    return NotFound();
-                }
-                return Ok(Utilisateur);
-                }
+            {
+                return NotFound();
+            }
+            return Ok(Utilisateur);
+        }
 
         [HttpPatch("{id}/mail")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
@@ -124,6 +124,19 @@ namespace Sortie.API.Controllers
             {
                 return StatusCode(500, "Une erreur interne est survenue.");
             }
+        }
+
+
+        [HttpGet("{id}/sorties_Participées")]
+        public async Task<IActionResult> GetSortiesUtilisateur(int id)
+        {
+            var sorties = await this.UtilisateurService.GetSortiesUtilisateur(id);
+
+            if (sorties == null || !sorties.Any())
+            {
+                return NotFound(new { message = "Cet utilisateur ne participe à aucune sortie." });
+            }
+            return Ok(sorties);
         }
 
         [HttpPatch("{id}/mot-de-passe")]
@@ -226,7 +239,7 @@ namespace Sortie.API.Controllers
         public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetModerators()
         {
             var moderators = await this.UtilisateurService.GetModerators();
-            
+
             if (moderators == null || !moderators.Any())
             {
                 return NotFound("No moderators found.");
@@ -287,15 +300,15 @@ namespace Sortie.API.Controllers
         public async Task<ActionResult<IList<UtilisateurDto>>> FilterModeratorsByDate(
         [FromQuery] DateTime? dateEmbaucheMin,
         [FromQuery] DateTime? dateEmbaucheMax)
+        {
+            if (!dateEmbaucheMin.HasValue || !dateEmbaucheMax.HasValue)
             {
-                if (!dateEmbaucheMin.HasValue || !dateEmbaucheMax.HasValue)
-                {
-                    return BadRequest("Les dates de début et de fin doivent être fournies.");
-                }
-
-                var moderators = await UtilisateurService.FilterModeratorsByDate(dateEmbaucheMin.Value, dateEmbaucheMax.Value);
-                return Ok(moderators);
+                return BadRequest("Les dates de début et de fin doivent être fournies.");
             }
+
+            var moderators = await UtilisateurService.FilterModeratorsByDate(dateEmbaucheMin.Value, dateEmbaucheMax.Value);
+            return Ok(moderators);
+        }
 
 
 

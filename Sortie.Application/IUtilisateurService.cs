@@ -21,6 +21,8 @@ namespace Sortie.Application
         Task<bool> ArchiverUtilisateur(int id);
         Task<UtilisateurDto> GetByEmail(string email);
 
+        Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId);
+
         Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
 
         Task<UtilisateurDto> ChangeMail(int id, string email);

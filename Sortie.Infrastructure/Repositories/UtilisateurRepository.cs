@@ -129,7 +129,7 @@ namespace Sortie.Infrastructure.Repositories
             };
         }
 
-         public async Task UpdateUser(UtilisateurDto utilisateurDto)
+        public async Task UpdateUser(UtilisateurDto utilisateurDto)
         {
             var utilisateur = await _dbContext.Utilisateurs.FindAsync(utilisateurDto.Id);
             if (utilisateur != null)
@@ -241,8 +241,8 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<UtilisateurDto> BloquerUtilisateur(int id)
         {
-            var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x=> x.Id == id);
-            if(user == null)
+            var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
+            if (user == null)
             {
                 return null;
             }
@@ -268,6 +268,51 @@ namespace Sortie.Infrastructure.Repositories
         }
 
 
+        public async Task<List<SortieDto>> GetSortiesByUtilisateurId(int utilisateurId)
+        {
+            var participations = await _dbContext.Participations
+                .Where(p => p.IdUtilisateur == utilisateurId &&
+                            p.StatutParticipation == "Validé" &&
+                            p.IdSortieNavigation.StatutSortie == "Publié")
+                .Include(p => p.IdSortieNavigation)
+                .ToListAsync();
+
+            if (participations == null || !participations.Any())
+            {
+                // Retourner une liste vide ou un message approprié
+                return new List<SortieDto>();
+            }
+
+            var sorties = participations.Select(p => new SortieDto
+            {
+                Id = p.IdSortieNavigation.Id,
+                Titre = p.IdSortieNavigation.Titre,
+                Description = p.IdSortieNavigation.Description,
+                DateSortie = p.IdSortieNavigation.DateSortie,
+                Latitude = p.IdSortieNavigation.Latitude,
+                Longitude = p.IdSortieNavigation.Longitude,
+                GooglePlaceId = p.IdSortieNavigation.GooglePlaceId,
+                Lieu = p.IdSortieNavigation.Lieu,
+                NbrParticipant = p.IdSortieNavigation.NbrParticipant,
+                MaxParticipant = p.IdSortieNavigation.MaxParticipant,
+                DateMaj = p.IdSortieNavigation.DateMaj,
+                DateCreation = p.IdSortieNavigation.DateCreation,
+                ImageUrl = p.IdSortieNavigation.ImageUrl,
+                Image1 = p.IdSortieNavigation.Image1,
+                Image2 = p.IdSortieNavigation.Image2,
+                Image3 = p.IdSortieNavigation.Image3,
+                Image4 = p.IdSortieNavigation.Image4,
+                Image5 = p.IdSortieNavigation.Image5,
+                Actif = p.IdSortieNavigation.Actif,
+                Prix = p.IdSortieNavigation.Prix,
+                Statut = p.IdSortieNavigation.Statut,
+                StatutSortie = p.IdSortieNavigation.StatutSortie
+            }).ToList();
+
+            return sorties;
+        }
+
+
         public async Task<UtilisateurDto?> GetModeratorById(int id)
         {
             return await _dbContext.Utilisateurs
@@ -285,41 +330,41 @@ namespace Sortie.Infrastructure.Repositories
 
 
         public async Task<bool> UpdateAsync(UtilisateurDto utilisateur)
+        {
+            var existingUser = await _dbContext.Utilisateurs.FindAsync(utilisateur.Id);
+
+            if (existingUser == null)
             {
-                var existingUser = await _dbContext.Utilisateurs.FindAsync(utilisateur.Id);
-
-                if (existingUser == null)
-                {
-                    return false;
-                }
-
-                // Update fields
-                existingUser.Nom = utilisateur.Nom;
-                existingUser.Prenom = utilisateur.Prenom;
-                existingUser.Email = utilisateur.Email;
-                existingUser.StatutUtilisateur = "Modérateur"; // Ensure it's a moderator
-
-                _dbContext.Utilisateurs.Update(existingUser);
-                await _dbContext.SaveChangesAsync();
-
-                return true;
+                return false;
             }
 
+            // Update fields
+            existingUser.Nom = utilisateur.Nom;
+            existingUser.Prenom = utilisateur.Prenom;
+            existingUser.Email = utilisateur.Email;
+            existingUser.StatutUtilisateur = "Modérateur"; // Ensure it's a moderator
 
-            public async Task<bool> DeleteAsync(int id)
+            _dbContext.Utilisateurs.Update(existingUser);
+            await _dbContext.SaveChangesAsync();
+
+            return true;
+        }
+
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var existingUser = await _dbContext.Utilisateurs.FindAsync(id);
+
+            if (existingUser == null)
             {
-                var existingUser = await _dbContext.Utilisateurs.FindAsync(id);
-
-                if (existingUser == null)
-                {
-                    return false;
-                }
-
-                _dbContext.Utilisateurs.Remove(existingUser);
-                await _dbContext.SaveChangesAsync();
-
-                return true;
+                return false;
             }
+
+            _dbContext.Utilisateurs.Remove(existingUser);
+            await _dbContext.SaveChangesAsync();
+
+            return true;
+        }
 
         // Permet de filitrer les modérateurs par date d'embauche 
         public async Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax)
@@ -343,5 +388,5 @@ namespace Sortie.Infrastructure.Repositories
     }
 }
 
-    
+
 

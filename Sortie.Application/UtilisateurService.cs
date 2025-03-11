@@ -32,7 +32,7 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetById(id);
         }
-        
+
         public async Task<UtilisateurDto> GetByEmail(string email)
         {
             return await this.UtilisateurRepository.GetByEmail(email);
@@ -134,6 +134,11 @@ namespace Sortie.Application
 
             await this.UtilisateurRepository.UpdateUser(utilisateur);
             return true;
+        }
+
+        public async Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId)
+        {
+            return await this.UtilisateurRepository.GetSortiesByUtilisateurId(utilisateurId);
         }
 
         private string FormatName(string name)
