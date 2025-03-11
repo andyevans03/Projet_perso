@@ -327,6 +327,17 @@ namespace Sortie.Infrastructure.Repositories
                 })
                 .ToListAsync();
         }
+
+        public async Task<Utilisateur> GetByIdAsync(int id)
+        {
+            return await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
+        }
+
+        public async Task SaveAsync()
+        {
+            await _dbContext.SaveChangesAsync();
+        }
+
     }
 }
 
