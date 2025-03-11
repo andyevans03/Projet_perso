@@ -3,12 +3,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Sortie.Application;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Security.Claims;
 using System.Text;
+using MediatR;
+using Sortie.Application.Usecases;
+using Sortie.Application.Dtos;
 
 namespace Sortie.API.Controllers
 {
@@ -19,10 +23,13 @@ namespace Sortie.API.Controllers
         private readonly IUtilisateurService UtilisateurService;
         private readonly IConfiguration Configuration;
 
-        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration)
+        private readonly IMediator Mediator;
+
+        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration, IMediator mediator)
         {
             this.UtilisateurService = UtilisateurService;
             this.Configuration = configuration;
+            this.Mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
         // GET: api/<UtilisateurController>
@@ -50,9 +57,15 @@ namespace Sortie.API.Controllers
         [HttpPatch("{id}/mail")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<UtilisateurDto>> ChangeMail(int id, string mail)
+        public async Task<ActionResult<UtilisateurDto>> ChangeMail(int id, string mail, string mailConfirme)
         {
+            if (!mail.Equals(mailConfirme, StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest("Les adresses e-mail ne correspondent pas.");
+            }
+
             var changeMail = await this.UtilisateurService.ChangeMail(id, mail);
+
             if (changeMail == null)
             {
                 return NotFound($"Utilisateur avec ID {id} non trouvé.");
@@ -70,7 +83,7 @@ namespace Sortie.API.Controllers
                 return BadRequest("Les données de la sortie sont invalides.");
             }
 
-          
+
 
             try
             {
@@ -90,15 +103,57 @@ namespace Sortie.API.Controllers
             }
         }
 
+        [HttpPut("Màj User")]
+        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
+        {
+            try
+            {
+                if (id != utilisateurDto.Id)
+                    return BadRequest("L'ID fourni dans l'URL ne correspond pas à celui de l'utilisateur.");
+
+                var result = await this.Mediator.Send(new UpdateUtilisateurCommand { UtilisateurDto = utilisateurDto });
+
+                if (!result)
+                    return NotFound($"Utilisateur avec l'ID {id} non trouvé.");
+
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Une erreur interne est survenue.");
+            }
+        }
+
+
+        [HttpGet("{id}/sorties_Participées")]
+        public async Task<IActionResult> GetSortiesUtilisateur(int id)
+        {
+            var sorties = await this.UtilisateurService.GetSortiesUtilisateur(id);
+
+            if (sorties == null || !sorties.Any())
+            {
+                return NotFound(new { message = "Cet utilisateur ne participe à aucune sortie." });
+            }
+            return Ok(sorties);
+        }
+
         [HttpPatch("{id}/mot-de-passe")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<UtilisateurDto>> ChangePassword(int id, string password)
+        public async Task<ActionResult<UtilisateurDto>> ChangePassword(int id, string oldpassword, string newpassword)
         {
-            var changePassword = await this.UtilisateurService.ChangePassword(id, password);
+            var changePassword = await this.UtilisateurService.ChangePassword(id, oldpassword, newpassword);
             if (changePassword == null)
             {
-                return NotFound($"Utilisateur avec ID {id} non trouvé.");
+                return BadRequest("Utilisateur non trouvé ou mot de passe incorrect.");
             }
             return Ok(changePassword);
         }
@@ -151,7 +206,7 @@ namespace Sortie.API.Controllers
         //}
 
         //Recherche de Modérateurs par Nom/Prénom
-        [HttpGet("search")]
+        [HttpGet("search-moderator")]
         [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
         public async Task<ActionResult<IList<UtilisateurDto>>> SearchModerators(
@@ -184,6 +239,7 @@ namespace Sortie.API.Controllers
 
         }
 
+
         [HttpPatch("{id}/debloquer")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
@@ -196,6 +252,98 @@ namespace Sortie.API.Controllers
             }
             return Ok(debloquerUser);
 
+        }
+
+
+        [HttpGet("moderators")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetModerators()
+        {
+            var moderators = await this.UtilisateurService.GetModerators();
+
+            if (moderators == null || !moderators.Any())
+            {
+                return NotFound("No moderators found.");
+            }
+
+            return Ok(moderators);
+        }
+
+        [HttpGet("moderators/{id}")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> GetModeratorById(int id)
+        {
+            var moderator = await this.UtilisateurService.GetModeratorById(id);
+            if (moderator == null)
+            {
+                return NotFound();
+            }
+            return Ok(moderator);
+        }
+
+
+        [HttpPut("moderators/{id}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> UpdateModerator(int id, [FromBody] UtilisateurDto updatedModerator)
+        {
+            var success = await this.UtilisateurService.UpdateModerator(id, updatedModerator);
+
+            if (!success)
+            {
+                return NotFound();
+            }
+
+            return NoContent(); // 204 No Content response
+        }
+
+
+        [HttpDelete("moderators/{id}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> DeleteModerator(int id)
+        {
+            var success = await this.UtilisateurService.DeleteModerator(id);
+
+            if (!success)
+            {
+                return NotFound();
+            }
+
+            return NoContent(); // 204 No Content response
+        }
+
+        // Permet de filtrer les modérateurs par date d'embauche 
+        [HttpGet("Moderator-filter-by-date")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IList<UtilisateurDto>>> FilterModeratorsByDate(
+        [FromQuery] DateTime? dateEmbaucheMin,
+        [FromQuery] DateTime? dateEmbaucheMax)
+        {
+            if (!dateEmbaucheMin.HasValue || !dateEmbaucheMax.HasValue)
+            {
+                return BadRequest("Les dates de début et de fin doivent être fournies.");
+            }
+
+            var moderators = await UtilisateurService.FilterModeratorsByDate(dateEmbaucheMin.Value, dateEmbaucheMax.Value);
+            return Ok(moderators);
+        }
+
+
+
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> ArchiverUtilisateur(int id)
+        {
+            var success = await this.UtilisateurService.ArchiverUtilisateur(id);
+
+            if (!success)
+                return NotFound(new { message = "Utilisateur non trouvé." });
+
+            return Ok(new { message = "Utilisateur archivé avec succès." });
         }
 
 

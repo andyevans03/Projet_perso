@@ -11,26 +11,54 @@ using System.Text;
 
 namespace Sortie.API.Controllers
 {
-    [Route("api/[controller]")]
+
+    [Route("api/tags")]
     [ApiController]
     public class TagController : ControllerBase
     {
-        private readonly ITagService TagService;
-        private readonly IConfiguration Configuration;
+        private readonly ITagService _tagService;
 
-        public TagController(ITagService TagService, IConfiguration configuration)
+        public TagController(ITagService tagService)
         {
-            this.TagService = TagService;
-            this.Configuration = configuration;
+            _tagService = tagService;
         }
 
-        // GET: api/<TagController>
         [HttpGet]
-        [ProducesResponseType(typeof(IEnumerable<TagDto>), (int)HttpStatusCode.OK)]
-        public async Task<ActionResult<IList<TagDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<TagDto>>> GetAllTags()
         {
-            var list = await this.TagService.GetAll();
-            return Ok(list);
+            var tags = await _tagService.GetAll();
+            return Ok(tags);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<TagDto>> GetTagById(int id)
+        {
+            var tag = await _tagService.GetById(id);
+            if (tag == null) return NotFound();
+            return Ok(tag);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<TagDto>> CreateTag([FromBody] TagDto tagDto)
+        {
+            var newTag = await _tagService.Create(tagDto);
+            return CreatedAtAction(nameof(GetTagById), new { id = newTag.Id }, newTag);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateTag(int id, [FromBody] TagDto tagDto)
+        {
+            var updated = await _tagService.Update(id, tagDto);
+            if (!updated) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTag(int id)
+        {
+            var deleted = await _tagService.Delete(id);
+            if (!deleted) return NotFound();
+            return NoContent();
         }
     }
 }
