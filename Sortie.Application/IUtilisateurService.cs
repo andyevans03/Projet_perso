@@ -37,6 +37,9 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> BloquerUtilisateur(int id);
 
+
+        Task<UtilisateurDto> DebloquerUtilisateur(int id);
+
         Task<IEnumerable<UtilisateurDto>> GetModerators();
 
         Task<UtilisateurDto?> GetModeratorById(int id);
@@ -47,6 +50,7 @@ namespace Sortie.Application
         Task<bool> DeleteModerator(int id);
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
+
 
 
     }

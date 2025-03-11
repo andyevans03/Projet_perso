@@ -247,8 +247,16 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<UtilisateurDto> BloquerUtilisateur(int id)
         {
+
+            var user = await _dbContext.Utilisateurs
+                .Where(u=> u.StatutUtilisateur == "Utilisateur")
+                .FirstOrDefaultAsync(x=> x.Id == id);
+
+            if(user == null)
+
             var user = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
             if (user == null)
+
             {
                 return null;
             }
@@ -390,6 +398,21 @@ namespace Sortie.Infrastructure.Repositories
                     DateEmbauche = u.DateEmbauche
                 })
                 .ToListAsync();
+        }
+
+        public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
+        {
+            var user = await _dbContext.Utilisateurs
+                .Where(x=>x.StatutUtilisateur == "Bloqué")
+                .FirstOrDefaultAsync(x=>x.Id == id);
+            
+            if( user == null)
+            {
+                return null;
+            }
+            user.StatutUtilisateur = "Utilisateur";
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<UtilisateurDto>(user);
         }
     }
 }

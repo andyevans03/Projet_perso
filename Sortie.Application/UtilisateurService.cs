@@ -188,6 +188,11 @@ namespace Sortie.Application
             return await this.UtilisateurRepository.BloquerUtilisateur(id);
         }
 
+
+        public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
+        {
+            return await this.UtilisateurRepository.DebloquerUtilisateur(id);
+
         public async Task<IEnumerable<UtilisateurDto>> GetModerators()
         {
             return await UtilisateurRepository.GetModerators();
@@ -234,6 +239,7 @@ namespace Sortie.Application
         public async Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax)
         {
             return await this.UtilisateurRepository.FilterModeratorsByDate(dateEmbaucheMin, dateEmbaucheMax);
+
         }
     }
 }

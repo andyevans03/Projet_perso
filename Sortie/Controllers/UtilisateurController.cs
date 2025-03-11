@@ -239,6 +239,22 @@ namespace Sortie.API.Controllers
 
         }
 
+
+        [HttpPatch("{id}/debloquer")]
+        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<UtilisateurDto>> DebloquerUtilisateur(int id)
+        {
+            var debloquerUser = await this.UtilisateurService.DebloquerUtilisateur(id);
+            if (debloquerUser == null)
+            {
+                return NotFound($"Utilisateur avec ID {id} non trouvé.");
+            }
+            return Ok(debloquerUser);
+
+        }
+
+
         [HttpGet("moderators")]
         [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
@@ -329,6 +345,7 @@ namespace Sortie.API.Controllers
 
             return Ok(new { message = "Utilisateur archivé avec succès." });
         }
+
 
 
     }
