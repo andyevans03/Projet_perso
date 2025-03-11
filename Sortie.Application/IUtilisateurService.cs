@@ -42,6 +42,7 @@ namespace Sortie.Application
 
         Task<bool> DeleteModerator(int id);
 
+        Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
 
 
     }

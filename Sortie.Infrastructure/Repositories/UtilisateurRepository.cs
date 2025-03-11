@@ -308,6 +308,25 @@ namespace Sortie.Infrastructure.Repositories
                 return true;
             }
 
+        // Permet de filitrer les modérateurs par date d'embauche 
+        public async Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax)
+        {
+            return await _dbContext.Utilisateurs
+                .Where(u => u.StatutUtilisateur == "Modérateur"
+                    && u.DateEmbauche >= dateEmbaucheMin
+                    && u.DateEmbauche <= dateEmbaucheMax)
+                .Select(u => new UtilisateurDto
+                {
+                    Id = u.Id,
+                    Nom = u.Nom,
+                    Prenom = u.Prenom,
+                    Email = u.Email,
+                    ImageUrl = u.ImageUrl,
+                    DateCreation = u.DateCreation,
+                    DateEmbauche = u.DateEmbauche
+                })
+                .ToListAsync();
+        }
     }
 }
 

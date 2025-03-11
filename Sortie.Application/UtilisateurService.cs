@@ -181,7 +181,7 @@ namespace Sortie.Application
         }
 
 
-                public async Task<bool> UpdateModerator(int id, UtilisateurDto updatedModerator)
+        public async Task<bool> UpdateModerator(int id, UtilisateurDto updatedModerator)
         {
             var existingModerator = await this.UtilisateurRepository.GetModeratorById(id);
 
@@ -201,15 +201,21 @@ namespace Sortie.Application
 
 
         public async Task<bool> DeleteModerator(int id)
-{
-    var moderator = await this.UtilisateurRepository.GetModeratorById(id);
+        {
+            var moderator = await this.UtilisateurRepository.GetModeratorById(id);
 
-    if (moderator == null)
-    {
-        return false; // Not found
-    }
+            if (moderator == null)
+            {
+                return false; // Not found
+            }
 
-    return await this.UtilisateurRepository.DeleteAsync(id);
-}
+            return await this.UtilisateurRepository.DeleteAsync(id);
+        }
+
+        // permet de gérer le filtre des modérateurs par date d'embauche 
+        public async Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax)
+        {
+            return await this.UtilisateurRepository.FilterModeratorsByDate(dateEmbaucheMin, dateEmbaucheMax);
+        }
     }
 }

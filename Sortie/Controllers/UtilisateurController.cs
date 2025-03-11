@@ -186,7 +186,7 @@ namespace Sortie.API.Controllers
         //}
 
         //Recherche de Modérateurs par Nom/Prénom
-        [HttpGet("search")]
+        [HttpGet("search-moderator")]
         [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
         public async Task<ActionResult<IList<UtilisateurDto>>> SearchModerators(
@@ -279,6 +279,22 @@ namespace Sortie.API.Controllers
             return NoContent(); // 204 No Content response
         }
 
+        // Permet de filtrer les modérateurs par date d'embauche 
+        [HttpGet("filter-by-date")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IList<UtilisateurDto>>> FilterModeratorsByDate(
+        [FromQuery] DateTime? dateEmbaucheMin,
+        [FromQuery] DateTime? dateEmbaucheMax)
+            {
+                if (!dateEmbaucheMin.HasValue || !dateEmbaucheMax.HasValue)
+                {
+                    return BadRequest("Les dates de début et de fin doivent être fournies.");
+                }
+
+                var moderators = await UtilisateurService.FilterModeratorsByDate(dateEmbaucheMin.Value, dateEmbaucheMax.Value);
+                return Ok(moderators);
+            }
 
 
     }
