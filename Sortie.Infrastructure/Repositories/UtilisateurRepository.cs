@@ -50,18 +50,6 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
-        public async Task<bool> UpdateAsync(UtilisateurDto utilisateurDto)
-        {
-            var utilisateurExistant = await _dbContext.Utilisateurs.FindAsync(utilisateurDto.Id);
-            if (utilisateurExistant == null)
-                return false;
-
-            utilisateurExistant.StatutUtilisateur = utilisateurDto.StatutUtilisateur; // 🔹 Mise à jour du statut
-
-            await _dbContext.SaveChangesAsync();
-            return true;
-        }
-
         public async Task<bool> ArchiverUtilisateur(int id)
         {
             var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);

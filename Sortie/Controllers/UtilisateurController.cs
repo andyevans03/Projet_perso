@@ -64,14 +64,6 @@ namespace Sortie.API.Controllers
         //    }
         //}
 
-        [HttpPatch("{id}")]
-        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UtilisateurDto utilisateur)
-        {
-            utilisateur.Id = id;
-            var updated = await this.UtilisateurService.UpdateAsync(utilisateur);
-            return updated ? NoContent() : NotFound();
-        }
-
         private string GenerateJwtToken(UtilisateurDto user)
         {
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Configuration["Jwt:SecretKey"]));

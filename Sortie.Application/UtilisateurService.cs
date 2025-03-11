@@ -35,10 +35,7 @@ namespace Sortie.Application
             return await this.UtilisateurRepository.GetByEmail(email);
         }
 
-        public async Task<bool> UpdateAsync(UtilisateurDto utilisateur)
-        {
-            return await UtilisateurRepository.UpdateAsync(utilisateur);
-        }
+
 
         public async Task<bool> ArchiverUtilisateur(int id)
         {

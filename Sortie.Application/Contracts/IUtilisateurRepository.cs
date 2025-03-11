@@ -15,7 +15,6 @@ namespace Sortie.Application.Contracts
 
         Task<bool> ArchiverUtilisateur(int id);
 
-        Task<bool> UpdateAsync(UtilisateurDto utililisateur);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
     }
 }

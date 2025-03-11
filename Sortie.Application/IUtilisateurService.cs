@@ -18,8 +18,6 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> GetByEmail(string email);
 
-        Task<bool> UpdateAsync(UtilisateurDto utilisateur);
-
         Task<bool> ArchiverUtilisateur(int id);
 
 
