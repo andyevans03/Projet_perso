@@ -22,7 +22,7 @@ namespace Sortie.Application.Contracts
 
         //Task<UtilisateurDto> BlockUser(int id);
 
-        Task<UtilisateurDto> ChangePassword(int id, string password);
+        Task<UtilisateurDto> ChangePassword(int id,string oldpassword, string newpassword);
 
         Task<bool> ArchiverUtilisateur(int id);
 

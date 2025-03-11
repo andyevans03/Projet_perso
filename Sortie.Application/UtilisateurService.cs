@@ -144,9 +144,9 @@ namespace Sortie.Application
             return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name.ToLower());
         }
 
-        public async Task<UtilisateurDto> ChangePassword(int id, string password)
+        public async Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword)
         {
-            return await this.UtilisateurRepository.ChangePassword(id, password);
+            return await this.UtilisateurRepository.ChangePassword(id, oldpassword, newpassword);
         }
 
         //public async Task<UtilisateurDto> BlockUser(int id)

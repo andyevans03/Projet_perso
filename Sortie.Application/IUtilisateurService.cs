@@ -28,7 +28,7 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto);
 
-        Task<UtilisateurDto> ChangePassword(int id, string password);
+        Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 
         Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search);
