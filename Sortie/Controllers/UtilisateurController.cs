@@ -13,7 +13,7 @@ using System.Text;
 using MediatR;
 using Sortie.Application.Usecases;
 using Sortie.Application.Dtos;
-
+using Microsoft.Extensions.Logging;
 namespace Sortie.API.Controllers
 {
     [Route("api/[controller]")]
@@ -22,12 +22,14 @@ namespace Sortie.API.Controllers
     {
         private readonly IUtilisateurService UtilisateurService;
         private readonly IConfiguration Configuration;
-
+        private readonly ILogger<UtilisateurController> _logger;
         private readonly IMediator Mediator;
 
-        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration, IMediator mediator)
+        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration, IMediator mediator, ILogger<UtilisateurController> logger)
         {
             this.UtilisateurService = UtilisateurService;
+            _logger = logger;
+
             this.Configuration = configuration;
             this.Mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
@@ -82,7 +84,7 @@ namespace Sortie.API.Controllers
             try
             {
                 // Appeler la couche Application pour ajouter la sortie
-                var createdUser = await UtilisateurService.AddUser(utilisateurDto);
+                var createdUser = await this.UtilisateurService.AddUser(utilisateurDto);
 
                 // Retourner l'utilisateur créé avec un code HTTP 201 (Created)
                 return CreatedAtAction(nameof(GetById), new { id = createdUser.Id }, createdUser);
@@ -97,32 +99,48 @@ namespace Sortie.API.Controllers
             }
         }
 
-        [HttpPut("Màj User")]
-        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
+        [HttpPut("{id}/MAJ USER")]
+        public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UtilisateurDto utilisateurDto)
         {
             try
             {
+                // Vérification que l'ID dans l'URL correspond à celui du DTO
                 if (id != utilisateurDto.Id)
+                {
+                    _logger.LogWarning($"L'ID dans l'URL ({id}) ne correspond pas à celui du DTO ({utilisateurDto.Id}).");
                     return BadRequest("L'ID fourni dans l'URL ne correspond pas à celui de l'utilisateur.");
+                }
 
-                var result = await this.Mediator.Send(new UpdateUtilisateurCommand { UtilisateurDto = utilisateurDto });
+                // Appel du service pour mettre à jour l'utilisateur
+                var result = await this.UtilisateurService.UpdateUser(utilisateurDto);
 
                 if (!result)
+                {
+                    _logger.LogWarning($"Utilisateur avec l'ID {id} non trouvé.");
                     return NotFound($"Utilisateur avec l'ID {id} non trouvé.");
+                }
 
+                // Mise à jour réussie
+                _logger.LogInformation($"Utilisateur avec l'ID {id} mis à jour avec succès.");
                 return NoContent();
             }
             catch (KeyNotFoundException ex)
             {
+                // Gestion de l'exception où l'utilisateur n'est pas trouvé
+                _logger.LogWarning($"Utilisateur non trouvé : {ex.Message}");
                 return NotFound(ex.Message);
             }
             catch (ArgumentException ex)
             {
+                // Gestion des erreurs de validation ou d'arguments
+                _logger.LogWarning($"Argument invalide : {ex.Message}");
                 return BadRequest(ex.Message);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return StatusCode(500, "Une erreur interne est survenue.");
+                // Log des erreurs inattendues
+                _logger.LogError($"Erreur interne lors de la mise à jour de l'utilisateur : {ex.Message}");
+                return StatusCode(500, "Une erreur est survenue.");
             }
         }
 

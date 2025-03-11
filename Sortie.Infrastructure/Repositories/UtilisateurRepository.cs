@@ -11,16 +11,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
+using Sortie.Application.Usecases;
 
 namespace Sortie.Infrastructure.Repositories
 {
     public class UtilisateurRepository : RepositoryBase<UtilisateurDto>, IUtilisateurRepository
     {
         private readonly IMapper _mapper;
+        private readonly ILogger<UtilisateurRepository> _logger;
 
-        public UtilisateurRepository(M1i2425DbContext dbContext, IMapper mapper) : base(dbContext)
+        public UtilisateurRepository(M1i2425DbContext dbContext, IMapper mapper, ILogger<UtilisateurRepository> logger) : base(dbContext)
         {
             _mapper = mapper;
+            _logger = logger;
         }
 
         public async Task<IEnumerable<UtilisateurDto>> GetAllAsync()
@@ -42,6 +46,11 @@ namespace Sortie.Infrastructure.Repositories
         public async Task<UtilisateurDto> GetById(int id)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
+            if (Utilisateur == null)
+            {
+                _logger.LogWarning($"Utilisateur ID {id} non trouvé.");
+                throw new KeyNotFoundException($"Utilisateur ID {id} non trouvé.");
+            }
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
@@ -131,7 +140,16 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task UpdateUser(UtilisateurDto utilisateurDto)
         {
-            var utilisateur = await _dbContext.Utilisateurs.FindAsync(utilisateurDto.Id);
+            var utilisateur = await _dbContext.Utilisateurs
+                .Include(u => u.Participations)
+                .Include(u => u.Commentaires)
+                .Include(u => u.NoterSorties)
+                .Include(u => u.SignalementSorties)
+                .Include(u => u.SignalementCommentaires)
+                .Include(u => u.SortieFavorites)
+                .FirstOrDefaultAsync(u => u.Id == utilisateurDto.Id);
+
+
             if (utilisateur != null)
             {
                 utilisateur.Nom = utilisateurDto.Nom;
@@ -143,6 +161,7 @@ namespace Sortie.Infrastructure.Repositories
                 utilisateur.DateMaj = utilisateurDto.DateMaj;
                 utilisateur.ImageUrl = utilisateurDto.ImageUrl;
                 utilisateur.Genre = utilisateurDto.Genre;
+                utilisateur.StatutUtilisateur = utilisateurDto.StatutUtilisateur;
             }
             await _dbContext.SaveChangesAsync();
 

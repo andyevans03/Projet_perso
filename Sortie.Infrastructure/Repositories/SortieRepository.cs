@@ -243,7 +243,7 @@ namespace Sortie.Infrastructure.Repositories
                 Image4 = sortieDto.Image4,
                 Image5 = sortieDto.Image5,
                 Actif = sortieDto.Actif,
-                //Prix= sortieDto.Prix,
+                Prix= sortieDto.Prix,
                 Statut = sortieDto.Statut,
                 StatutSortie = sortieDto.StatutSortie,
                 IdUtilisateur = sortieDto.IdUtilisateurDto  // Associer l'utilisateur à la sortie
@@ -275,7 +275,7 @@ namespace Sortie.Infrastructure.Repositories
                 Image4 = sortie.Image4,
                 Image5 = sortie.Image5,
                 Actif = sortie.Actif,
-                //Prix = sortie.Prix,
+                Prix = sortie.Prix,
                 Statut = sortie.Statut,
                 StatutSortie = sortie.StatutSortie,
                 IdUtilisateurDto = sortie.IdUtilisateur

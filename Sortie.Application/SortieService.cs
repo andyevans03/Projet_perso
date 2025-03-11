@@ -15,8 +15,8 @@ namespace Sortie.Application
     public class SortieService : ISortieService
     {
         private readonly ISortieRepository SortieRepository;
-        private readonly IUtilisateurRepository  UtilisateurRepository;
-   
+        private readonly IUtilisateurRepository UtilisateurRepository;
+
         public SortieService(ISortieRepository SortieRepository, IUtilisateurRepository UtilisateurRepository)
         {
             this.SortieRepository = SortieRepository;
@@ -67,6 +67,28 @@ namespace Sortie.Application
             if (utilisateur == null)
             {
                 throw new InvalidOperationException("Utilisateur non trouvé");
+            }
+
+            if (sortieDto.Prix == null)
+            {
+                throw new ArgumentException("Le champ Prix doit être rempli.");
+            }
+
+            if (string.IsNullOrEmpty(sortieDto.Titre) || string.IsNullOrEmpty(sortieDto.Description) ||
+                string.IsNullOrEmpty(sortieDto.Lieu) ||
+                 string.IsNullOrEmpty(sortieDto.ImageUrl))
+            {
+                throw new ArgumentException("Tous les champs doivent être rempli.");
+            }
+
+            if (sortieDto.DateSortie == default(DateTime))
+            {
+                throw new ArgumentException("Le champ DateSortie doit être rempli.");
+            }
+
+            if (sortieDto.MaxParticipant <= 0)
+            {
+                throw new ArgumentException("Le champ MaxParticipant doit être rempli avec un nombre minimum 1.");
             }
 
             // Associer l'utilisateur à la sortie DTO avant d'envoyer au repository
@@ -130,7 +152,7 @@ namespace Sortie.Application
         {
             return await SortieRepository.GetPopularSortiesAsync(top);
         }
-       
+
 
 
 

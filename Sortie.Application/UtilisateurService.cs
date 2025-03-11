@@ -109,7 +109,7 @@ namespace Sortie.Application
         }
 
 
-        public async Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto)
+        public async Task<bool> UpdateUser(UtilisateurDto utilisateurDto)
         {
             var utilisateur = await this.UtilisateurRepository.GetById(utilisateurDto.Id);
             if (utilisateur == null)
@@ -131,6 +131,7 @@ namespace Sortie.Application
             utilisateur.DateMaj = DateTime.UtcNow;
             utilisateur.ImageUrl = utilisateurDto.ImageUrl;
             utilisateur.Genre = utilisateurDto.Genre;
+            utilisateur.StatutUtilisateur= utilisateurDto.StatutUtilisateur;
 
             await this.UtilisateurRepository.UpdateUser(utilisateur);
             return true;
