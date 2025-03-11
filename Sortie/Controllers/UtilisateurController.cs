@@ -142,12 +142,12 @@ namespace Sortie.API.Controllers
         [HttpPatch("{id}/mot-de-passe")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<UtilisateurDto>> ChangePassword(int id, string password)
+        public async Task<ActionResult<UtilisateurDto>> ChangePassword(int id, string oldpassword, string newpassword)
         {
-            var changePassword = await this.UtilisateurService.ChangePassword(id, password);
+            var changePassword = await this.UtilisateurService.ChangePassword(id, oldpassword, newpassword);
             if (changePassword == null)
             {
-                return NotFound($"Utilisateur avec ID {id} non trouvé.");
+                return BadRequest("Utilisateur non trouvé ou mot de passe incorrect.");
             }
             return Ok(changePassword);
         }

@@ -66,7 +66,7 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
-        public async Task<UtilisateurDto> ChangePassword(int id, string password)
+        public async Task<UtilisateurDto> ChangePassword(int id,string oldpassword, string newpassword)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
 
@@ -74,7 +74,13 @@ namespace Sortie.Infrastructure.Repositories
             {
                 return null; // Utilisateur non trouvé
             }
-            Utilisateur.MotDePasse = password;
+
+            if(Utilisateur.MotDePasse!= oldpassword)
+            {
+                return null; // Ancien mots de passe incorrect
+            }
+
+            Utilisateur.MotDePasse = newpassword;
             await _dbContext.SaveChangesAsync();
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
