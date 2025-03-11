@@ -137,5 +137,10 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.BloquerUtilisateur(id);
         }
+
+        public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
+        {
+            return await this.UtilisateurRepository.DebloquerUtilisateur(id);
+        }
     }
 }

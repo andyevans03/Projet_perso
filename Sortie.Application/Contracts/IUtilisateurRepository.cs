@@ -28,6 +28,7 @@ namespace Sortie.Application.Contracts
         Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search);
 
         Task<UtilisateurDto> BloquerUtilisateur(int id);
+        Task<UtilisateurDto> DebloquerUtilisateur(int id);
 
     }
 }
