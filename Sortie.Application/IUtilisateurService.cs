@@ -44,6 +44,7 @@ namespace Sortie.Application
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
 
+        Task<bool> RestaurerUtilisateurAsync(int id);
 
     }
 }

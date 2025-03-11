@@ -218,18 +218,9 @@ namespace Sortie.Application
             return await this.UtilisateurRepository.FilterModeratorsByDate(dateEmbaucheMin, dateEmbaucheMax);
         }
 
-        public async Task<UtilisateurDto> RestaurerUtilisateurAsync(int id)
+        public async Task<bool> RestaurerUtilisateurAsync(int id)
         {
-            var utilisateur = await _utilisateurRepository.GetByIdAsync(id);
-            if (utilisateur == null)
-            {
-                return null; // Utilisateur non trouvé
-            }
-
-            utilisateur.EstSupprimé = false; // On restaure l'utilisateur
-            await _utilisateurRepository.SaveAsync();
-
-            return _mapper.Map<UtilisateurDto>(utilisateur);
+            return await this.UtilisateurRepository.RestaurerUtilisateurAsync(id);
         }
 
     }

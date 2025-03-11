@@ -296,18 +296,19 @@ namespace Sortie.API.Controllers
                 return Ok(moderators);
             }
 
-        // PUT: api/utilisateurs/{id}/restaurer
         [HttpPut("{id}/restaurer")]
-        [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
-        public async Task<ActionResult<UtilisateurDto>> RestaurerUtilisateur(int id)
+        public async Task<IActionResult> RestaurerUtilisateur(int id)
         {
-            var utilisateurRestauré = await _utilisateurService.RestaurerUtilisateurAsync(id);
-            if (utilisateurRestauré == null)
+            var result = await this.UtilisateurService.RestaurerUtilisateurAsync(id);
+
+            if (!result)
             {
-                return NotFound($"Utilisateur avec l'ID {id} non trouvé.");
+                return BadRequest(new { message = "Utilisateur introuvable ou non restaurable." });
             }
-            return Ok(utilisateurRestauré);
+
+            return Ok(new { message = "Utilisateur restauré avec succès." });
         }
+
 
 
 
