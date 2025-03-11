@@ -57,9 +57,15 @@ namespace Sortie.API.Controllers
         [HttpPatch("{id}/mail")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<UtilisateurDto>> ChangeMail(int id, string mail)
+        public async Task<ActionResult<UtilisateurDto>> ChangeMail(int id, string mail, string mailConfirme)
         {
+            if (!mail.Equals(mailConfirme, StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest("Les adresses e-mail ne correspondent pas.");
+            }
+
             var changeMail = await this.UtilisateurService.ChangeMail(id, mail);
+
             if (changeMail == null)
             {
                 return NotFound($"Utilisateur avec ID {id} non trouvé.");
