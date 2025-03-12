@@ -379,6 +379,17 @@ namespace Sortie.API.Controllers
                 return BadRequest("Le nom est obligatoire pour la recherche.");
             }
 
+        [HttpPut("{id}/restaurer")]
+        public async Task<IActionResult> RestaurerUtilisateur(int id)
+        {
+            var result = await this.UtilisateurService.RestaurerUtilisateurAsync(id);
+
+            if (!result)
+            {
+                return BadRequest(new { message = "Utilisateur introuvable ou non restaurable." });
+            }
+
+            return Ok(new { message = "Utilisateur restauré avec succès." });
             var users = await this.UtilisateurService.GetUsersByName(nom);
             return Ok(users);
         }

@@ -416,6 +416,31 @@ namespace Sortie.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<Utilisateur> GetByIdAsync(int id)
+        {
+            return await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
+        }
+
+        public async Task SaveAsync()
+        {
+            await _dbContext.SaveChangesAsync();
+        }
+
+
+        public async Task<bool> RestaurerUtilisateurAsync(int id)
+        {
+            var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
+
+            if (utilisateur == null ||
+                (utilisateur.StatutUtilisateur != "Archivé" &&
+                 utilisateur.StatutUtilisateur != "Bloqué"))
+            {
+                return false; // Retourne false si l'utilisateur n'existe pas ou ne peut pas être restauré
+            }
+
+            utilisateur.StatutUtilisateur = "Utilisateur";
+            await _dbContext.SaveChangesAsync();
+            return true; // Succès
         public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
         {
             var user = await _dbContext.Utilisateurs

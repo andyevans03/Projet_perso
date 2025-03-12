@@ -243,6 +243,9 @@ namespace Sortie.Application
             return await UtilisateurRepository.GetUtilisateursParDate(dateDebut, dateFin);
         }
 
+        public async Task<bool> RestaurerUtilisateurAsync(int id)
+        {
+            return await this.UtilisateurRepository.RestaurerUtilisateurAsync(id);
         public async Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom)
         {
             return await UtilisateurRepository.GetUsersByName(nom);

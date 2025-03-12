@@ -44,10 +44,9 @@ namespace Sortie.Application.Contracts
         Task<bool> DeleteAsync(int id);
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
-
+        Task<bool> RestaurerUtilisateurAsync(int id);
         Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
             Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
-
 
     }
 }
