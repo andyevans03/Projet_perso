@@ -441,6 +441,8 @@ namespace Sortie.Infrastructure.Repositories
             utilisateur.StatutUtilisateur = "Utilisateur";
             await _dbContext.SaveChangesAsync();
             return true; // Succès
+
+        }
         public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
         {
             var user = await _dbContext.Utilisateurs
