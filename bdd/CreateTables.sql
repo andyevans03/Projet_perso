@@ -42,7 +42,7 @@ CREATE TABLE Sortie (
     prix FLOAT NULL,
     statut NVARCHAR(50) NOT NULL DEFAULT 'EnAttente',
     statutSortie NVARCHAR(50) NOT NULL 
-        CONSTRAINT CK_StatutSortie CHECK (statutSortie IN ('Publié', 'En Attente', 'Refusé', 'Archivé')),
+        CONSTRAINT CK_StatutSortie CHECK (statutSortie IN ('Publié', 'En Attente', 'Refusé', 'Archivé', 'Brouillon')),
     FOREIGN KEY (idUtilisateur) REFERENCES Utilisateur(id)
 );
 
