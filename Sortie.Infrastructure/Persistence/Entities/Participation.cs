@@ -11,6 +11,8 @@ public partial class Participation
 
     public DateTime DateParticipation { get; set; }
 
+    public string StatutParticipation { get; set; } = null!;
+
     public virtual Sortie IdSortieNavigation { get; set; } = null!;
 
     public virtual Utilisateur IdUtilisateurNavigation { get; set; } = null!;

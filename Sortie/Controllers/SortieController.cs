@@ -4,6 +4,8 @@ using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using Sortie.Domain.Enums;
 using System.Net;
+using Microsoft.EntityFrameworkCore;
+using MediatR;
 
 namespace Sortie.API.Controllers
 {
@@ -14,12 +16,14 @@ namespace Sortie.API.Controllers
         private readonly ISortieService SortieService;
         private readonly IParticipationService ParticipationService;
         private readonly IConfiguration Configuration;
+        private readonly IMediator Mediator;
 
-        public SortieController(ISortieService sortieService, IParticipationService ParticipationService, IConfiguration configuration)
+        public SortieController(ISortieService sortieService, IParticipationService ParticipationService, IConfiguration configuration, IMediator mediator)
         {
             this.SortieService = sortieService;
             this.ParticipationService = ParticipationService;
             this.Configuration = configuration;
+            this.Mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
         // GET: api/<SortieController>
@@ -155,20 +159,72 @@ namespace Sortie.API.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> CreateSortie([FromBody] SortieDto sortie)
+        [HttpPost("Création sorties")]
+        public async Task<IActionResult> CreateSortie([FromBody] SortieDto sortieDto)
         {
-            var sortieId = await this.SortieService.AddAsync(sortie);
-            return CreatedAtAction(nameof(GetById), new { id = sortieId }, sortie);
+
+            if (sortieDto == null)
+            {
+                return BadRequest("Les données de la sortie sont invalides.");
+            }
+
+            // 🔍 Ajoute ces logs pour voir les valeurs reçues
+            Console.WriteLine($"IdUtilisateurNavigation: {sortieDto.IdUtilisateurNavigation}");
+            Console.WriteLine($"IdUtilisateur: {sortieDto.IdUtilisateurDto}");
+
+            if (sortieDto.IdUtilisateurNavigation == null)
+            {
+                return BadRequest("L'utilisateur associé à la sortie est invalide ou manquant.");
+            }
+
+            try
+            {
+                // Appeler la couche Application pour ajouter la sortie
+                var createdSortie = await SortieService.AddSortie(sortieDto);
+
+                // Retourner la sortie créée avec un code HTTP 201 (Created)
+                return CreatedAtAction("GetSortieById", new { id = createdSortie.Id }, createdSortie);
+            }
+            catch (DbUpdateException ex)
+            {
+                return StatusCode(500, $"Erreur lors de l'enregistrement : {ex.InnerException?.Message}");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Erreur du serveur : {ex.Message}");
+            }
+        }
+
+        [HttpGet("sortie/{id}")]
+        public async Task<ActionResult<SortieDto>> GetSortieById(int id)
+        {
+            var sortie = await SortieService.GetSortieById(id);
+            if (sortie == null)
+            {
+                return NotFound();
+            }
+            return Ok(sortie);
         }
 
 
-        [HttpPatch("{id}")]
-        public async Task<IActionResult> UpdateSortie(int id, [FromBody] SortieDto sortie)
+        [HttpPut("Màj")]
+        public async Task<IActionResult> UpdateSortie(int id, [FromBody] Sortie.Application.Dtos.UpdateSortieDto sortieDto)
         {
-            sortie.Id = id;
-            var updated = await this.SortieService.UpdateAsync(sortie);
-            return updated ? NoContent() : NotFound();
+            if (id <= 0)
+                return BadRequest();
+
+            // Créer une commande avec le DTO et l'ID
+            var command = new Sortie.Application.Usecases.UpdateSortieCommand
+            {
+                Id = id,
+                SortieDto = sortieDto
+            };
+
+            var success = await this.Mediator.Send(command);
+            if (!success)
+                return NotFound();
+
+            return NoContent();  // Retourner un code HTTP 204 pour une mise à jour réussie
         }
 
 
@@ -214,6 +270,53 @@ namespace Sortie.API.Controllers
             return NoContent();
         }
 
+        [HttpGet("search/title")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> SearchSortiesByTitle([FromQuery] string title)
+        {
+            if (string.IsNullOrEmpty(title))
+            {
+                return BadRequest("Title query cannot be empty.");
+            }
+
+            var sorties = await this.SortieService.SearchSortiesByTitle(title);
+            return Ok(sorties);
+        }
+
+
+        [HttpGet("search/description")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> SearchSortiesByDescription([FromQuery] string description)
+        {
+            if (string.IsNullOrEmpty(description))
+            {
+                return BadRequest("Description query cannot be empty.");
+            }
+
+            var sorties = await this.SortieService.SearchSortiesByDescription(description);
+            return Ok(sorties);
+        }
+
+        [HttpGet("organisateur/{idUtilisateur}")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> GetSortiesCreerParUtilisateur(int idUtilisateur)
+        {
+
+            var sorties = await this.SortieService.GetSortiesCreerParUtilisateur(idUtilisateur);
+            return Ok(sorties);
+        }
+
+
+        [HttpGet("popular")]
+        [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IEnumerable<SortieDto>>> GetPopularSorties([FromQuery] int top = 5)
+        {
+            var sorties = await this.SortieService.GetPopularSortiesAsync(5);
+            return Ok(sorties);
+        }
 
 
     }

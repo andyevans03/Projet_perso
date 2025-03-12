@@ -30,5 +30,39 @@ namespace Sortie.Infrastructure.Repositories
             return TagEntityList;
         }
 
+        public async Task<TagDto?> GetByIdAsync(int id)
+        {
+            var tag = await _dbContext.Tags.FindAsync(id);
+            return _mapper.Map<TagDto>(tag);
+        }
+
+        public async Task<TagDto> CreateAsync(TagDto tagDto)
+        {
+            var tagEntity = _mapper.Map<Tag>(tagDto);
+            _dbContext.Tags.Add(tagEntity);
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<TagDto>(tagEntity);
+        }
+
+        public async Task<bool> UpdateAsync(int id, TagDto tagDto)
+        {
+            var tag = await _dbContext.Tags.FindAsync(id);
+            if (tag == null) return false;
+
+            tag.Titre = tagDto.Titre;
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var tag = await _dbContext.Tags.FindAsync(id);
+            if (tag == null) return false;
+
+            _dbContext.Tags.Remove(tag);
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+
     }
 }

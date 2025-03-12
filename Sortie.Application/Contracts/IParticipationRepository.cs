@@ -8,5 +8,7 @@ namespace Sortie.Application.Contracts
         Task<IEnumerable<ParticipationDto>> GetAllAsync();
 
         public Task<ParticipationDto> AddParticipation(ParticipationDto participationDto);
+
+        Task<bool> DecideParticipationSortie(int idSortie, int idUtilisateur, bool decision);
     }
 }

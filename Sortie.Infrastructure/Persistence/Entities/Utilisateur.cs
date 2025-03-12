@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace Sortie.Infrastructure.Persistence.Entities;
 
@@ -33,6 +32,8 @@ public partial class Utilisateur
     public string Genre { get; set; } = null!;
 
     public string StatutUtilisateur { get; set; } = null!;
+
+    public DateTime? DateEmbauche { get; set; }
 
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
 

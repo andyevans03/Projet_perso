@@ -1,10 +1,12 @@
 ﻿﻿using Sortie.Domain.Common;
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+//using Sortie.Infrastructure.Persistence.Entities;
 using Sortie.Domain.Common;
+using Sortie.Domain.Enums;
 // using Sortie.Infrastructure.Persistence.Entities;
 
 
@@ -40,6 +42,7 @@ namespace Sortie.Domain.Models
         public string Genre { get; set; } = null!;
 
         public string StatutUtilisateur { get; set; } = null!;
+        public DateTime? DateEmbauche { get; set; }
 
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
 

@@ -10,11 +10,12 @@ CREATE TABLE Utilisateur (
     dateDeNaissance DATE NOT NULL,
     dateCreation DATETIME DEFAULT GETDATE(),
     dateMaj DATETIME DEFAULT GETDATE(),
+    dateEmbauche DATETIME,
     imageUrl NVARCHAR(500) NULL,
     genre NVARCHAR(50) NOT NULL 
         CONSTRAINT CK_Utilisateur_Genre CHECK (genre IN ('Homme', 'Femme', 'Non binaire')),
     statutUtilisateur NVARCHAR(50) NOT NULL DEFAULT 'Utilisateur' 
-        CONSTRAINT CK_StatutUtilisateur CHECK (statutUtilisateur IN ('Utilisateur', 'Modérateur', 'Administrateur'))
+        CONSTRAINT CK_StatutUtilisateur CHECK (statutUtilisateur IN ('Utilisateur', 'Modérateur', 'Administrateur', 'Bloqué', 'Archivé'))
 );
 
 CREATE TABLE Sortie (
@@ -51,8 +52,11 @@ CREATE TABLE Commentaire (
     dateCreation DATETIME DEFAULT GETDATE(),
     idUtilisateur INT NOT NULL,
     idSortie INT NOT NULL,
+    statutCommentaire NVARCHAR(50) NOT NULL DEFAULT 'Actif' 
+        CONSTRAINT CK_StatutCommentaire CHECK (statutCommentaire IN ('Actif', 'Supprimé')),
     FOREIGN KEY (idUtilisateur) REFERENCES Utilisateur(id),
-    FOREIGN KEY (idSortie) REFERENCES Sortie(id)
+    FOREIGN KEY (idSortie) REFERENCES Sortie(id),
+
 );
 
 CREATE TABLE SignalementCommentaire (
@@ -71,6 +75,8 @@ CREATE TABLE Participation (
     idUtilisateur INT NOT NULL,
     idSortie INT NOT NULL,
     dateParticipation DATE NOT NULL,
+    statutParticipation NVARCHAR(50) NOT NULL DEFAULT 'En attente' 
+        CONSTRAINT CK_StatutParticipation CHECK (statutParticipation IN ('En attente', 'Validé', 'Refusé', 'Supprimé')),
     PRIMARY KEY (idUtilisateur, idSortie),
     FOREIGN KEY (idUtilisateur) REFERENCES Utilisateur(id),
     FOREIGN KEY (idSortie) REFERENCES Sortie(id)

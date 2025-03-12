@@ -1,11 +1,12 @@
-﻿using Sortie.Domain.Entities;
-using Sortie.Domain.Models;
+﻿using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
+
+
 
 namespace Sortie.Application.Contracts
 {
@@ -25,9 +26,11 @@ namespace Sortie.Application.Contracts
 
         Task<SortieDto?> ChangerStatutAsync(int Id, StatutSortieEnum nouveauStatut);
 
-        Task<int> AddAsync(SortieDto sortie);
+        Task<SortieDto> AddSortie(SortieDto sortieDto);
 
-        Task<bool> UpdateAsync(SortieDto sortie);
+        Task<SortieDto> GetSortieById(int id);
+
+        Task UpdateAsync(SortieDto sortieDto);
 
         Task<bool> DeleteAsync(int id);
 
@@ -37,6 +40,14 @@ namespace Sortie.Application.Contracts
 
         Task<bool> SupprimerBrouillonsAsync(int id);
 
+        Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title);
+
+        Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description);
+
+        Task<IEnumerable<SortieDto>> GetSortiesCreerParUtilisateur( int idUtilisateur);
+
+
+        Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top);
 
 
     }

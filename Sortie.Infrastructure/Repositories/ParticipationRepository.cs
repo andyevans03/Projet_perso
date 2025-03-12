@@ -40,5 +40,29 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<ParticipationDto>(participation);
         }
 
+        public async Task<bool> DecideParticipationSortie(int idSortie, int idUtilisateur, bool decision)
+        {
+            var participation = await _dbContext.Participations
+            .FirstOrDefaultAsync(s => s.IdSortie == idSortie && s.IdUtilisateur == idUtilisateur);
+
+            if (participation == null)
+            {
+                return false;
+            }
+
+            if (decision)
+            {
+                participation.StatutParticipation = "Validé";
+            }
+            else
+            {
+                participation.StatutParticipation = "Refusé";
+            }
+
+
+            await _dbContext.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

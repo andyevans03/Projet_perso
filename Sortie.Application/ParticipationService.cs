@@ -18,6 +18,11 @@ namespace Sortie.Application
             this.ParticipationRepository = ParticipationRepository;
         }
 
+        public async Task<bool> DecideParticipationSortie(int idSortie, int idUtilisateur, bool decision)
+        {
+            return await this.ParticipationRepository.DecideParticipationSortie(idSortie, idUtilisateur, decision);
+        }
+
         public async Task<IEnumerable<ParticipationDto>> GetAll()
         {
 

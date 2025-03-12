@@ -23,12 +23,54 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<IEnumerable<SignalementCommentaireDto>> GetAllAsync()
         {
-            var SignalementCommentaireList = await _dbContext.SignalementCommentaires.ToListAsync();
+            var SignalementCommentaireList = await _dbContext.SignalementCommentaires
+                .Include(s=> s.IdCommentaireNavigation)
+                .Include(s=> s.IdUtilisateurNavigation)
+                .ToListAsync();
 
             var SignalementCommentaireEntityList = _mapper.Map<List<SignalementCommentaireDto>>(SignalementCommentaireList);
 
             return SignalementCommentaireEntityList;
         }
 
+        public async Task<SignalementCommentaireDto> GetById(int id)
+        {
+            var signalementCom = await _dbContext.SignalementCommentaires
+                .Where(x => x.Id == id)
+                .Include(s=> s.IdCommentaireNavigation)
+                .Include(s=> s.IdUtilisateurNavigation)
+                .FirstOrDefaultAsync();
+            
+            return _mapper.Map<SignalementCommentaireDto>(signalementCom);
+        }
+
+        public async Task<SignalementCommentaireDto> UpdateSignalement(int id,String statut)
+        {
+            var signalementCom = await _dbContext.SignalementCommentaires.FirstOrDefaultAsync(x=>x.Id == id);
+            if (signalementCom == null)
+            {
+                return null;
+            }
+            signalementCom.StatutSignalementCommentaire = statut;
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<SignalementCommentaireDto>(signalementCom);
+        }
+
+        public async Task<SignalementCommentaireDto> UpdateCommentaire(int id,String content)
+        {
+            var signalement = await _dbContext.SignalementCommentaires
+                .Include(s=>s.IdCommentaireNavigation)
+                .FirstOrDefaultAsync(x=>x.Id == id);
+
+            if(signalement == null)
+            {
+                return null;
+            }
+
+            signalement.IdCommentaireNavigation.Contenu = content;
+            await _dbContext.SaveChangesAsync();
+            return _mapper.Map<SignalementCommentaireDto>(signalement);
+        }
     }
 }

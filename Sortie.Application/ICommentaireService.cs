@@ -13,9 +13,11 @@ namespace Sortie.Application
     {
         Task<IEnumerable<CommentaireDto>> GetAll();
         Task<ActionResult<IList<CommentaireDto>>> GetCommentaireBySortie(int id);
-        Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire);
+        Task<CommentaireDto> CreateCommentaire(CommentaireRequest commentaire);
         Task<CommentaireDto> ModifyCommentaire(int id, String contenu);
         Task<bool> DeleteCommentaire(int id);
+
+        Task<IEnumerable<CommentaireDto>> GetCommentairesRecents();
 
     }
 }

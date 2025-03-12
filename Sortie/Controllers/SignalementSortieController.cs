@@ -29,6 +29,20 @@ namespace Sortie.API.Controllers
             return Ok(list);
         }
 
+        // Obtenir un signalement de sortie par son id
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<SignalementSortieDto>> GetById(int id)
+        {
+            var signalementSortie = await this.SignalementSortieService.GetById(id);
+            if (signalementSortie == null)
+            {
+                return NotFound();
+            }
+            return Ok(signalementSortie);
+        }
+
         // Créer un nouveau signalement de sortie
         // POST: api/<SignalementSortieController>
         [HttpPost]
@@ -43,6 +57,37 @@ namespace Sortie.API.Controllers
             var createdSignalementSortie = await this.SignalementSortieService.Create(signalementSortieDto);
 
             return CreatedAtAction(nameof(GetAll), new { id = createdSignalementSortie.Id }, createdSignalementSortie);
+        }
+
+        [HttpPut("{id}")]
+        [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<SignalementSortieDto>> UpdateSignalement(int id, String statut)
+        {
+            if (statut == null || string.IsNullOrWhiteSpace(statut))
+            {
+                return BadRequest("Le statut n'est pas valide.");
+            }
+
+            var query = await this.SignalementSortieService.UpdateSignalement(id, statut);
+            if (query == null)
+            {
+                return NotFound();
+            }
+            return Ok();
+        }
+
+        [HttpPut("{id}/supprimersortie")]
+        [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<SignalementSortieDto>> DeleteSortie(int id)
+        {
+            var query = await this.SignalementSortieService.DeleteSortie(id);
+            if (query == null)
+            {
+                return NotFound();
+            }
+            return Ok();
         }
 
     }

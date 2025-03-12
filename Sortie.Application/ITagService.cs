@@ -11,6 +11,9 @@ namespace Sortie.Application
     public interface ITagService
     {
         Task<IEnumerable<TagDto>> GetAll();
-
+        Task<TagDto?> GetById(int id);
+        Task<TagDto> Create(TagDto tagDto);
+        Task<bool> Update(int id, TagDto tagDto);
+        Task<bool> Delete(int id);
     }
 }

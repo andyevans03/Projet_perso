@@ -18,4 +18,13 @@ public partial class SignalementCommentaireDto : BaseDto
 
     public string StatutSignalementCommentaire { get; set; } = null!;
 
+    //public virtual CommentaireDto IdCommentaireNavigation { get; set; } = null!;
+    public string? ContentCommentaire { get; set; }
+    public string? NomUtilisateur {get;set;}
+    public string? PrenomUtilisateur { get; set; }
+    public int? IdSortie { get; set; }
+    
+
+    
+
 }

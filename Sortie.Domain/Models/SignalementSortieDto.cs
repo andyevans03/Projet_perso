@@ -21,6 +21,17 @@ namespace Sortie.Domain.Models
 
         public string StatutSignalementSortie { get; set; } = null!;
 
+        //public virtual SortieDto Sortie { get; set; } = null!;
+        //public virtual UtilisateurDto Utilisateur { get; set; } = null!;
+        public string? TitreSortie { get; set; }
+        public string? DescritpionSortie { get; set; }
+        public DateTime? DateCreationSortie { get; set; }
+        public string? LieuSortie { get; set; }
+        public string? StatutSortie { get; set; }
+        public string? NomUtilisateur { get; set; }
+       
+
+
 
     }
 }

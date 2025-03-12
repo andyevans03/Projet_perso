@@ -24,7 +24,7 @@ namespace Sortie.Application
             return await this.CommentaireRepository.GetAllAsync();
         }
 
-        public Task<CommentaireDto> CreateCommentaire(CommentaireDto commentaire)
+        public Task<CommentaireDto> CreateCommentaire(CommentaireRequest commentaire)
         {
             return this.CommentaireRepository.CreateCommentaire(commentaire);
         }
@@ -43,6 +43,12 @@ namespace Sortie.Application
         {
             return this.CommentaireRepository.GetCommentaireBySortie(id);
             
+        }
+
+        public Task<IEnumerable<CommentaireDto>> GetCommentairesRecents()
+        {
+            return this.CommentaireRepository.GetCommentairesRecents();
+
         }
     }
 }

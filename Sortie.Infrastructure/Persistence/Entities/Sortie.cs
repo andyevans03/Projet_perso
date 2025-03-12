@@ -1,6 +1,7 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Newtonsoft.Json;
 
 namespace Sortie.Infrastructure.Persistence.Entities;
 
@@ -52,19 +53,20 @@ public partial class Sortie
 
     public int IdUtilisateur { get; set; }
 
+    [JsonIgnore]
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
-
+    [JsonIgnore]
     public virtual Utilisateur IdUtilisateurNavigation { get; set; } = null!;
-
+    [JsonIgnore]
     public virtual ICollection<NoterSortie> NoterSorties { get; set; } = new List<NoterSortie>();
-
+    [JsonIgnore]
     public virtual ICollection<Participation> Participations { get; set; } = new List<Participation>();
-
+    [JsonIgnore]
     public virtual ICollection<SignalementSortie> SignalementSorties { get; set; } = new List<SignalementSortie>();
-
+    [JsonIgnore]
     public virtual ICollection<SortieFavorite> SortieFavorites { get; set; } = new List<SortieFavorite>();
-
+    [JsonIgnore]
     public virtual ICollection<Categorie> Categories { get; set; } = new List<Categorie>();
-
+    [JsonIgnore]
     public virtual ICollection<Tag> Tags { get; set; } = new List<Tag>();
 }

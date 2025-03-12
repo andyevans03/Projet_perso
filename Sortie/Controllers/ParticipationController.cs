@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Sortie.Application;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
-using Sortie.Infrastructure.Persistence.Entities;
 using System.Net;
 
 namespace Sortie.API.Controllers
@@ -26,6 +25,14 @@ namespace Sortie.API.Controllers
         public async Task<ActionResult<IList<ParticipationDto>>> GetAll()
         {
             var list = await this.ParticipationService.GetAll();
+            return Ok(list);
+        }
+
+        [HttpPost("{idSortie}/{idUtilisateur}/decision")]
+        [ProducesResponseType(typeof(IEnumerable<ParticipationDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IList<ParticipationDto>>> DecideParticipationSortie(int idSortie, int idUtilisateur, [FromBody] bool decision)
+        {
+            var list = await this.ParticipationService.DecideParticipationSortie(idSortie, idUtilisateur, decision);
             return Ok(list);
         }
     }
