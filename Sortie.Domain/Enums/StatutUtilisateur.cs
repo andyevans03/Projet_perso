@@ -5,9 +5,10 @@ namespace Sortie.Domain.Enums
     public enum StatutUtilisateurEnum
     {
         Utilisateur,
-        Refuse,
-        Valide,
-        Supprime
+        Moderateur,
+        Administrateur,
+        Bloque,
+        Archive
     }
 
 
@@ -19,9 +20,10 @@ namespace Sortie.Domain.Enums
             return statut switch
             {
                 StatutUtilisateurEnum.Utilisateur => "Utilisateur",
-                StatutUtilisateurEnum.Refuse => "Refusé",
-                StatutUtilisateurEnum.Valide => "Validé",
-                StatutUtilisateurEnum.Supprime => "Supprimé",
+                StatutUtilisateurEnum.Moderateur => "Modérateur",
+                StatutUtilisateurEnum.Administrateur => "Administrateur",
+                StatutUtilisateurEnum.Bloque => "Bloqué",
+                StatutUtilisateurEnum.Archive => "Archivé",
                 _ => "Inconnu"
             };
         }
