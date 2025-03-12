@@ -35,6 +35,8 @@ public partial class Utilisateur
 
     public DateTime? DateEmbauche { get; set; }
 
+    public bool EstSupprime { get; set; }
+
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
 
     public virtual ICollection<NoterSortie> NoterSorties { get; set; } = new List<NoterSortie>();

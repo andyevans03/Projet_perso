@@ -19,6 +19,8 @@ public partial class M1i2425DbContext : DbContext
 
     public virtual DbSet<Commentaire> Commentaires { get; set; }
 
+    public virtual DbSet<Contact> Contacts { get; set; }
+
     public virtual DbSet<NoterSortie> NoterSorties { get; set; }
 
     public virtual DbSet<Participation> Participations { get; set; }
@@ -98,6 +100,34 @@ public partial class M1i2425DbContext : DbContext
                 .HasForeignKey(d => d.IdUtilisateur)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__Commentai__idUti__558AAF1E");
+        });
+
+        modelBuilder.Entity<Contact>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Contact__3213E83F683D487F");
+
+            entity.ToTable("Contact");
+
+            entity.HasIndex(e => e.AdresseMail, "UQ__Contact__10F4DE9671FB7D3E").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AdresseMail)
+                .HasMaxLength(255)
+                .HasColumnName("adresse_mail");
+            entity.Property(e => e.DateCreation)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime")
+                .HasColumnName("date_creation");
+            entity.Property(e => e.Message).HasColumnName("message");
+            entity.Property(e => e.Nom)
+                .HasMaxLength(100)
+                .HasColumnName("nom");
+            entity.Property(e => e.Prenom)
+                .HasMaxLength(100)
+                .HasColumnName("prenom");
+            entity.Property(e => e.Telephone)
+                .HasMaxLength(20)
+                .HasColumnName("telephone");
         });
 
         modelBuilder.Entity<NoterSortie>(entity =>
@@ -355,6 +385,7 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.Email)
                 .HasMaxLength(255)
                 .HasColumnName("email");
+            entity.Property(e => e.EstSupprime).HasColumnName("estSupprime");
             entity.Property(e => e.Genre)
                 .HasMaxLength(50)
                 .HasColumnName("genre");
