@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿﻿using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
@@ -16,8 +18,10 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> GetById(int id);
 
-
+        Task<bool> ArchiverUtilisateur(int id);
         Task<UtilisateurDto> GetByEmail(string email);
+
+        Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId);
 
         Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
 
@@ -26,12 +30,15 @@ namespace Sortie.Application
 
         Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto);
 
-        Task<UtilisateurDto> ChangePassword(int id, string password);
+        Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 
         Task<IList<UtilisateurDto>> GetModeratorsBySearch(string? search);
 
         Task<UtilisateurDto> BloquerUtilisateur(int id);
+
+
+        Task<UtilisateurDto> DebloquerUtilisateur(int id);
 
         Task<IEnumerable<UtilisateurDto>> GetModerators();
 
@@ -45,6 +52,8 @@ namespace Sortie.Application
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
 
         Task<bool> RestaurerUtilisateurAsync(int id);
+        Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
+        Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
 
     }
 }

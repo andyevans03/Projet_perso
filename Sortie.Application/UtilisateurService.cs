@@ -2,6 +2,7 @@
 using Sortie.Application.Contracts;
 using Sortie.Application.Dtos;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System;
 using System.Collections.Generic;
@@ -135,6 +136,11 @@ namespace Sortie.Application
             return true;
         }
 
+        public async Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId)
+        {
+            return await this.UtilisateurRepository.GetSortiesByUtilisateurId(utilisateurId);
+        }
+
         private string FormatName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -143,15 +149,22 @@ namespace Sortie.Application
             return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name.ToLower());
         }
 
-        public async Task<UtilisateurDto> ChangePassword(int id, string password)
+        public async Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword)
         {
-            return await this.UtilisateurRepository.ChangePassword(id, password);
+            return await this.UtilisateurRepository.ChangePassword(id, oldpassword, newpassword);
         }
 
         //public async Task<UtilisateurDto> BlockUser(int id)
         //{
         //  return await this.UtilisateurRepository.BlockUser(id);
         //}
+
+
+        public async Task<bool> ArchiverUtilisateur(int id)
+        {
+            return await UtilisateurRepository.ArchiverUtilisateur(id);
+        }
+
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
@@ -168,6 +181,12 @@ namespace Sortie.Application
         public async Task<UtilisateurDto> BloquerUtilisateur(int id)
         {
             return await this.UtilisateurRepository.BloquerUtilisateur(id);
+        }
+
+
+        public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
+        {
+            return await this.UtilisateurRepository.DebloquerUtilisateur(id);
         }
 
         public async Task<IEnumerable<UtilisateurDto>> GetModerators()
@@ -216,11 +235,20 @@ namespace Sortie.Application
         public async Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax)
         {
             return await this.UtilisateurRepository.FilterModeratorsByDate(dateEmbaucheMin, dateEmbaucheMax);
+
+        }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin)
+        {
+            return await UtilisateurRepository.GetUtilisateursParDate(dateDebut, dateFin);
         }
 
         public async Task<bool> RestaurerUtilisateurAsync(int id)
         {
             return await this.UtilisateurRepository.RestaurerUtilisateurAsync(id);
+        public async Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom)
+        {
+            return await UtilisateurRepository.GetUsersByName(nom);
         }
 
     }

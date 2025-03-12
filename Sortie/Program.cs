@@ -27,7 +27,12 @@ internal class Program
 
         builder.Services.AddControllers();
 
-        builder.Services.AddDbContext <Sortie.Infrastructure.Persistence.Entities.M1i2425DbContext>(options =>
+        builder.Services.AddLogging(builder =>
+        builder.AddConsole()
+           .AddDebug()
+           .SetMinimumLevel(LogLevel.Debug));
+
+        builder.Services.AddDbContext<Sortie.Infrastructure.Persistence.Entities.M1i2425DbContext>(options =>
             options.UseSqlServer(connectionString)
                    .LogTo(Console.WriteLine, LogLevel.Error));
 
@@ -51,16 +56,23 @@ internal class Program
                 };
             });
 
-        
+
 
 
         var app = builder.Build();
+
+        if (app.Environment.IsProduction())
+        {
+            app.UseExceptionHandler("/Home/Error");  // Redirige vers une page d'erreur en production
+            app.UseHsts();
+        }
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+            app.UseDeveloperExceptionPage();
         }
 
         app.UseHttpsRedirection();
