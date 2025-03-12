@@ -21,6 +21,9 @@ namespace Sortie.Application
         Task<bool> ArchiverUtilisateur(int id);
         Task<UtilisateurDto> GetByEmail(string email);
 
+
+        Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login); 
+
         Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId);
 
         Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
@@ -56,4 +59,5 @@ namespace Sortie.Application
         Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
 
     }
+
 }

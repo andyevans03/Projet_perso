@@ -60,6 +60,22 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
+
+        public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
+        {
+            var utilisateur = await _dbContext.Utilisateurs
+                .FirstOrDefaultAsync(u => u.Email == login.Email && u.MotDePasse == login.Password);
+
+            if (utilisateur == null)
+            {
+                return null; // Retourne null si les identifiants sont incorrects
+            }
+
+            return _mapper.Map<UtilisateurDto>(utilisateur);
+        }
+          
+
+
         public async Task<UtilisateurDto> ChangeMail(int id, string email)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
@@ -183,6 +199,7 @@ namespace Sortie.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
 
             return true;
+
         }
 
 

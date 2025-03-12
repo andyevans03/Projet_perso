@@ -14,6 +14,7 @@ namespace Sortie.Application.Contracts
         Task<bool> EmailExistsAsync(string email);
 
         Task<UtilisateurDto> GetByEmail(string email);
+        Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 
         Task<UtilisateurDto> ChangeMail(int id,string email);
 
