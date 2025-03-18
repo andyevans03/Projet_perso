@@ -61,18 +61,7 @@ namespace Sortie.Infrastructure.Repositories
         }
 
 
-        public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
-        {
-            var utilisateur = await _dbContext.Utilisateurs
-                .FirstOrDefaultAsync(u => u.Email == login.Email && u.MotDePasse == login.Password);
-
-            if (utilisateur == null)
-            {
-                return null; // Retourne null si les identifiants sont incorrects
-            }
-
-            return _mapper.Map<UtilisateurDto>(utilisateur);
-        }
+    
           
 
 
