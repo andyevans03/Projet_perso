@@ -166,20 +166,20 @@ namespace Sortie.API.Controllers
             return Ok(changePassword);
         }
 
-        //[HttpPost("login")]
-        //public async Task<IActionResult> LoginAsync(LoginEntity login)
-        //{
-        //    var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
-        //    if (user != null)
-        //    {
-        //        var token = GenerateJwtToken(user);
-        //        return Ok(new { token, user });
-        //    }
-        //    else
-        //    {
-        //        return Unauthorized();
-        //    }
-        //}
+        [HttpPost("login")]
+      public async Task<IActionResult> LoginAsync(LoginEntity login)
+      {
+        var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
+        if (Utilisateur != null)
+        {
+
+           return Ok("L'utilisateur est bien connecté");
+        }
+        else
+        {
+          return Unauthorized("l'identifiant ou mot de passe incorrect");
+           }
+       }
 
         private string GenerateJwtToken(UtilisateurDto user)
         {
