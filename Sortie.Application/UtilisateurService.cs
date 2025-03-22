@@ -107,7 +107,8 @@ namespace Sortie.Application
                 {
                     throw new ArgumentException("Le mot de passe doit contenir des chiffres, des majuscules, et des caractères spéciaux.");
                 }
-
+                
+                utilisateurdto.DateCreation = DateTime.UtcNow;
                 // Création du DTO Utilisateur
                 var utilisateurDto = new UtilisateurDto
                 {
@@ -117,7 +118,7 @@ namespace Sortie.Application
                     MotDePasse = utilisateurdto.MotDePasse,
                     DateDeNaissance = utilisateurdto.DateDeNaissance,
                     GooglePlaceId = utilisateurdto.GooglePlaceId,
-                    DateMaj = DateTime.UtcNow,
+                    DateCreation = utilisateurdto.DateCreation,
                     Latitude = utilisateurdto.Latitude,
                     Longitude = utilisateurdto.Longitude,
                     ImageUrl = utilisateurdto.ImageUrl,
