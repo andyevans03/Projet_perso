@@ -38,6 +38,13 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetByEmail(email);
         }
+      
+
+
+        public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
+        {
+            return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
+        }
 
         public async Task<UtilisateurDto> ChangeMail(int id, string email)
         {
@@ -208,11 +215,6 @@ namespace Sortie.Application
             return await UtilisateurRepository.ArchiverUtilisateur(id);
         }
 
-
-        //public async Task<UtilisateurDto> BlockUser(int id)
-        //{
-        //  return await this.UtilisateurRepository.BlockUser(id);
-        //}
         //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         //{
         //    //return await this.UtilisateurRepository.AuthenticateUtilisateur(login);
@@ -285,5 +287,20 @@ namespace Sortie.Application
             return await this.UtilisateurRepository.FilterModeratorsByDate(dateEmbaucheMin, dateEmbaucheMax);
 
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin)
+        {
+            return await UtilisateurRepository.GetUtilisateursParDate(dateDebut, dateFin);
+        }
+
+        public async Task<bool> RestaurerUtilisateurAsync(int id)
+        {
+            return await this.UtilisateurRepository.RestaurerUtilisateurAsync(id);
+        }
+        public async Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom)
+        {
+            return await UtilisateurRepository.GetUsersByName(nom);
+        }
+
     }
 }

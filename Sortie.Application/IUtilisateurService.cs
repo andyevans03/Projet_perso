@@ -21,6 +21,9 @@ namespace Sortie.Application
         Task<bool> ArchiverUtilisateur(int id);
         Task<UtilisateurDto> GetByEmail(string email);
 
+
+        Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login); 
+
         Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId);
 
         Task<bool> UpdateUtilisateur(int id, UpdateUtilisateurDto updateDto);
@@ -51,7 +54,10 @@ namespace Sortie.Application
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
 
-
+        Task<bool> RestaurerUtilisateurAsync(int id);
+        Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
+        Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
 
     }
+
 }

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Sortie.Domain.Enums;
 using Newtonsoft.Json;
 
+
 namespace Sortie.Domain.Models
 {
     public class SortieDto : BaseDto

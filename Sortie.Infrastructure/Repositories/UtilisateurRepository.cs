@@ -63,6 +63,11 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
+
+    
+          
+
+
         public async Task<UtilisateurDto> ChangeMail(int id, string email)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
@@ -263,25 +268,32 @@ namespace Sortie.Infrastructure.Repositories
         {
             var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
             if (utilisateur == null)
-                return false; // L'utilisateur n'existe pas
+            {
+                return false;
+            }
 
-            utilisateur.StatutUtilisateur = "Archivé"; // Modification du statut
-            await _dbContext.SaveChangesAsync(); // Sauvegarde en base
+            utilisateur.StatutUtilisateur = "Archivé";
+            await _dbContext.SaveChangesAsync();
 
             return true;
+
         }
 
 
+  public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
+  {
+         var utilisateur = await _dbContext.Utilisateurs
+        .FirstOrDefaultAsync(u => u.Email == login.Email && u.MotDePasse == login.Password);
 
-        //public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
-        //{
-        //    //var Utilisateur = await _dbContext.Utilisateurs
-        //    //    //.Include(u => u.IdRoleNavigation)
-        //    //    //.Include(u => u.IdDepartementNavigation)
-        //    //    .FirstOrDefaultAsync(u => u.Email == login.Email && u.Password == login.Password);
+    if (utilisateur == null) 
+    {
+        return null; // Retourne null si les identifiants sont incorrects
+    }
 
-        //    //return _mapper.Map<UtilisateurDto>(Utilisateur);
-        //}
+    return _mapper.Map<UtilisateurDto>(utilisateur);
+  
+
+     }
 
         //public async Task<UtilisateurDto> BlockUser(int id)
         //{
@@ -503,6 +515,33 @@ namespace Sortie.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<Utilisateur> GetByIdAsync(int id)
+        {
+            return await _dbContext.Utilisateurs.FirstOrDefaultAsync(u => u.Id == id);
+        }
+
+        public async Task SaveAsync()
+        {
+            await _dbContext.SaveChangesAsync();
+        }
+
+
+        public async Task<bool> RestaurerUtilisateurAsync(int id)
+        {
+            var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
+
+            if (utilisateur == null ||
+                (utilisateur.StatutUtilisateur != "Archivé" &&
+                 utilisateur.StatutUtilisateur != "Bloqué"))
+            {
+                return false; // Retourne false si l'utilisateur n'existe pas ou ne peut pas être restauré
+            }
+
+            utilisateur.StatutUtilisateur = "Utilisateur";
+            await _dbContext.SaveChangesAsync();
+            return true; // Succès
+
+        }
         public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
         {
             var user = await _dbContext.Utilisateurs
@@ -517,6 +556,25 @@ namespace Sortie.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
             return _mapper.Map<UtilisateurDto>(user);
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin)
+        {
+            var utilisateurs = await _dbContext.Utilisateurs
+                .Where(u => u.DateCreation >= dateDebut && u.DateCreation <= dateFin)
+                .ToListAsync();
+
+            return _mapper.Map<List<UtilisateurDto>>(utilisateurs);
+        }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom)
+        {
+            var utilisateurs = await _dbContext.Utilisateurs
+                .Where(u => u.Nom.Contains(nom) && u.StatutUtilisateur == "Utilisateur")
+                .ToListAsync();
+
+            return _mapper.Map<List<UtilisateurDto>>(utilisateurs);
+        }
+
     }
 }
 

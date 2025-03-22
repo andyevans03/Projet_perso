@@ -73,7 +73,6 @@ namespace Sortie.API.Controllers
                 return NotFound($"Utilisateur avec ID {id} non trouvé.");
             }
             return Ok(changeMail);
-
         }
 
         [HttpPost("creer User")]
@@ -167,20 +166,20 @@ namespace Sortie.API.Controllers
             return Ok(changePassword);
         }
 
-        //[HttpPost("login")]
-        //public async Task<IActionResult> LoginAsync(LoginEntity login)
-        //{
-        //    var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
-        //    if (user != null)
-        //    {
-        //        var token = GenerateJwtToken(user);
-        //        return Ok(new { token, user });
-        //    }
-        //    else
-        //    {
-        //        return Unauthorized();
-        //    }
-        //}
+        [HttpPost("login")]
+      public async Task<IActionResult> LoginAsync(LoginEntity login)
+      {
+        var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
+        if (Utilisateur != null)
+        {
+
+           return Ok("L'utilisateur est bien connecté");
+        }
+        else
+        {
+          return Unauthorized("l'identifiant ou mot de passe incorrect");
+           }
+       }
 
         private string GenerateJwtToken(UtilisateurDto user)
         {
@@ -354,6 +353,50 @@ namespace Sortie.API.Controllers
 
             return Ok(new { message = "Utilisateur archivé avec succès." });
         }
+
+        [HttpGet("par-date")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetUtilisateursParDate(
+    [FromQuery] DateTime? date_debut, [FromQuery] DateTime? date_fin)
+        {
+            if (!date_debut.HasValue || !date_fin.HasValue)
+            {
+                return BadRequest("Les dates de début et de fin sont obligatoires.");
+            }
+
+            var utilisateurs = await UtilisateurService.GetUtilisateursParDate(date_debut.Value, date_fin.Value);
+            return Ok(utilisateurs);
+        }
+
+        [HttpGet("searchByName")]
+        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetUsersByName([FromQuery] string nom)
+        {
+            if (string.IsNullOrWhiteSpace(nom))
+            {
+                return BadRequest("Le nom est obligatoire pour la recherche.");
+            }
+
+            var users = await this.UtilisateurService.GetUsersByName(nom);
+            return Ok(users);
+
+        }
+
+        [HttpPut("{id}/restaurer")]
+        public async Task<IActionResult> RestaurerUtilisateur(int id)
+        {
+            var result = await this.UtilisateurService.RestaurerUtilisateurAsync(id);
+
+            if (!result)
+            {
+                return BadRequest(new { message = "Utilisateur introuvable ou non restaurable." });
+            }
+
+            return Ok(new { message = "Utilisateur restauré avec succès." });
+        }
+
 
 
 

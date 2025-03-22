@@ -14,6 +14,7 @@ namespace Sortie.Application.Contracts
         Task<bool> EmailExistsAsync(string email);
 
         Task<UtilisateurDto> GetByEmail(string email);
+        Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);
 
         Task<UtilisateurDto> ChangeMail(int id,string email);
 
@@ -44,6 +45,9 @@ namespace Sortie.Application.Contracts
         Task<bool> DeleteAsync(int id);
 
         Task<IList<UtilisateurDto>> FilterModeratorsByDate(DateTime dateEmbaucheMin, DateTime dateEmbaucheMax);
+        Task<bool> RestaurerUtilisateurAsync(int id);
+        Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
+            Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
 
     }
 }
