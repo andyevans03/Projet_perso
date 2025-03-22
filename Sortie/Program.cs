@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
+using System.Text.Json;
 
 internal class Program
 {
@@ -26,6 +27,7 @@ internal class Program
         builder.Services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         builder.Services.AddControllers();
+
 
         builder.Services.AddLogging(builder =>
         builder.AddConsole()

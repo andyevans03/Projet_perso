@@ -132,7 +132,7 @@ namespace Sortie.Infrastructure.Repositories
                 var lastDayNextMonth = firstDayNextMonth.AddMonths(1).AddDays(-1);
                 query = query.Where(s => s.DateSortie.Date >= firstDayNextMonth && s.DateSortie.Date <= lastDayNextMonth);
             }
-            
+
             if (filtres.Date.HasValue)
             {
                 query = query.Where(s => s.DateSortie.Date == filtres.Date.Value.Date);
@@ -158,7 +158,7 @@ namespace Sortie.Infrastructure.Repositories
                 var tagIds = filtres.IdTags.ToHashSet();
                 query = query.Where(p => p.Tags.Any(t => tagIds.Contains(t.Id)));
             }
-            
+
 
             var sortieDtoList = query.ToList();
 
@@ -203,11 +203,11 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays)
         {
-            var dateLimite = DateTime.UtcNow.AddDays(-lastDays); 
+            var dateLimite = DateTime.UtcNow.AddDays(-lastDays);
 
             var sorties = await _dbContext.Sorties
-                .Where(s => s.DateCreation >= dateLimite) 
-                .OrderByDescending(s => s.DateCreation) 
+                .Where(s => s.DateCreation >= dateLimite)
+                .OrderByDescending(s => s.DateCreation)
                 .Include(s => s.Participations)
                 .ThenInclude(u => u.IdUtilisateurNavigation)
                 .Include(s => s.Tags)
@@ -220,66 +220,54 @@ namespace Sortie.Infrastructure.Repositories
 
 
         // Ajouter une nouvelle sortie
-        public async Task<SortieDto> AddSortie(SortieDto sortieDto)
+        public async Task<bool> AddSortie(SortieDto sortieDto)
         {
-            var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
+            try
             {
-                Id = sortieDto.Id,
-                Titre = sortieDto.Titre,
-                Description = sortieDto.Description,
-                DateSortie = sortieDto.DateSortie,
-                Latitude = sortieDto.Latitude,
-                Longitude = sortieDto.Longitude,
-                GooglePlaceId = sortieDto.GooglePlaceId,
-                Lieu = sortieDto.Lieu,
-                NbrParticipant = sortieDto.NbrParticipant,
-                MaxParticipant = sortieDto.MaxParticipant,
-                DateMaj = sortieDto.DateMaj,
-                DateCreation = sortieDto.DateCreation,
-                ImageUrl = sortieDto.ImageUrl,
-                Image1 = sortieDto.Image1,
-                Image2 = sortieDto.Image2,
-                Image3 = sortieDto.Image3,
-                Image4 = sortieDto.Image4,
-                Image5 = sortieDto.Image5,
-                Actif = sortieDto.Actif,
-                Prix= sortieDto.Prix,
-                Statut = sortieDto.Statut,
-                StatutSortie = sortieDto.StatutSortie,
-                IdUtilisateur = sortieDto.IdUtilisateurDto  // Associer l'utilisateur à la sortie
-            };
-            // Ajouter la sortie à la base de données
-            await _dbContext.Sorties.AddAsync(sortie);
-            await _dbContext.SaveChangesAsync();
+                // Vérifier si l'utilisateur existe dans la base de données
+                var utilisateur = await _dbContext.Utilisateurs.FindAsync(sortieDto.IdUtilisateurDto);
 
-            // Mapper l'entité Sortie en SortieDto
-            return new SortieDto
+                if (utilisateur == null)
+                {
+                    // L'utilisateur n'existe pas dans la base de données, on retourne false
+                    return false;
+                }
+
+                var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
+                {
+                    Titre = sortieDto.Titre,
+                    Description = sortieDto.Description,
+                    DateSortie = sortieDto.DateSortie,
+                    Latitude = sortieDto.Latitude,
+                    Longitude = sortieDto.Longitude,
+                    GooglePlaceId = sortieDto.GooglePlaceId,
+                    Lieu = sortieDto.Lieu,
+                    MaxParticipant = sortieDto.MaxParticipant,
+                    DateCreation = sortieDto.DateCreation,
+                    ImageUrl = sortieDto.ImageUrl,
+                    Image1 = sortieDto.Image1,
+                    Image2 = sortieDto.Image2,
+                    Image3 = sortieDto.Image3,
+                    Image4 = sortieDto.Image4,
+                    Image5 = sortieDto.Image5,
+                    Actif = sortieDto.Actif,
+                    Prix = sortieDto.Prix,
+                    IdUtilisateur = sortieDto.IdUtilisateurDto,
+                    StatutSortie = sortieDto.StatutSortie // Associer l'utilisateur à la sortie
+                };
+                // Ajouter la sortie à la base de données
+                await _dbContext.Sorties.AddAsync(sortie);
+                var result = await _dbContext.SaveChangesAsync();
+
+                return result > 0;
+            }
+            catch (Exception ex)
             {
+                // Gérer les erreurs d'ajout et retourner false
+                return false;
+            }
 
-                Id = sortie.Id,
-                Titre = sortie.Titre,
-                Description = sortie.Description,
-                DateSortie = sortie.DateSortie,
-                Latitude = sortie.Latitude,
-                Longitude = sortie.Longitude,
-                GooglePlaceId = sortie.GooglePlaceId,
-                Lieu = sortie.Lieu,
-                NbrParticipant = sortie.NbrParticipant,
-                MaxParticipant = sortie.MaxParticipant,
-                DateMaj = sortie.DateMaj,
-                DateCreation = sortie.DateCreation,
-                ImageUrl = sortie.ImageUrl,
-                Image1 = sortie.Image1,
-                Image2 = sortie.Image2,
-                Image3 = sortie.Image3,
-                Image4 = sortie.Image4,
-                Image5 = sortie.Image5,
-                Actif = sortie.Actif,
-                Prix = sortie.Prix,
-                Statut = sortie.Statut,
-                StatutSortie = sortie.StatutSortie,
-                IdUtilisateurDto = sortie.IdUtilisateur
-            };
+
         }
 
         public async Task UpdateAsync(SortieDto sortieDto)
@@ -287,27 +275,27 @@ namespace Sortie.Infrastructure.Repositories
             var sortie = await _dbContext.Sorties.FindAsync(sortieDto.Id);
             if (sortie != null)
             {
-                 sortie.Titre = sortieDto.Titre;
-                 sortie.Description = sortieDto.Description;
-                 sortie.DateSortie = sortieDto.DateSortie;
-                 sortie.Latitude = sortieDto.Latitude;
-                 sortie.Longitude = sortieDto.Longitude;
-                 sortie.GooglePlaceId = sortieDto.GooglePlaceId;
-                 sortie.Lieu = sortieDto.Lieu;
-                 sortie.NbrParticipant = sortieDto.NbrParticipant;
-                 sortie.MaxParticipant = sortieDto.MaxParticipant;
-                 sortie.DateMaj = sortieDto.DateMaj;
-                 sortie.DateCreation = sortieDto.DateCreation;
-                 sortie.ImageUrl = sortieDto.ImageUrl;
-                 sortie.Image1 = sortieDto.Image1;
-                 sortie.Image2 = sortieDto.Image2;
-                 sortie.Image3 = sortieDto.Image3;
-                 sortie.Image4 = sortieDto.Image4;
-                 sortie.Image5 = sortieDto.Image5;
-                 sortie.Actif = sortieDto.Actif;
-                 sortie.Prix = sortieDto.Prix;
-                 sortie.Statut = sortieDto.Statut;
-                 sortie.StatutSortie = sortieDto.StatutSortie;
+                sortie.Titre = sortieDto.Titre;
+                sortie.Description = sortieDto.Description;
+                sortie.DateSortie = sortieDto.DateSortie;
+                sortie.Latitude = sortieDto.Latitude;
+                sortie.Longitude = sortieDto.Longitude;
+                sortie.GooglePlaceId = sortieDto.GooglePlaceId;
+                sortie.Lieu = sortieDto.Lieu;
+                sortie.NbrParticipant = sortieDto.NbrParticipant;
+                sortie.MaxParticipant = sortieDto.MaxParticipant;
+                sortie.DateMaj = sortieDto.DateMaj;
+                sortie.DateCreation = sortieDto.DateCreation;
+                sortie.ImageUrl = sortieDto.ImageUrl;
+                sortie.Image1 = sortieDto.Image1;
+                sortie.Image2 = sortieDto.Image2;
+                sortie.Image3 = sortieDto.Image3;
+                sortie.Image4 = sortieDto.Image4;
+                sortie.Image5 = sortieDto.Image5;
+                sortie.Actif = sortieDto.Actif;
+                sortie.Prix = sortieDto.Prix;
+                sortie.Statut = sortieDto.Statut;
+                sortie.StatutSortie = sortieDto.StatutSortie;
             }
             await _dbContext.SaveChangesAsync();
         }
@@ -421,58 +409,58 @@ namespace Sortie.Infrastructure.Repositories
         }
 
         public async Task<IEnumerable<SortieDto>> SearchSortiesByTitle(string title)
-{
-    var sorties = await _dbContext.Sorties
-        .Where(s => s.Titre.Contains(title))
-        .ToListAsync();
+        {
+            var sorties = await _dbContext.Sorties
+                .Where(s => s.Titre.Contains(title))
+                .ToListAsync();
 
-    return sorties.Select(s => new SortieDto
-    {
-        Id = s.Id,
-        Titre = s.Titre,
-        Description = s.Description,
-        DateSortie = s.DateSortie,
-        Latitude = s.Latitude,
-        Longitude = s.Longitude,
-        Lieu = s.Lieu,
-        NbrParticipant = s.NbrParticipant,
-        MaxParticipant = s.MaxParticipant,
-        DateMaj = s.DateMaj,
-        DateCreation = s.DateCreation,
-        ImageUrl = s.ImageUrl,
-        Statut = s.Statut,
-        StatutSortie = s.StatutSortie,
-        Actif = s.Actif,
-        Prix = s.Prix
-    }).ToList();
-}
+            return sorties.Select(s => new SortieDto
+            {
+                Id = s.Id,
+                Titre = s.Titre,
+                Description = s.Description,
+                DateSortie = s.DateSortie,
+                Latitude = s.Latitude,
+                Longitude = s.Longitude,
+                Lieu = s.Lieu,
+                NbrParticipant = s.NbrParticipant,
+                MaxParticipant = s.MaxParticipant,
+                DateMaj = s.DateMaj,
+                DateCreation = s.DateCreation,
+                ImageUrl = s.ImageUrl,
+                Statut = s.Statut,
+                StatutSortie = s.StatutSortie,
+                Actif = s.Actif,
+                Prix = s.Prix
+            }).ToList();
+        }
 
-public async Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description)
-{
-    var sorties = await _dbContext.Sorties
-        .Where(s => s.Description != null && s.Description.Contains(description))
-        .ToListAsync();
+        public async Task<IEnumerable<SortieDto>> SearchSortiesByDescription(string description)
+        {
+            var sorties = await _dbContext.Sorties
+                .Where(s => s.Description != null && s.Description.Contains(description))
+                .ToListAsync();
 
-    return sorties.Select(s => new SortieDto
-    {
-        Id = s.Id,
-        Titre = s.Titre,
-        Description = s.Description,
-        DateSortie = s.DateSortie,
-        Latitude = s.Latitude,
-        Longitude = s.Longitude,
-        Lieu = s.Lieu,
-        NbrParticipant = s.NbrParticipant,
-        MaxParticipant = s.MaxParticipant,
-        DateMaj = s.DateMaj,
-        DateCreation = s.DateCreation,
-        ImageUrl = s.ImageUrl,
-        Statut = s.Statut,
-        StatutSortie = s.StatutSortie,
-        Actif = s.Actif,
-        Prix = s.Prix
-    }).ToList();
-}
+            return sorties.Select(s => new SortieDto
+            {
+                Id = s.Id,
+                Titre = s.Titre,
+                Description = s.Description,
+                DateSortie = s.DateSortie,
+                Latitude = s.Latitude,
+                Longitude = s.Longitude,
+                Lieu = s.Lieu,
+                NbrParticipant = s.NbrParticipant,
+                MaxParticipant = s.MaxParticipant,
+                DateMaj = s.DateMaj,
+                DateCreation = s.DateCreation,
+                ImageUrl = s.ImageUrl,
+                Statut = s.Statut,
+                StatutSortie = s.StatutSortie,
+                Actif = s.Actif,
+                Prix = s.Prix
+            }).ToList();
+        }
 
         public async Task<IEnumerable<SortieDto>> GetSortiesCreerParUtilisateur(int idUtilisateur)
         {

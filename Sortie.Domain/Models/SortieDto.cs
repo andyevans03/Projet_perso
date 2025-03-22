@@ -52,7 +52,7 @@ namespace Sortie.Domain.Models
 
         public string Statut { get; set; } = null!;
 
-        public string StatutSortie { get; set; } = StatutSortieEnum.Brouillon.ToFriendlyString();
+        public string StatutSortie { get; set; } = StatutSortieEnum.EnAttente.ToFriendlyString();
 
         public int IdUtilisateurDto { get; set; }
 

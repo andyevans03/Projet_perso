@@ -7,8 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
-
-
+using Sortie.Application.Dtos;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Sortie.Application
 {
@@ -59,45 +59,80 @@ namespace Sortie.Application
             return await this.SortieRepository.GetRecentSorties(lastDays);
         }
 
-        public async Task<SortieDto> AddSortie(SortieDto sortieDto)
+        public async Task<bool> AddSortie(UpdateSortieDto sortiedto)
         {
-            // Vérifier que l'utilisateur existe dans la base de données
-            var utilisateur = await this.UtilisateurRepository.GetById(sortieDto.IdUtilisateurDto);
-
-            if (utilisateur == null)
+            try
             {
-                throw new InvalidOperationException("Utilisateur non trouvé");
-            }
+                // Vérifier que l'utilisateur existe dans la base de données
+                var utilisateur = await this.UtilisateurRepository.GetById(sortiedto.IdUtilisateurDto);
+                if (utilisateur == null)
+                {
+                    throw new InvalidOperationException("Utilisateur non trouvé");
+                }
 
-            if (sortieDto.Prix == null)
+                // Validation des champs
+                if (sortiedto.Prix == null)
+                {
+                    throw new ArgumentException("Le champ Prix doit être rempli.");
+                }
+
+                if (string.IsNullOrEmpty(sortiedto.Titre) || string.IsNullOrEmpty(sortiedto.Description) ||
+                    string.IsNullOrEmpty(sortiedto.Lieu) || string.IsNullOrEmpty(sortiedto.ImageUrl))
+                {
+                    throw new ArgumentException("Tous les champs doivent être remplis.");
+                }
+
+                if (sortiedto.DateSortie == default(DateTime))
+                {
+                    throw new ArgumentException("Le champ DateSortie doit être rempli.");
+                }
+
+                if (sortiedto.MaxParticipant <= 0)
+                {
+                    throw new ArgumentException("Le champ MaxParticipant doit être rempli avec un nombre minimum 1.");
+                }
+
+                sortiedto.StatutSortie = "En Attente";
+                sortiedto.IdUtilisateurDto = utilisateur.Id;
+                // Création de la sortie
+                var sortieDto = new SortieDto
+                {
+                    Titre = sortiedto.Titre,
+                    Description = sortiedto.Description,
+                    DateSortie = sortiedto.DateSortie,
+                    Latitude = sortiedto.Latitude,
+                    Longitude = sortiedto.Longitude,
+                    GooglePlaceId = sortiedto.GooglePlaceId,
+                    Lieu = sortiedto.Lieu,
+                    MaxParticipant = sortiedto.MaxParticipant,
+                    DateCreation = sortiedto.DateCreation,
+                    ImageUrl = sortiedto.ImageUrl,
+                    Image1 = sortiedto.Image1,
+                    Image2 = sortiedto.Image2,
+                    Image3 = sortiedto.Image3,
+                    Image4 = sortiedto.Image4,
+                    Image5 = sortiedto.Image5,
+                    Actif = sortiedto.Actif,
+                    Prix = sortiedto.Prix,
+                    IdUtilisateurDto = sortiedto.IdUtilisateurDto,
+                    StatutSortie = sortiedto.StatutSortie
+                };
+                
+                // Ajouter la sortie à la base de données
+                var createdSortie = await this.SortieRepository.AddSortie(sortieDto);
+
+                return createdSortie;
+            }
+            catch (ArgumentException ex)
             {
-                throw new ArgumentException("Le champ Prix doit être rempli.");
+                // Log exception et retourner un message d'erreur
+                throw new ApplicationException(ex.Message);
             }
-
-            if (string.IsNullOrEmpty(sortieDto.Titre) || string.IsNullOrEmpty(sortieDto.Description) ||
-                string.IsNullOrEmpty(sortieDto.Lieu) ||
-                 string.IsNullOrEmpty(sortieDto.ImageUrl))
+            catch (Exception ex)
             {
-                throw new ArgumentException("Tous les champs doivent être rempli.");
+               
+                throw new ApplicationException("Une erreur interne est survenue lors de l'ajout de la sortie.");
             }
-
-            if (sortieDto.DateSortie == default(DateTime))
-            {
-                throw new ArgumentException("Le champ DateSortie doit être rempli.");
-            }
-
-            if (sortieDto.MaxParticipant <= 0)
-            {
-                throw new ArgumentException("Le champ MaxParticipant doit être rempli avec un nombre minimum 1.");
-            }
-
-            // Associer l'utilisateur à la sortie DTO avant d'envoyer au repository
-            sortieDto.IdUtilisateurDto = utilisateur.Id;
-
-            // Appel au repository pour ajouter la sortie
-            var createdSortie = await this.SortieRepository.AddSortie(sortieDto);
-
-            return createdSortie;
         }
 
         public async Task<SortieDto> GetSortieById(int id)

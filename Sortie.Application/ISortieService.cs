@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
+using Sortie.Application.Dtos;
 
 namespace Sortie.Application
 {
@@ -27,7 +28,7 @@ namespace Sortie.Application
 
         Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays);
 
-        Task<SortieDto> AddSortie(SortieDto sortieDto);
+        Task<bool>AddSortie(UpdateSortieDto sortiedto);
 
         Task<bool> DeleteAsync(int id);
 

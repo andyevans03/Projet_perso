@@ -26,7 +26,7 @@ namespace Sortie.Application.Contracts
 
         Task<SortieDto?> ChangerStatutAsync(int Id, StatutSortieEnum nouveauStatut);
 
-        Task<SortieDto> AddSortie(SortieDto sortieDto);
+        Task<bool> AddSortie(SortieDto sortieDto);
 
         Task<SortieDto> GetSortieById(int id);
 

@@ -6,6 +6,8 @@ using Sortie.Domain.Enums;
 using System.Net;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
+using Sortie.Application.Usecases;
+using Sortie.Application.Dtos;
 
 namespace Sortie.API.Controllers
 {
@@ -113,19 +115,19 @@ namespace Sortie.API.Controllers
         }
 
         [HttpPost("{idSortie}/reserver/{idUtilisateur}")]
-       [ProducesResponseType(typeof(ParticipationDto), (int)HttpStatusCode.Created)]
-       [ProducesResponseType((int)HttpStatusCode.BadRequest)]
-       public async Task<ActionResult<ParticipationDto>> ReserverSortie(int idSortie, int idUtilisateur)
-       {
-           var participation = await ParticipationService.ReserverSortie(idSortie, idUtilisateur);
+        [ProducesResponseType(typeof(ParticipationDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<ParticipationDto>> ReserverSortie(int idSortie, int idUtilisateur)
+        {
+            var participation = await ParticipationService.ReserverSortie(idSortie, idUtilisateur);
 
-           if (participation == null)
-           {
-               return BadRequest("Impossible d'effectuer la réservation.");
-           }
+            if (participation == null)
+            {
+                return BadRequest("Impossible d'effectuer la réservation.");
+            }
 
-           return CreatedAtAction(nameof(ReserverSortie), new { id = participation.IdSortie }, participation);
-       }
+            return CreatedAtAction(nameof(ReserverSortie), new { id = participation.IdSortie }, participation);
+        }
 
 
         [HttpDelete("api/sorties/{idSortie}/reserver/{idUtilisateur}")]
@@ -159,42 +161,46 @@ namespace Sortie.API.Controllers
         }
 
 
-        [HttpPost("Création sorties")]
-        public async Task<IActionResult> CreateSortie([FromBody] SortieDto sortieDto)
+        [HttpPost("creerSortie")]
+        public async Task<IActionResult> CreerSortie([FromBody] UpdateSortieDto sortieDto)
         {
-
             if (sortieDto == null)
             {
-                return BadRequest("Les données de la sortie sont invalides.");
+                return BadRequest("Les données de la sortie ne peuvent pas être null.");
             }
 
-            // 🔍 Ajoute ces logs pour voir les valeurs reçues
-            Console.WriteLine($"IdUtilisateurNavigation: {sortieDto.IdUtilisateurNavigation}");
-            Console.WriteLine($"IdUtilisateur: {sortieDto.IdUtilisateurDto}");
-
-            if (sortieDto.IdUtilisateurNavigation == null)
+            // Créer la commande pour la création de la sortie
+            var command = new CreationSortieCommand
             {
-                return BadRequest("L'utilisateur associé à la sortie est invalide ou manquant.");
-            }
+                SortieDto = sortieDto
+            };
 
             try
             {
-                // Appeler la couche Application pour ajouter la sortie
-                var createdSortie = await SortieService.AddSortie(sortieDto);
+                // Envoyer la commande au médiateur
+                bool creationReussie = await this.Mediator.Send(command);
 
-                // Retourner la sortie créée avec un code HTTP 201 (Created)
-                return CreatedAtAction("GetSortieById", new { id = createdSortie.Id }, createdSortie);
+                // Vérifier si la création a réussi ou échoué
+                if (creationReussie)
+                {
+                    return Ok("La sortie a été créée avec succès.");
+                }
+                else
+                {
+                    return BadRequest("Problème au niveau de l'insertion.");
+                }
             }
-            catch (DbUpdateException ex)
+            catch (ApplicationException ex)
             {
-                return StatusCode(500, $"Erreur lors de l'enregistrement : {ex.InnerException?.Message}");
+                // Gestion des erreurs spécifiques
+                return BadRequest(ex.Message);  // Message spécifique de l'erreur levée
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Erreur du serveur : {ex.Message}");
+                // Gestion des erreurs générales
+                return StatusCode(500, $"Erreur interne: {ex.Message}");
             }
         }
-
         [HttpGet("sortie/{id}")]
         public async Task<ActionResult<SortieDto>> GetSortieById(int id)
         {

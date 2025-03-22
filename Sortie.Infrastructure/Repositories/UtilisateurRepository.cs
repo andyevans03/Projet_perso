@@ -13,6 +13,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Sortie.Application.Usecases;
+using System.Security.Cryptography;
+
+
 
 namespace Sortie.Infrastructure.Repositories
 {
@@ -75,7 +78,7 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
 
-        public async Task<UtilisateurDto> ChangePassword(int id,string oldpassword, string newpassword)
+        public async Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword)
         {
             var Utilisateur = await _dbContext.Utilisateurs.FirstOrDefaultAsync(x => x.Id == id);
 
@@ -84,7 +87,7 @@ namespace Sortie.Infrastructure.Repositories
                 return null; // Utilisateur non trouvé
             }
 
-            if(Utilisateur.MotDePasse!= oldpassword)
+            if (Utilisateur.MotDePasse != oldpassword)
             {
                 return null; // Ancien mots de passe incorrect
             }
@@ -99,77 +102,162 @@ namespace Sortie.Infrastructure.Repositories
             return await _dbContext.Utilisateurs.AnyAsync(u => u.Email == email);
         }
 
-        // Ajouter une nouvelle utilisateur
-        public async Task<UtilisateurDto> AddUtilisateur(UtilisateurDto utilisateurDto)
+
+        private string HashPassword(string password)
         {
-            var utilisateur = new Sortie.Infrastructure.Persistence.Entities.Utilisateur
+            if (string.IsNullOrEmpty(password))
             {
-                Id = utilisateurDto.Id,
-                Nom = utilisateurDto.Nom,
-                Prenom = utilisateurDto.Prenom,
-                Email = utilisateurDto.Email,
-                MotDePasse = utilisateurDto.MotDePasse,
-                Longitude = utilisateurDto.Longitude,
-                Latitude = utilisateurDto.Latitude,
-                GooglePlaceId = utilisateurDto.GooglePlaceId,
-                DateDeNaissance = utilisateurDto.DateDeNaissance,
-                DateMaj = utilisateurDto.DateMaj,
-                DateCreation = utilisateurDto.DateCreation,
-                ImageUrl = utilisateurDto.ImageUrl,
-                Genre = utilisateurDto.Genre,
-                StatutUtilisateur = utilisateurDto.StatutUtilisateur
-            };
-            // Ajouter la sortie à la base de données
-            await _dbContext.Utilisateurs.AddAsync(utilisateur);
-            await _dbContext.SaveChangesAsync();
+                throw new ArgumentNullException(nameof(password), "Le mot de passe ne peut pas être vide.");
+            }
 
-            // Mapper l'entité Sortie en SortieDto
-            return new UtilisateurDto
+            // Hachage du mot de passe
+            using (var sha256 = SHA256.Create())
             {
+                // Convertir le mot de passe en tableau de bytes
+                byte[] passwordBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
 
-                Id = utilisateur.Id,
-                Nom = utilisateur.Nom,
-                Prenom = utilisateur.Prenom,
-                Email = utilisateur.Email,
-                MotDePasse = utilisateur.MotDePasse,
-                Longitude = utilisateur.Longitude,
-                Latitude = utilisateur.Latitude,
-                GooglePlaceId = utilisateur.GooglePlaceId,
-                DateDeNaissance = utilisateur.DateDeNaissance,
-                DateMaj = utilisateur.DateMaj,
-                DateCreation = utilisateur.DateCreation,
-                ImageUrl = utilisateur.ImageUrl,
-                Genre = utilisateur.Genre,
-                StatutUtilisateur = utilisateur.StatutUtilisateur
-            };
+                // Convertir le tableau de bytes en chaîne Base64 pour le stocker
+                return Convert.ToBase64String(passwordBytes);
+            }
         }
 
-        public async Task UpdateUser(UtilisateurDto utilisateurDto)
+        // Ajouter une nouvelle utilisateur
+        public async Task<bool> AddUtilisateur(UtilisateurDto utilisateurDto)
         {
-            var utilisateur = await _dbContext.Utilisateurs
-                .Include(u => u.Participations)
-                .Include(u => u.Commentaires)
-                .Include(u => u.NoterSorties)
-                .Include(u => u.SignalementSorties)
-                .Include(u => u.SignalementCommentaires)
-                .Include(u => u.SortieFavorites)
-                .FirstOrDefaultAsync(u => u.Id == utilisateurDto.Id);
-
-
-            if (utilisateur != null)
+            if (string.IsNullOrEmpty(utilisateurDto.MotDePasse))
             {
-                utilisateur.Nom = utilisateurDto.Nom;
-                utilisateur.Prenom = utilisateurDto.Prenom;
-                utilisateur.Longitude = utilisateurDto.Longitude;
-                utilisateur.Latitude = utilisateurDto.Latitude;
-                utilisateur.GooglePlaceId = utilisateurDto.GooglePlaceId;
-                utilisateur.DateDeNaissance = utilisateurDto.DateDeNaissance;
-                utilisateur.DateMaj = utilisateurDto.DateMaj;
-                utilisateur.ImageUrl = utilisateurDto.ImageUrl;
-                utilisateur.Genre = utilisateurDto.Genre;
+                throw new ArgumentException("Le mot de passe est requis.");
             }
-            await _dbContext.SaveChangesAsync();
 
+            var motDePasseHache = HashPassword(utilisateurDto.MotDePasse);
+
+            try
+            {
+                _logger.LogInformation("Début de l'ajout de l'utilisateur.");
+                var utilisateur = new Sortie.Infrastructure.Persistence.Entities.Utilisateur
+                {
+                    Id = utilisateurDto.Id,
+                    Nom = utilisateurDto.Nom,
+                    Prenom = utilisateurDto.Prenom,
+                    Email = utilisateurDto.Email,
+                    MotDePasse = motDePasseHache,
+                    Longitude = utilisateurDto.Longitude,
+                    Latitude = utilisateurDto.Latitude,
+                    GooglePlaceId = utilisateurDto.GooglePlaceId,
+                    DateDeNaissance = utilisateurDto.DateDeNaissance,
+                    DateCreation = utilisateurDto.DateCreation,
+                    ImageUrl = utilisateurDto.ImageUrl,
+                    Genre = utilisateurDto.Genre
+                };
+
+                // Ajouter l'utilisateur à la base de données
+                await _dbContext.Utilisateurs.AddAsync(utilisateur);
+                var result = await _dbContext.SaveChangesAsync();
+
+                _logger.LogInformation($"Utilisateur ajouté avec succès : {utilisateur.Id}");
+
+                // Retourner true si l'utilisateur a été ajouté avec succès (au moins une ligne affectée)
+                return result > 0;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Erreur lors de l'ajout de l'utilisateur : {ex}");
+                // Gérer les erreurs d'ajout et retourner false
+                return false;
+            }
+        }
+        public async Task<bool> UpdateUser(int id, UtilisateurDto updateDto)
+        {
+            try
+            {
+                // Récupérer l'utilisateur depuis la base de données
+                var utilisateur = await _dbContext.Utilisateurs.FindAsync(id);
+
+                if (utilisateur == null)
+                {
+                    _logger.LogWarning($"Utilisateur avec ID {id} non trouvé.");
+                    return false;
+                }
+
+                _logger.LogInformation($"Mise à jour de l'utilisateur {id}.");
+
+                // Mise à jour uniquement des champs fournis et valides (vérification avant mise à jour)
+
+                // Mise à jour de Nom si fourni
+                if (!string.IsNullOrEmpty(updateDto.Nom))
+                {
+                    utilisateur.Nom = updateDto.Nom;
+                }
+
+                // Mise à jour de Prenom si fourni
+                if (!string.IsNullOrEmpty(updateDto.Prenom))
+                {
+                    utilisateur.Prenom = updateDto.Prenom;
+                }
+
+                // Mise à jour de Genre si fourni
+                if (!string.IsNullOrEmpty(updateDto.Genre))
+                {
+                    utilisateur.Genre = updateDto.Genre;
+                }
+
+                // Mise à jour de ImageUrl si fourni
+                if (!string.IsNullOrEmpty(updateDto.ImageUrl))
+                {
+                    utilisateur.ImageUrl = updateDto.ImageUrl;
+                }
+
+                // Mise à jour de GooglePlaceId si fourni
+                if (!string.IsNullOrEmpty(updateDto.GooglePlaceId))
+                {
+                    utilisateur.GooglePlaceId = updateDto.GooglePlaceId;
+                }
+
+                // Mise à jour de Latitude uniquement si fourni
+                if (updateDto.Latitude.HasValue)
+                {
+                    utilisateur.Latitude = updateDto.Latitude.Value;
+                }
+
+                // Mise à jour de Longitude uniquement si fourni
+                if (updateDto.Longitude.HasValue)
+                {
+                    utilisateur.Longitude = updateDto.Longitude.Value;
+                }
+
+                // Mise à jour de DateDeNaissance uniquement si fourni et valide
+                if (updateDto.DateDeNaissance != default(DateTime))
+                {
+                    utilisateur.DateDeNaissance = updateDto.DateDeNaissance;
+                }
+
+                // Mise à jour de DateMaj uniquement si fourni
+                if (updateDto.DateMaj != default(DateTime))
+                {
+                    utilisateur.DateMaj = updateDto.DateMaj;
+                }
+
+                // Sauvegarde des modifications
+                _dbContext.Utilisateurs.Update(utilisateur);
+
+                var result = await _dbContext.SaveChangesAsync();
+
+                if (result > 0)
+                {
+                    _logger.LogInformation($"Utilisateur {id} mis à jour avec succès.");
+                    return true;
+                }
+                else
+                {
+                    _logger.LogWarning($"Aucune mise à jour effectuée pour l'utilisateur {id}.");
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Erreur lors de la mise à jour de l'utilisateur : {ex}");
+                return false;
+            }
         }
         public async Task<bool> ArchiverUtilisateur(int id)
         {
@@ -267,8 +355,8 @@ namespace Sortie.Infrastructure.Repositories
         {
 
             var user = await _dbContext.Utilisateurs
-                .Where(u=> u.StatutUtilisateur == "Utilisateur")
-                .FirstOrDefaultAsync(x=> x.Id == id);
+                .Where(u => u.StatutUtilisateur == "Utilisateur")
+                .FirstOrDefaultAsync(x => x.Id == id);
 
             if (user == null)
 
@@ -418,10 +506,10 @@ namespace Sortie.Infrastructure.Repositories
         public async Task<UtilisateurDto> DebloquerUtilisateur(int id)
         {
             var user = await _dbContext.Utilisateurs
-                .Where(x=>x.StatutUtilisateur == "Bloqué")
-                .FirstOrDefaultAsync(x=>x.Id == id);
-            
-            if( user == null)
+                .Where(x => x.StatutUtilisateur == "Bloqué")
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (user == null)
             {
                 return null;
             }

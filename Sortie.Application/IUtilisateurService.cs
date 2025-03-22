@@ -23,12 +23,12 @@ namespace Sortie.Application
 
         Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId);
 
-        Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto);
+        Task<bool> UpdateUtilisateur(int id, UpdateUtilisateurDto updateDto);
 
         Task<UtilisateurDto> ChangeMail(int id, string email);
         //Task<UtilisateurDto> BlockUser(int id); 
 
-        Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto);
+        Task<bool> AddUser(CreationUtilisateurDto utilisateurdto);
 
         Task<UtilisateurDto> ChangePassword(int id, string oldpassword, string newpassword);
         //Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);

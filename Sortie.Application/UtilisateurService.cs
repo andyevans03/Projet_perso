@@ -17,6 +17,7 @@ namespace Sortie.Application
     {
         private readonly IUtilisateurRepository UtilisateurRepository;
 
+
         public UtilisateurService(IUtilisateurRepository UtilisateurRepository)
         {
             this.UtilisateurRepository = UtilisateurRepository;
@@ -44,60 +45,89 @@ namespace Sortie.Application
 
         }
 
-        public async Task<UtilisateurDto> AddUser(UtilisateurDto utilisateurdto)
+        public async Task<bool> AddUser(CreationUtilisateurDto utilisateurdto)
         {
-            // Vérifier que tous les champs sont remplis, y compris Date de naissance, Genre et Image
-            if (string.IsNullOrEmpty(utilisateurdto.Nom) || string.IsNullOrEmpty(utilisateurdto.Prenom) ||
-                string.IsNullOrEmpty(utilisateurdto.Email) || string.IsNullOrEmpty(utilisateurdto.MotDePasse) ||
-                 string.IsNullOrEmpty(utilisateurdto.Genre) || string.IsNullOrEmpty(utilisateurdto.ImageUrl))
+
+            try
             {
-                throw new ArgumentException("Tous les champs doivent être remplis.");
-            }
 
-            // Vérifier si la date de naissance est "vide"
-            if (utilisateurdto.DateDeNaissance == DateTime.MinValue)
+                // Vérification des champs nécessaires
+                if (string.IsNullOrEmpty(utilisateurdto.Nom) || string.IsNullOrEmpty(utilisateurdto.Prenom) ||
+                    string.IsNullOrEmpty(utilisateurdto.Email) || string.IsNullOrEmpty(utilisateurdto.MotDePasse) ||
+                    string.IsNullOrEmpty(utilisateurdto.Genre) || string.IsNullOrEmpty(utilisateurdto.ImageUrl))
+                {
+                    throw new ArgumentException("Tous les champs doivent être remplis.");
+                }
+
+                // Validation de la date de naissance
+                if (utilisateurdto.DateDeNaissance == DateTime.MinValue)
+                {
+                    throw new ArgumentException("La date de naissance est obligatoire.");
+                }
+
+                // Vérifier que la date de naissance est dans le passé
+                if (utilisateurdto.DateDeNaissance >= DateTime.Now)
+                {
+                    throw new ArgumentException("La date de naissance doit être dans le passé.");
+                }
+
+                // Vérifier si l'email existe déjà
+                if (await this.UtilisateurRepository.EmailExistsAsync(utilisateurdto.Email))
+                {
+                    throw new Exception("Email déjà utilisé.");
+                }
+
+                // Vérification des majuscules dans le nom et prénom
+                if (string.IsNullOrEmpty(utilisateurdto.Nom) || !Char.IsUpper(utilisateurdto.Nom[0]))
+                {
+                    throw new ArgumentException("Le nom doit commencer par une majuscule.");
+                }
+
+
+                if (string.IsNullOrEmpty(utilisateurdto.Prenom) || !Char.IsUpper(utilisateurdto.Prenom[0]))
+                {
+                    throw new ArgumentException("Le prénom doit commencer par une majuscule.");
+                }
+
+                // Validation de l'email
+                if (!utilisateurdto.Email.Contains("@"))
+                {
+                    throw new ArgumentException("L'email doit contenir un '@'.");
+                }
+
+                // Validation du mot de passe
+                if (!IsValidPassword(utilisateurdto.MotDePasse))
+                {
+                    throw new ArgumentException("Le mot de passe doit contenir des chiffres, des majuscules, et des caractères spéciaux.");
+                }
+
+                // Création du DTO Utilisateur
+                var utilisateurDto = new UtilisateurDto
+                {
+                    Nom = utilisateurdto.Nom,
+                    Prenom = utilisateurdto.Prenom,
+                    Email = utilisateurdto.Email,
+                    MotDePasse = utilisateurdto.MotDePasse,
+                    DateDeNaissance = utilisateurdto.DateDeNaissance,
+                    GooglePlaceId = utilisateurdto.GooglePlaceId,
+                    DateMaj = DateTime.UtcNow,
+                    Latitude = utilisateurdto.Latitude,
+                    Longitude = utilisateurdto.Longitude,
+                    ImageUrl = utilisateurdto.ImageUrl,
+                    Genre = utilisateurdto.Genre
+                };
+
+                // Ajouter l'utilisateur dans le repository
+                var createdUser = await this.UtilisateurRepository.AddUtilisateur(utilisateurDto);
+
+                // Si l'utilisateur a bien été créé, retourner true
+                return createdUser;
+            }
+            catch (Exception ex)
             {
-                throw new ArgumentException("La date de naissance est obligatoire.");
+                // Si une exception survient
+                throw;
             }
-
-            // Vérifier que la date de naissance est dans le passé
-            if (utilisateurdto.DateDeNaissance >= DateTime.Now)
-            {
-                throw new ArgumentException("La date de naissance doit être dans le passé.");
-            }
-
-            if (await this.UtilisateurRepository.EmailExistsAsync(utilisateurdto.Email))
-            {
-                throw new Exception("Email déjà utilisé.");
-            }
-
-            // Vérifier que le nom commence par une majuscule
-            if (!Char.IsUpper(utilisateurdto.Nom[0]))
-            {
-                throw new ArgumentException("Le nom doit commencer par une majuscule.");
-            }
-
-            if (!Char.IsUpper(utilisateurdto.Prenom[0]))
-            {
-                throw new ArgumentException("Le prénom doit commencer par une majuscule.");
-            }
-
-            // Vérifier que l'email contient un "@"
-            if (!utilisateurdto.Email.Contains("@"))
-            {
-                throw new ArgumentException("L'email doit contenir un '@'.");
-            }
-
-            // Vérifier que le mot de passe contient des chiffres, des majuscules, et des caractères spéciaux
-            if (!IsValidPassword(utilisateurdto.MotDePasse))
-            {
-                throw new ArgumentException("Le mot de passe doit contenir des chiffres, des majuscules, et des caractères spéciaux.");
-            }
-
-
-            var createdUser = await this.UtilisateurRepository.AddUtilisateur(utilisateurdto);
-
-            return createdUser;
         }
 
         // Méthode pour valider le mot de passe
@@ -109,33 +139,46 @@ namespace Sortie.Application
         }
 
 
-        public async Task<bool> UpdateUser(UpdateUtilisateurDto utilisateurDto)
+        public async Task<bool> UpdateUtilisateur(int id, UpdateUtilisateurDto updateDto)
         {
-            var utilisateur = await this.UtilisateurRepository.GetById(utilisateurDto.Id);
-            if (utilisateur == null)
+            try
             {
-                throw new KeyNotFoundException("Utilisateur non trouvé.");
+                // Vérifier que la date de naissance est dans le passé
+                if (updateDto.DateDeNaissance >= DateTime.Now)
+                {
+                    throw new ArgumentException("La date de naissance doit être dans le passé.");
+                }
+
+
+
+                // Vérifier si l'utilisateur existe
+                var utilisateurExiste = await this.UtilisateurRepository.GetById(id);
+                if (utilisateurExiste == null)
+                {
+                    return false;
+                }
+
+                utilisateurExiste.Nom = string.IsNullOrEmpty(updateDto.Nom) ? utilisateurExiste.Nom : updateDto.Nom;
+                utilisateurExiste.Prenom = string.IsNullOrEmpty(updateDto.Prenom) ? utilisateurExiste.Prenom : updateDto.Prenom;
+                utilisateurExiste.Genre = string.IsNullOrEmpty(updateDto.Genre) ? utilisateurExiste.Genre : updateDto.Genre;
+                utilisateurExiste.DateDeNaissance = updateDto.DateDeNaissance == default(DateTime) ? utilisateurExiste.DateDeNaissance : updateDto.DateDeNaissance;
+                utilisateurExiste.Latitude = updateDto.Latitude == 0 ? utilisateurExiste.Latitude : updateDto.Latitude;
+                utilisateurExiste.Longitude = updateDto.Longitude == 0 ? utilisateurExiste.Longitude : updateDto.Longitude;
+                utilisateurExiste.GooglePlaceId = string.IsNullOrEmpty(updateDto.GooglePlaceId) ? utilisateurExiste.GooglePlaceId : updateDto.GooglePlaceId;
+                utilisateurExiste.ImageUrl = string.IsNullOrEmpty(updateDto.ImageUrl) ? utilisateurExiste.ImageUrl : updateDto.ImageUrl;
+                utilisateurExiste.DateMaj = DateTime.UtcNow;
+
+
+                // 🔹 Appel correct de UpdateUser
+                var result = await this.UtilisateurRepository.UpdateUser(id, utilisateurExiste);
+
+                return result;
             }
-
-            // Vérification que le nom et le prénom commencent par une majuscule
-            utilisateurDto.Nom = FormatName(utilisateurDto.Nom);
-            utilisateurDto.Prenom = FormatName(utilisateurDto.Prenom);
-
-            // Mise à jour de l'utilisateur
-            utilisateur.Nom = utilisateurDto.Nom;
-            utilisateur.Prenom = utilisateurDto.Prenom;
-            utilisateur.Longitude = utilisateurDto.Longitude;
-            utilisateur.Latitude = utilisateurDto.Latitude;
-            utilisateur.GooglePlaceId = utilisateurDto.GooglePlaceId;
-            utilisateur.DateDeNaissance = utilisateurDto.DateDeNaissance;
-            utilisateur.DateMaj = DateTime.UtcNow;
-            utilisateur.ImageUrl = utilisateurDto.ImageUrl;
-            utilisateur.Genre = utilisateurDto.Genre;
-
-            await this.UtilisateurRepository.UpdateUser(utilisateur);
-            return true;
+            catch (Exception ex)
+            {
+                return false;
+            }
         }
-
         public async Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId)
         {
             return await this.UtilisateurRepository.GetSortiesByUtilisateurId(utilisateurId);

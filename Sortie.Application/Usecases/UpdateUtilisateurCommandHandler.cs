@@ -25,7 +25,7 @@ namespace Sortie.Application.Usecases
         {
             try
             {
-                return await UtilisateurService.UpdateUser(request.UtilisateurDto);
+                return await UtilisateurService.UpdateUtilisateur(request.Id,request.UtilisateurDto);
             }
             catch (KeyNotFoundException ex)
             {

@@ -24,7 +24,7 @@ namespace Sortie.Application.Usecases
             if (sortie == null)
                 return false;
 
-            // Mettre à jour les propriétés de l'entité avec les valeurs du DTO
+            // Mettre ï¿½ jour les propriï¿½tï¿½s de l'entitï¿½ avec les valeurs du DTO
             if (request.SortieDto.Titre != null) sortie.Titre = request.SortieDto.Titre;
             if (request.SortieDto.Description != null) sortie.Description = request.SortieDto.Description;
             if (request.SortieDto.DateSortie != default) sortie.DateSortie = request.SortieDto.DateSortie;
@@ -36,7 +36,6 @@ namespace Sortie.Application.Usecases
             if (request.SortieDto.DateMaj != default) sortie.DateMaj = request.SortieDto.DateMaj;
             if (request.SortieDto.Actif !=default) sortie.Actif = request.SortieDto.Actif;
             if (request.SortieDto.Prix.HasValue) sortie.Prix = request.SortieDto.Prix.Value;
-            if (request.SortieDto.StatutSortie != null) sortie.StatutSortie = request.SortieDto.StatutSortie;
 
             // Sauvegarder les modifications
             await SortieRepository.UpdateAsync(sortie);

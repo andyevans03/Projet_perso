@@ -76,71 +76,71 @@ namespace Sortie.API.Controllers
 
         }
 
-        [HttpPost("Création Utilisateurs")]
-        public async Task<IActionResult> CreateUser([FromBody] UtilisateurDto utilisateurDto)
+        [HttpPost("creer User")]
+        public async Task<IActionResult> CreerUtilisateur([FromBody] CreationUtilisateurDto utilisateurDto)
         {
-
             if (utilisateurDto == null)
             {
-                return BadRequest("Les données de la sortie sont invalides.");
+                return BadRequest("Les données de l'utilisateur ne peuvent pas être null.");
             }
 
-
+            // Créer le command pour la création de l'utilisateur
+            var command = new CreationUtilisateurCommand
+            {
+                UtilisateurDto = utilisateurDto
+            };
 
             try
             {
-                // Appeler la couche Application pour ajouter la sortie
-                var createdUser = await this.UtilisateurService.AddUser(utilisateurDto);
+                // Envoyer la commande au médiateur
+                bool creationReussie = await this.Mediator.Send(command);
 
-                // Retourner l'utilisateur créé avec un code HTTP 201 (Created)
-                return CreatedAtAction(nameof(GetById), new { id = createdUser.Id }, createdUser);
-            }
-            catch (DbUpdateException ex)
-            {
-                return StatusCode(500, $"Erreur lors de l'enregistrement : {ex.InnerException?.Message}");
+                // Vérifier si la création a réussi ou échoué
+                if (creationReussie)
+                {
+                    return Ok("L'utilisateur a été créé avec succès.");
+                }
+                else
+                {
+                    return BadRequest("Problème au niveau de l'insertion.");
+                }
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Erreur du serveur : {ex.Message}");
+                // Gérer les erreurs d'exécution et retourner une réponse appropriée
+                return StatusCode(500, $"Erreur interne: {ex.Message}");
             }
         }
 
-        [HttpPut("MajUser/{id}")]
+        [HttpPatch("{id}/ModificationUser")]
         public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
         {
-            if (id != utilisateurDto.Id)
+            if (utilisateurDto == null)
             {
-                return BadRequest("L'ID fourni dans l'URL ne correspond pas à celui de l'utilisateur.");
+                return BadRequest("Les données de l'utilisateur sont invalides.");
             }
 
             try
             {
-                var result = await this.Mediator.Send(new UpdateUtilisateurCommand { UtilisateurDto = utilisateurDto });
+                
+                var command = new UpdateUtilisateurCommand(id, utilisateurDto);
 
-                if (!result)
+                // Utilisation de MediatR pour envoyer la commande de mise à jour partielle
+                var result = await this.Mediator.Send(command);
+
+                if (result)
                 {
-                    return NotFound($"Utilisateur avec l'ID {id} non trouvé.");
+                    return Ok($"Utilisateur {id} mis à jour avec succès.");
                 }
 
-                return NoContent(); // Retourne 204 No Content en cas de succès
-            }
-            catch (KeyNotFoundException ex)
-            {
-                _logger.LogWarning($"Utilisateur non trouvé : {ex.Message}");
-                return NotFound(ex.Message); // Renvoie un code 404 avec le message d'erreur
-            }
-            catch (DbUpdateException dbEx)
-            {
-                _logger.LogError($"Erreur de mise à jour dans la base de données : {dbEx.Message}");
-                return StatusCode(500, "Une erreur est survenue lors de la mise à jour de l'utilisateur.");
+                return NotFound($"Utilisateur avec ID {id} absent.");
             }
             catch (Exception ex)
             {
-                _logger.LogError($"Erreur lors de la mise à jour de l'utilisateur : {ex.Message}");
-                return StatusCode(500, "Une erreur interne est survenue lors de la mise à jour de l'utilisateur.");
+                _logger.LogError($"Erreur lors de la mise à jour partielle de l'utilisateur {id}: {ex.Message}");
+                return StatusCode(500, "Une erreur interne est survenue.");
             }
         }
-
 
         [HttpGet("{id}/sorties_Participées")]
         public async Task<IActionResult> GetSortiesUtilisateur(int id)

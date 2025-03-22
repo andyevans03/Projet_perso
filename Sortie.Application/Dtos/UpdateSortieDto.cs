@@ -40,8 +40,9 @@ namespace Sortie.Application.Dtos
 
         public double? Prix { get; set; }
 
-        public string Statut { get; set; }
+        public int IdUtilisateurDto { get; set; }
 
         public string StatutSortie { get; set; }
+
     }
 }
