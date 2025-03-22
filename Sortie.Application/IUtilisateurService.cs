@@ -1,6 +1,5 @@
 ﻿﻿using Microsoft.AspNetCore.Mvc;
 using Sortie.Domain.Entities;
-using Sortie.Domain.Entities;
 using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using System;

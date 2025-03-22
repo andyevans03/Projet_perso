@@ -75,7 +75,7 @@ namespace Sortie.API.Controllers
             return Ok(changeMail);
         }
 
-        [HttpPost("creer User")]
+        [HttpPost("creerUser")]
         public async Task<IActionResult> CreerUtilisateur([FromBody] CreationUtilisateurDto utilisateurDto)
         {
             if (utilisateurDto == null)

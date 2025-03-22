@@ -23,25 +23,8 @@ namespace Sortie.Application.Usecases
         }
         public async Task<bool> Handle(CreationUtilisateurCommand request, CancellationToken cancellationToken)
         {
-            try
-            {
-                return await UtilisateurService.AddUser(request.UtilisateurDto);
-            }
-            catch (ArgumentException ex) // Laisser passer les erreurs de validation
-            {
-                _logger.LogWarning($"Validation échouée : {ex.Message}");
-                throw;
-            }
-            catch (DbUpdateException dbEx)
-            {
-                _logger.LogError($"Erreur de mise à jour dans la base de données : {dbEx.Message}");
-                throw new ApplicationException("Une erreur est survenue lors de la création de l'utilisateur.", dbEx);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Erreur interne lors de la création de l'utilisateur : {ex.Message}");
-                throw new ApplicationException("Une erreur interne est survenue.", ex);
-            }
+                var result=  await UtilisateurService.AddUser(request.UtilisateurDto);
+                return result; 
         }
     }
 }

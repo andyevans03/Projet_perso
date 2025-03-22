@@ -130,10 +130,15 @@ namespace Sortie.Application
                 // Si l'utilisateur a bien été créé, retourner true
                 return createdUser;
             }
+            catch (ArgumentException ex)
+            {
+                // Log exception et retourner un message d'erreur
+                throw new ApplicationException(ex.Message);
+            }
             catch (Exception ex)
             {
-                // Si une exception survient
-                throw;
+               
+                throw new ApplicationException("Une erreur interne est survenue lors de l'ajout de l'utilisateur.");
             }
         }
 
