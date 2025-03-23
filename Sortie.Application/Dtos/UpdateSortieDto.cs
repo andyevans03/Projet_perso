@@ -2,6 +2,8 @@ namespace Sortie.Application.Dtos
 {
     public class UpdateSortieDto
     {
+        
+        public int Id { get; set; }
         public string Titre { get; set; }
 
         public string? Description { get; set; }
@@ -16,13 +18,10 @@ namespace Sortie.Application.Dtos
 
         public string Lieu { get; set; }
 
-        public int NbrParticipant { get; set; }
-
         public int MaxParticipant { get; set; }
 
         public DateTime? DateMaj { get; set; }
 
-        public DateTime? DateCreation { get; set; }
 
         public string? ImageUrl { get; set; }
 
@@ -42,7 +41,7 @@ namespace Sortie.Application.Dtos
 
         public int IdUtilisateurDto { get; set; }
 
-        public string StatutSortie { get; set; }
+         public string StatutSortie { get; set; }
 
     }
 }

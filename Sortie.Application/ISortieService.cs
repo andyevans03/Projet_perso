@@ -28,7 +28,7 @@ namespace Sortie.Application
 
         Task<IEnumerable<SortieDto>> GetRecentSorties(int lastDays);
 
-        Task<bool>AddSortie(UpdateSortieDto sortiedto);
+        Task<bool> AddSortie(CreationSortieDto sortiedto);
 
         Task<bool> DeleteAsync(int id);
 

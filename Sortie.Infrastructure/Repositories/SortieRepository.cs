@@ -282,10 +282,8 @@ namespace Sortie.Infrastructure.Repositories
                 sortie.Longitude = sortieDto.Longitude;
                 sortie.GooglePlaceId = sortieDto.GooglePlaceId;
                 sortie.Lieu = sortieDto.Lieu;
-                sortie.NbrParticipant = sortieDto.NbrParticipant;
                 sortie.MaxParticipant = sortieDto.MaxParticipant;
                 sortie.DateMaj = sortieDto.DateMaj;
-                sortie.DateCreation = sortieDto.DateCreation;
                 sortie.ImageUrl = sortieDto.ImageUrl;
                 sortie.Image1 = sortieDto.Image1;
                 sortie.Image2 = sortieDto.Image2;
@@ -294,8 +292,6 @@ namespace Sortie.Infrastructure.Repositories
                 sortie.Image5 = sortieDto.Image5;
                 sortie.Actif = sortieDto.Actif;
                 sortie.Prix = sortieDto.Prix;
-                sortie.Statut = sortieDto.Statut;
-                sortie.StatutSortie = sortieDto.StatutSortie;
             }
             await _dbContext.SaveChangesAsync();
         }

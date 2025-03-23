@@ -162,7 +162,7 @@ namespace Sortie.API.Controllers
 
 
         [HttpPost("creerSortie")]
-        public async Task<IActionResult> CreerSortie([FromBody] UpdateSortieDto sortieDto)
+        public async Task<IActionResult> CreerSortie([FromBody] CreationSortieDto sortieDto)
         {
             if (sortieDto == null)
             {
@@ -213,26 +213,34 @@ namespace Sortie.API.Controllers
         }
 
 
-        [HttpPut("Màj")]
-        public async Task<IActionResult> UpdateSortie(int id, [FromBody] Sortie.Application.Dtos.UpdateSortieDto sortieDto)
+        [HttpPatch("{id}/ModificationSortie")]
+        public async Task<IActionResult> UpdateSortie(int id, [FromBody] UpdateSortieDto sortieDto)
         {
-            if (id <= 0)
-                return BadRequest();
-
-            // Créer une commande avec le DTO et l'ID
-            var command = new Sortie.Application.Usecases.UpdateSortieCommand
+            if (sortieDto == null)
             {
-                Id = id,
-                SortieDto = sortieDto
-            };
+                return BadRequest("Les données de la sortie sont invalides.");
+            }
 
-            var success = await this.Mediator.Send(command);
-            if (!success)
-                return NotFound();
+            try
+            {
+                // Créez une instance de UpdateSortieCommand avec les arguments requis
+                var command = new UpdateSortieCommand(id, sortieDto);
 
-            return NoContent();  // Retourner un code HTTP 204 pour une mise à jour réussie
+                // Envoyez la commande via MediatR
+                var result = await Mediator.Send(command);
+
+                if (result)
+                {
+                    return Ok($"Sortie {id} mise à jour avec succès.");
+                }
+
+                return NotFound($"Erreur lors de la mise à jour de la sortie {id}.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Une erreur interne est survenue.");
+            }
         }
-
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> SupprimerSortieBrouillon(int id)

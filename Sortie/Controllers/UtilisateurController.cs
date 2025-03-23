@@ -75,7 +75,7 @@ namespace Sortie.API.Controllers
             return Ok(changeMail);
         }
 
-        [HttpPost("creerUser")]
+        [HttpPost]
         public async Task<IActionResult> CreerUtilisateur([FromBody] CreationUtilisateurDto utilisateurDto)
         {
             if (utilisateurDto == null)
@@ -132,7 +132,7 @@ namespace Sortie.API.Controllers
                     return Ok($"Utilisateur {id} mis à jour avec succès.");
                 }
 
-                return NotFound($"Utilisateur avec ID {id} absent.");
+                return NotFound($"Erreur lors du remplissage");
             }
             catch (Exception ex)
             {

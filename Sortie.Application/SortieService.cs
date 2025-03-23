@@ -59,7 +59,7 @@ namespace Sortie.Application
             return await this.SortieRepository.GetRecentSorties(lastDays);
         }
 
-        public async Task<bool> AddSortie(UpdateSortieDto sortiedto)
+        public async Task<bool> AddSortie(CreationSortieDto sortiedto)
         {
             try
             {
@@ -92,6 +92,7 @@ namespace Sortie.Application
                     throw new ArgumentException("Le champ MaxParticipant doit être rempli avec un nombre minimum 1.");
                 }
 
+                sortiedto.DateCreation = DateTime.Now;
                 sortiedto.StatutSortie = "En Attente";
                 sortiedto.IdUtilisateurDto = utilisateur.Id;
                 // Création de la sortie
@@ -114,8 +115,8 @@ namespace Sortie.Application
                     Image5 = sortiedto.Image5,
                     Actif = sortiedto.Actif,
                     Prix = sortiedto.Prix,
+                    StatutSortie = sortiedto.StatutSortie,
                     IdUtilisateurDto = sortiedto.IdUtilisateurDto,
-                    StatutSortie = sortiedto.StatutSortie
                 };
                 
                 // Ajouter la sortie à la base de données

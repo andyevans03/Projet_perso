@@ -79,6 +79,9 @@ internal class Program
 
         app.UseHttpsRedirection();
 
+        app.UseRouting();
+
+
         app.UseCors(opt => opt.AllowAnyOrigin()
                               .AllowAnyMethod()
                               .AllowAnyHeader());

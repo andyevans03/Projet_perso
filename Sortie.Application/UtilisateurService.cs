@@ -139,7 +139,7 @@ namespace Sortie.Application
             catch (Exception ex)
             {
                
-                throw new ApplicationException("Une erreur interne est survenue lors de l'ajout de l'utilisateur.");
+                throw new ApplicationException("L'email existe déjà!");
             }
         }
 
