@@ -201,6 +201,7 @@ namespace Sortie.API.Controllers
                 return StatusCode(500, $"Erreur interne: {ex.Message}");
             }
         }
+        
         [HttpGet("sortie/{id}")]
         public async Task<ActionResult<SortieDto>> GetSortieById(int id)
         {

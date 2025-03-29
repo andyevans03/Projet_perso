@@ -61,7 +61,7 @@ namespace Sortie.Application
                 // Vérification des champs nécessaires
                 if (string.IsNullOrEmpty(utilisateurdto.Nom) || string.IsNullOrEmpty(utilisateurdto.Prenom) ||
                     string.IsNullOrEmpty(utilisateurdto.Email) || string.IsNullOrEmpty(utilisateurdto.MotDePasse) ||
-                    string.IsNullOrEmpty(utilisateurdto.Genre) || string.IsNullOrEmpty(utilisateurdto.ImageUrl))
+                    string.IsNullOrEmpty(utilisateurdto.Genre))
                 {
                     throw new ArgumentException("Tous les champs doivent être remplis.");
                 }

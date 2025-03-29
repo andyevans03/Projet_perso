@@ -75,7 +75,7 @@ namespace Sortie.API.Controllers
             return Ok(changeMail);
         }
 
-        [HttpPost]
+        [HttpPost("register")]
         public async Task<IActionResult> CreerUtilisateur([FromBody] CreationUtilisateurDto utilisateurDto)
         {
             if (utilisateurDto == null)
@@ -94,14 +94,13 @@ namespace Sortie.API.Controllers
                 // Envoyer la commande au médiateur
                 bool creationReussie = await this.Mediator.Send(command);
 
-                // Vérifier si la création a réussi ou échoué
                 if (creationReussie)
                 {
-                    return Ok("L'utilisateur a été créé avec succès.");
+                    return Ok(new { message = "L'utilisateur a été créé avec succès." });
                 }
                 else
                 {
-                    return BadRequest("Problème au niveau de l'insertion.");
+                    return BadRequest(new { message = "Problème au niveau de l'insertion." });
                 }
             }
             catch (Exception ex)
@@ -167,19 +166,33 @@ namespace Sortie.API.Controllers
         }
 
         [HttpPost("login")]
-      public async Task<IActionResult> LoginAsync(LoginEntity login)
-      {
-        var Utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
-        if (Utilisateur != null)
+        public async Task<IActionResult> LoginAsync(LoginEntity login)
         {
-
-           return Ok("L'utilisateur est bien connecté");
+            var utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
+            
+            if (utilisateur != null)
+            {
+                // Generate JWT token
+                var token = GenerateJwtToken(utilisateur);
+                
+                return Ok(new {
+                    token = token,
+                    user = new {
+                        id = utilisateur.Id,
+                        email = utilisateur.Email,
+                        nom = utilisateur.Nom,
+                        prenom = utilisateur.Prenom
+                        // Add other needed user properties
+                    }
+                });
+            }
+            else
+            {
+                return Unauthorized(new { 
+                    error = "Email ou mot de passe incorrect" 
+                });
+            }
         }
-        else
-        {
-          return Unauthorized("l'identifiant ou mot de passe incorrect");
-           }
-       }
 
         private string GenerateJwtToken(UtilisateurDto user)
         {

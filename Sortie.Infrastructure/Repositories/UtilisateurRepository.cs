@@ -280,20 +280,41 @@ namespace Sortie.Infrastructure.Repositories
         }
 
 
-  public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
-  {
-         var utilisateur = await _dbContext.Utilisateurs
-        .FirstOrDefaultAsync(u => u.Email == login.Email && u.MotDePasse == login.Password);
-
-    if (utilisateur == null) 
+    public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
     {
-        return null; // Retourne null si les identifiants sont incorrects
+        // Find user by email only first
+        var utilisateur = await _dbContext.Utilisateurs
+            .FirstOrDefaultAsync(u => u.Email == login.Email);
+
+        if (utilisateur == null) 
+        {
+            return null;
+        }
+
+        // Verify the hashed password
+        if (!VerifyPassword(login.Password, utilisateur.MotDePasse))
+        {
+            return null;
+        }
+
+        return _mapper.Map<UtilisateurDto>(utilisateur);
     }
 
-    return _mapper.Map<UtilisateurDto>(utilisateur);
-  
-
-     }
+    private bool VerifyPassword(string inputPassword, string storedHash)
+    {
+        try
+        {
+            // Hash the input password using the same method as registration
+            var hashedInput = HashPassword(inputPassword);
+            
+            // Compare the hashes
+            return hashedInput == storedHash;
+        }
+        catch
+        {
+            return false;
+        }
+    }
 
         //public async Task<UtilisateurDto> BlockUser(int id)
         //{
