@@ -68,7 +68,7 @@ namespace Sortie.Domain.Models
         [JsonIgnore] public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
         [JsonIgnore] public virtual ICollection<TagDto> Tags { get; set; } = new List<TagDto>();
         [JsonIgnore] public virtual ICollection<CategorieDto> Categories { get; set; } = new List<CategorieDto>();
-
+        public List<int> CategoryIds { get; set; } = new List<int>();
         public virtual ICollection<SignalementSortieDto> SignalementSorties { get; set; } = new List<SignalementSortieDto>();
 
     }

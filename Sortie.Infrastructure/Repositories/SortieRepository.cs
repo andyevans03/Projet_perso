@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
 
+
 namespace Sortie.Infrastructure.Repositories
 {
     public class SortieRepository : RepositoryBase<SortieDto>, ISortieRepository
@@ -46,6 +47,7 @@ namespace Sortie.Infrastructure.Repositories
                  .Include(s => s.Tags)
                  .Include(s => s.IdUtilisateurNavigation)
                  .Include(s => s.NoterSorties)
+                 .Include(s => s.Categories)
                  .FirstOrDefaultAsync(x => x.Id == id);
             return _mapper.Map<SortieDto>(sortie);
         }
@@ -219,56 +221,68 @@ namespace Sortie.Infrastructure.Repositories
 
 
 
-        // Ajouter une nouvelle sortie
         public async Task<bool> AddSortie(SortieDto sortieDto)
+{
+    using var transaction = await _dbContext.Database.BeginTransactionAsync();
+    
+    try
+    {
+        // Vérifier si l'utilisateur existe
+        var utilisateur = await _dbContext.Utilisateurs.FindAsync(sortieDto.IdUtilisateurDto);
+        if (utilisateur == null) return false;
+
+        // Créer la nouvelle sortie
+        var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
         {
-            try
-            {
-                // Vérifier si l'utilisateur existe dans la base de données
-                var utilisateur = await _dbContext.Utilisateurs.FindAsync(sortieDto.IdUtilisateurDto);
+            Titre = sortieDto.Titre,
+            Description = sortieDto.Description,
+            DateSortie = sortieDto.DateSortie,
+            Latitude = sortieDto.Latitude,
+            Longitude = sortieDto.Longitude,
+            GooglePlaceId = sortieDto.GooglePlaceId,
+            Lieu = sortieDto.Lieu,
+            MaxParticipant = sortieDto.MaxParticipant,
+            DateCreation = DateTime.UtcNow,
+            ImageUrl = sortieDto.ImageUrl,
+            Image1 = sortieDto.Image1,
+            Image2 = sortieDto.Image2,
+            Image3 = sortieDto.Image3,
+            Image4 = sortieDto.Image4,
+            Image5 = sortieDto.Image5,
+            Actif = sortieDto.Actif,
+            Prix = sortieDto.Prix,
+            IdUtilisateur = sortieDto.IdUtilisateurDto,
+            StatutSortie = sortieDto.StatutSortie
+        };
 
-                if (utilisateur == null)
+        // Ajouter la sortie
+        await _dbContext.Sorties.AddAsync(sortie);
+        await _dbContext.SaveChangesAsync();
+
+        // Gestion des catégories
+        if (sortieDto.CategoryIds != null && sortieDto.CategoryIds.Any())
+        {
+            foreach (var categoryId in sortieDto.CategoryIds)
+            {
+                var category = await _dbContext.Categories.FindAsync(categoryId);
+                if (category != null)
                 {
-                    // L'utilisateur n'existe pas dans la base de données, on retourne false
-                    return false;
+                    sortie.Categories.Add(category);
                 }
-
-                var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
-                {
-                    Titre = sortieDto.Titre,
-                    Description = sortieDto.Description,
-                    DateSortie = sortieDto.DateSortie,
-                    Latitude = sortieDto.Latitude,
-                    Longitude = sortieDto.Longitude,
-                    GooglePlaceId = sortieDto.GooglePlaceId,
-                    Lieu = sortieDto.Lieu,
-                    MaxParticipant = sortieDto.MaxParticipant,
-                    DateCreation = sortieDto.DateCreation,
-                    ImageUrl = sortieDto.ImageUrl,
-                    Image1 = sortieDto.Image1,
-                    Image2 = sortieDto.Image2,
-                    Image3 = sortieDto.Image3,
-                    Image4 = sortieDto.Image4,
-                    Image5 = sortieDto.Image5,
-                    Actif = sortieDto.Actif,
-                    Prix = sortieDto.Prix,
-                    IdUtilisateur = sortieDto.IdUtilisateurDto,
-                    StatutSortie = sortieDto.StatutSortie // Associer l'utilisateur à la sortie
-                };
-                // Ajouter la sortie à la base de données
-                await _dbContext.Sorties.AddAsync(sortie);
-                var result = await _dbContext.SaveChangesAsync();
-
-                return result > 0;
             }
-            catch (Exception ex)
-            {
-                // Gérer les erreurs d'ajout et retourner false
-                return false;
-            }
-
-
+            await _dbContext.SaveChangesAsync();
         }
+
+        await transaction.CommitAsync();
+        return true;
+    }
+    catch (Exception ex)
+    {
+        await transaction.RollbackAsync();
+        // Log l'erreur (ex)
+        return false;
+    }
+}
 
         public async Task UpdateAsync(SortieDto sortieDto)
         {
@@ -296,11 +310,11 @@ namespace Sortie.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
-        // Méthode pour récupérer une sortie par son ID (si besoin)
         public async Task<SortieDto> GetSortieById(int id)
         {
             var sortie = await _dbContext.Sorties
                 .Where(s => s.Id == id)
+                .Include(s => s.Categories) // Charge les catégories associées
                 .FirstOrDefaultAsync();
 
             if (sortie == null)
@@ -308,7 +322,7 @@ namespace Sortie.Infrastructure.Repositories
                 return null;
             }
 
-            // Mapper l'entité Sortie en DTO et le retourner
+            // Mapper l'entité Sortie en DTO
             return new SortieDto
             {
                 Id = sortie.Id,
@@ -333,10 +347,15 @@ namespace Sortie.Infrastructure.Repositories
                 Actif = sortie.Actif,
                 Statut = sortie.Statut,
                 StatutSortie = sortie.StatutSortie,
-                IdUtilisateurDto = sortie.IdUtilisateur
+                IdUtilisateurDto = sortie.IdUtilisateur,
+                Categories = sortie.Categories?.Select(c => new CategorieDto 
+                {
+                    Id = c.Id,
+                    Titre = c.Titre
+                    // Ajoutez d'autres propriétés si nécessaire
+                }).ToList() ?? new List<CategorieDto>()
             };
         }
-
 
         // Supprimer une sortie par son ID
         public async Task<bool> DeleteAsync(int id)
