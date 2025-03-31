@@ -41,7 +41,9 @@ namespace Sortie.Application.Dtos
 
         public int IdUtilisateurDto { get; set; }
 
-         public string StatutSortie { get; set; }
+        public string StatutSortie { get; set; }
+
+        public List<int> CategoryIds { get; set; } = new List<int>();
 
     }
 }

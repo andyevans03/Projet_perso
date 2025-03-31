@@ -287,6 +287,14 @@ namespace Sortie.Infrastructure.Repositories
         public async Task UpdateAsync(SortieDto sortieDto)
         {
             var sortie = await _dbContext.Sorties.FindAsync(sortieDto.Id);
+
+            var categoryList = new List<Categorie>();
+
+            foreach (var categoryId in sortieDto.CategoryIds)
+            {
+                var category = await _dbContext.Categories.FindAsync(categoryId);
+                categoryList.Add(category);
+            }
             if (sortie != null)
             {
                 sortie.Titre = sortieDto.Titre;
@@ -306,6 +314,7 @@ namespace Sortie.Infrastructure.Repositories
                 sortie.Image5 = sortieDto.Image5;
                 sortie.Actif = sortieDto.Actif;
                 sortie.Prix = sortieDto.Prix;
+                sortie.Categories = categoryList;
             }
             await _dbContext.SaveChangesAsync();
         }

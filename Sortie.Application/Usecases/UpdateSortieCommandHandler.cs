@@ -38,6 +38,7 @@ namespace Sortie.Application.Usecases
             if (request.SortieDto.StatutSortie != default) sortie.StatutSortie = request.SortieDto.StatutSortie;
             if (request.SortieDto.Actif !=default) sortie.Actif = request.SortieDto.Actif;
             if (request.SortieDto.Prix.HasValue) sortie.Prix = request.SortieDto.Prix.Value;
+            if (request.SortieDto.CategoryIds != null) sortie.CategoryIds = request.SortieDto.CategoryIds;
             
             // Sauvegarder les modifications
             await SortieRepository.UpdateAsync(sortie);
