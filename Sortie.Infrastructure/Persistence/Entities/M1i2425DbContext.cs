@@ -281,7 +281,7 @@ public partial class M1i2425DbContext : DbContext
                 .HasMaxLength(2083)
                 .HasColumnName("image5");
             entity.Property(e => e.ImageUrl)
-                .HasMaxLength(2083)
+                .HasMaxLength(10000)
                 .HasColumnName("imageUrl");
             entity.Property(e => e.Latitude).HasColumnName("latitude");
             entity.Property(e => e.Lieu)
