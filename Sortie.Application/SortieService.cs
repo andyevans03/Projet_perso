@@ -117,6 +117,7 @@ namespace Sortie.Application
                     Prix = sortiedto.Prix,
                     StatutSortie = sortiedto.StatutSortie,
                     IdUtilisateurDto = sortiedto.IdUtilisateurDto,
+                    CategoryIds = sortiedto.CategoryIds,
                 };
                 
                 // Ajouter la sortie à la base de données
