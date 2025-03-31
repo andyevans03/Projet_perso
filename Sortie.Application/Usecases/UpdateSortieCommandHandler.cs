@@ -39,6 +39,7 @@ namespace Sortie.Application.Usecases
             if (request.SortieDto.Actif !=default) sortie.Actif = request.SortieDto.Actif;
             if (request.SortieDto.Prix.HasValue) sortie.Prix = request.SortieDto.Prix.Value;
             if (request.SortieDto.CategoryIds != null) sortie.CategoryIds = request.SortieDto.CategoryIds;
+            if (request.SortieDto.ImageUrl != null) sortie.ImageUrl = request.SortieDto.ImageUrl;
             
             // Sauvegarder les modifications
             await SortieRepository.UpdateAsync(sortie);
