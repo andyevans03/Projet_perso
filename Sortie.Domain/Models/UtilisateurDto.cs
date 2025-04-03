@@ -44,6 +44,12 @@ namespace Sortie.Domain.Models
         public string StatutUtilisateur { get; set; } = null!;
         public DateTime? DateEmbauche { get; set; }
 
+        public string? AdressePostale { get; set; }
+
+        public string? Telephone { get; set; }
+
+        public string? CP { get; set; }
+
         public virtual ICollection<CommentaireDto> Commentaires { get; set; } = new List<CommentaireDto>();
 
         public virtual ICollection<NoterSortieDto> Notations { get; set; } = new List<NoterSortieDto>();

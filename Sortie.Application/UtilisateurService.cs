@@ -38,7 +38,7 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.GetByEmail(email);
         }
-      
+
 
 
         public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
@@ -60,10 +60,12 @@ namespace Sortie.Application
 
                 // Vérification des champs nécessaires
                 if (string.IsNullOrEmpty(utilisateurdto.Nom) || string.IsNullOrEmpty(utilisateurdto.Prenom) ||
-                    string.IsNullOrEmpty(utilisateurdto.Email) || string.IsNullOrEmpty(utilisateurdto.MotDePasse) ||
-                    string.IsNullOrEmpty(utilisateurdto.Genre))
+                string.IsNullOrEmpty(utilisateurdto.Email) || string.IsNullOrEmpty(utilisateurdto.MotDePasse) ||
+                string.IsNullOrEmpty(utilisateurdto.Genre) || string.IsNullOrEmpty(utilisateurdto.ImageUrl) ||
+                string.IsNullOrEmpty(utilisateurdto.Telephone) || string.IsNullOrEmpty(utilisateurdto.AdressePostale) ||
+                string.IsNullOrEmpty(utilisateurdto.CP))
                 {
-                    throw new ArgumentException("Tous les champs doivent être remplis.");
+                    throw new ArgumentException("Tous les champs avec (*) doivent être remplis.");
                 }
 
                 // Validation de la date de naissance
@@ -107,7 +109,7 @@ namespace Sortie.Application
                 {
                     throw new ArgumentException("Le mot de passe doit contenir des chiffres, des majuscules, et des caractères spéciaux.");
                 }
-                
+
                 utilisateurdto.DateCreation = DateTime.UtcNow;
                 // Création du DTO Utilisateur
                 var utilisateurDto = new UtilisateurDto
@@ -119,8 +121,9 @@ namespace Sortie.Application
                     DateDeNaissance = utilisateurdto.DateDeNaissance,
                     GooglePlaceId = utilisateurdto.GooglePlaceId,
                     DateCreation = utilisateurdto.DateCreation,
-                    Latitude = utilisateurdto.Latitude,
-                    Longitude = utilisateurdto.Longitude,
+                    Telephone = utilisateurdto.Telephone,
+                    CP = utilisateurdto.CP,
+                    AdressePostale = utilisateurdto.AdressePostale,
                     ImageUrl = utilisateurdto.ImageUrl,
                     Genre = utilisateurdto.Genre
                 };
@@ -138,7 +141,7 @@ namespace Sortie.Application
             }
             catch (Exception ex)
             {
-               
+
                 throw new ApplicationException("L'email existe déjà!");
             }
         }
@@ -178,6 +181,9 @@ namespace Sortie.Application
                 utilisateurExiste.Latitude = updateDto.Latitude == 0 ? utilisateurExiste.Latitude : updateDto.Latitude;
                 utilisateurExiste.Longitude = updateDto.Longitude == 0 ? utilisateurExiste.Longitude : updateDto.Longitude;
                 utilisateurExiste.GooglePlaceId = string.IsNullOrEmpty(updateDto.GooglePlaceId) ? utilisateurExiste.GooglePlaceId : updateDto.GooglePlaceId;
+                utilisateurExiste.Telephone = string.IsNullOrEmpty(updateDto.Telephone) ? utilisateurExiste.Telephone : updateDto.Telephone;
+                utilisateurExiste.AdressePostale = string.IsNullOrEmpty(updateDto.AdressePostale) ? utilisateurExiste.AdressePostale : updateDto.AdressePostale;
+                utilisateurExiste.CP = string.IsNullOrEmpty(updateDto.CP) ? utilisateurExiste.CP : updateDto.CP;
                 utilisateurExiste.ImageUrl = string.IsNullOrEmpty(updateDto.ImageUrl) ? utilisateurExiste.ImageUrl : updateDto.ImageUrl;
                 utilisateurExiste.DateMaj = DateTime.UtcNow;
 

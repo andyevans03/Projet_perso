@@ -406,6 +406,15 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.Prenom)
                 .HasMaxLength(255)
                 .HasColumnName("prenom");
+            entity.Property(e => e.Telephone)
+                .HasMaxLength(25)
+                .HasColumnName("telephone");
+            entity.Property(e => e.CP)
+                .HasMaxLength(10)
+                .HasColumnName("cP");
+            entity.Property(e => e.AdressePostale)
+                .HasMaxLength(255)
+                .HasColumnName("adressePostale");
             entity.Property(e => e.StatutUtilisateur)
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('Utilisateur')")

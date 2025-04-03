@@ -37,6 +37,12 @@ public partial class Utilisateur
 
     public bool EstSupprime { get; set; }
 
+    public string? AdressePostale { get; set; }
+
+    public string? Telephone { get; set; }
+
+    public string? CP { get; set; }
+
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
 
     public virtual ICollection<NoterSortie> NoterSorties { get; set; } = new List<NoterSortie>();

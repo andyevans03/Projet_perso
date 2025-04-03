@@ -152,7 +152,10 @@ namespace Sortie.Infrastructure.Repositories
                     DateDeNaissance = utilisateurDto.DateDeNaissance,
                     DateCreation = utilisateurDto.DateCreation,
                     ImageUrl = utilisateurDto.ImageUrl,
-                    Genre = utilisateurDto.Genre
+                    Genre = utilisateurDto.Genre,
+                    Telephone = utilisateurDto.Telephone,
+                    CP = utilisateurDto.CP,
+                    AdressePostale = utilisateurDto.AdressePostale
                 };
 
                 // Ajouter l'utilisateur à la base de données
@@ -222,6 +225,26 @@ namespace Sortie.Infrastructure.Repositories
                 if (updateDto.Latitude.HasValue)
                 {
                     utilisateur.Latitude = updateDto.Latitude.Value;
+                }
+                
+                // Mise à jour du Téléphone si fourni
+                if (!string.IsNullOrEmpty(updateDto.Telephone))
+                {
+                    utilisateur.Telephone = updateDto.Telephone;
+                }
+
+
+                // Mise à jour de l'adresse postale
+                if (!string.IsNullOrEmpty(updateDto.AdressePostale))
+                {
+                    utilisateur.AdressePostale = updateDto.AdressePostale;
+                }
+                
+                
+                // Mise à jour du Code Postal
+                if (!string.IsNullOrEmpty(updateDto.CP))
+                {
+                    utilisateur.CP = updateDto.CP;
                 }
 
                 // Mise à jour de Longitude uniquement si fourni

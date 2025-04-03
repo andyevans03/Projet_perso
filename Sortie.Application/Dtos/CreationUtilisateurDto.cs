@@ -24,5 +24,11 @@ namespace Sortie.Application.Dtos
         public string? ImageUrl { get; set; }
 
         public string Genre { get; set; }
+
+        public string? AdressePostale { get; set; }
+
+        public string? Telephone { get; set; }
+
+        public string? CP { get; set; }
     }
-}    
+}
