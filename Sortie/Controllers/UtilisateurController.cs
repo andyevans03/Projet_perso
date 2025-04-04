@@ -80,36 +80,47 @@ namespace Sortie.API.Controllers
         {
             if (utilisateurDto == null)
             {
-                return BadRequest("Les données de l'utilisateur ne peuvent pas être null.");
+                return BadRequest(new
+                {
+                    success = false,
+                    errorType = "VALIDATION_ERROR",
+                    message = "Les données de l'utilisateur ne peuvent pas être null."
+                });
             }
-
-            // Créer le command pour la création de l'utilisateur
-            var command = new CreationUtilisateurCommand
-            {
-                UtilisateurDto = utilisateurDto
-            };
 
             try
             {
-                // Envoyer la commande au médiateur
+                var command = new CreationUtilisateurCommand { UtilisateurDto = utilisateurDto };
                 bool creationReussie = await this.Mediator.Send(command);
 
-                if (creationReussie)
+                return creationReussie
+                    ? Ok(new { success = true, message = "L'utilisateur a été créé avec succès." })
+                    : BadRequest(new
+                    {
+                        success = false,
+                        errorType = "INSERT_ERROR",
+                        message = "Problème au niveau de l'insertion."
+                    });
+            }
+            catch (ArgumentException ex)  // Pour les erreurs de validation métier
+            {
+                return BadRequest(new
                 {
-                    return Ok(new { message = "L'utilisateur a été créé avec succès." });
-                }
-                else
-                {
-                    return BadRequest(new { message = "Problème au niveau de l'insertion." });
-                }
+                    success = false,
+                    errorType = "VALIDATION_ERROR",
+                    message = ex.Message
+                });
             }
             catch (Exception ex)
             {
-                // Gérer les erreurs d'exécution et retourner une réponse appropriée
-                return StatusCode(500, $"Erreur interne: {ex.Message}");
+                return StatusCode(500, new
+                {
+                    success = false,
+                    errorType = "SERVER_ERROR",
+                    message = $"Erreur interne: {ex.Message}"
+                });
             }
         }
-
         [HttpPatch("{id}/ModificationUser")]
         public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
         {
@@ -120,7 +131,7 @@ namespace Sortie.API.Controllers
 
             try
             {
-                
+
                 var command = new UpdateUtilisateurCommand(id, utilisateurDto);
 
                 // Utilisation de MediatR pour envoyer la commande de mise à jour partielle
@@ -169,15 +180,17 @@ namespace Sortie.API.Controllers
         public async Task<IActionResult> LoginAsync(LoginEntity login)
         {
             var utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
-            
+
             if (utilisateur != null)
             {
                 // Generate JWT token
                 var token = GenerateJwtToken(utilisateur);
-                
-                return Ok(new {
+
+                return Ok(new
+                {
                     token = token,
-                    user = new {
+                    user = new
+                    {
                         id = utilisateur.Id,
                         email = utilisateur.Email,
                         nom = utilisateur.Nom,
@@ -188,8 +201,9 @@ namespace Sortie.API.Controllers
             }
             else
             {
-                return Unauthorized(new { 
-                    error = "Email ou mot de passe incorrect" 
+                return Unauthorized(new
+                {
+                    error = "Email ou mot de passe incorrect"
                 });
             }
         }
