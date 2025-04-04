@@ -92,12 +92,14 @@ namespace Sortie.Infrastructure.Repositories
                 return null; // Utilisateur non trouvé
             }
 
-            if (Utilisateur.MotDePasse != oldpassword)
+            var hashedOldPassword = HashPassword(oldpassword);
+
+            if (Utilisateur.MotDePasse != hashedOldPassword)
             {
                 return null; // Ancien mots de passe incorrect
             }
 
-            Utilisateur.MotDePasse = newpassword;
+            Utilisateur.MotDePasse = HashPassword(newpassword);
             await _dbContext.SaveChangesAsync();
             return _mapper.Map<UtilisateurDto>(Utilisateur);
         }
