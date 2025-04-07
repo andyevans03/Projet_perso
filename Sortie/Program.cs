@@ -58,8 +58,19 @@ internal class Program
                 };
             });
 
-
-
+        // Configuration des politiques d'autorisation
+        builder.Services.AddAuthorization(options =>
+        {
+            options.AddPolicy("RequireUtilisateurRole", policy => 
+                policy.RequireRole("Utilisateur"));
+            
+            options.AddPolicy("RequireModerateurRole", policy => 
+                policy.RequireRole("Moderateur"));
+            
+            options.AddPolicy("RequireOrganisateurRole", policy => 
+                policy.RequireRole("Administrateur"));
+            
+        });
 
         var app = builder.Build();
 
