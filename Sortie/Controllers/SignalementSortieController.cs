@@ -59,17 +59,13 @@ namespace Sortie.API.Controllers
             return CreatedAtAction(nameof(GetAll), new { id = createdSignalementSortie.Id }, createdSignalementSortie);
         }
 
-        [HttpPut("{id}")]
+        [HttpPatch("{id}")]
         [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]
-        public async Task<ActionResult<SignalementSortieDto>> UpdateSignalement(int id, String statut)
+        public async Task<ActionResult<SignalementSortieDto>> UpdateSignalement(int id)
         {
-            if (statut == null || string.IsNullOrWhiteSpace(statut))
-            {
-                return BadRequest("Le statut n'est pas valide.");
-            }
-
-            var query = await this.SignalementSortieService.UpdateSignalement(id, statut);
+            
+            var query = await this.SignalementSortieService.UpdateSignalement(id);
             if (query == null)
             {
                 return NotFound();
