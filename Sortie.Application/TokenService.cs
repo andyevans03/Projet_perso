@@ -17,7 +17,7 @@ namespace Sortie.Application.Services
             _config = config;
         }
 
-        public string GenerateJwtToken(CreationUtilisateurDto utilisateur)
+        public string GenerateJwtToken(CreationUtilisateurGoogleDto utilisateur)
 {
     var claims = new[]
     {

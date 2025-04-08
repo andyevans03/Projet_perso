@@ -70,9 +70,20 @@ internal class Program
             });
 
 
-
-
         var app = builder.Build();
+
+         using (var scope = app.Services.CreateScope())
+        {
+            try
+            {
+                var tokenService = scope.ServiceProvider.GetRequiredService<TokenService>();
+                Console.WriteLine("TokenService est correctement enregistré");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Erreur: {ex.Message}");
+            }
+        }
 
         if (app.Environment.IsProduction())
         {
