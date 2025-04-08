@@ -201,7 +201,7 @@ namespace Sortie.API.Controllers
                 return StatusCode(500, $"Erreur interne: {ex.Message}");
             }
         }
-        
+
         [HttpGet("sortie/{id}")]
         public async Task<ActionResult<SortieDto>> GetSortieById(int id)
         {
@@ -331,6 +331,31 @@ namespace Sortie.API.Controllers
         {
             var sorties = await this.SortieService.GetPopularSortiesAsync(5);
             return Ok(sorties);
+        }
+
+        [HttpGet("statistiques/categorie")]
+        [ProducesResponseType(typeof(IEnumerable<CategorieStatDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IEnumerable<CategorieStatDto>>> GetSortiesParCategorie()
+        {
+            var stats = await this.SortieService.GetNombreSortiesParCategorie();
+            return Ok(stats);
+        }
+
+        [HttpGet("{sortieId}/estReserveePar/{utilisateurId}")]
+        [ProducesResponseType(typeof(bool), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<bool>> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
+        {
+            try
+            {
+                var estReservee = await SortieService.EstReserveeParUtilisateur(sortieId, utilisateurId);
+                return Ok(estReservee);
+            }
+            catch (Exception ex)
+            {
+                // Log l'erreur si nécessaire
+                return StatusCode(StatusCodes.Status500InternalServerError, "Une erreur est survenue lors de la vérification de la réservation");
+            }
         }
 
 

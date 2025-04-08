@@ -42,6 +42,9 @@ namespace Sortie.Application
             return await CategorieRepository.DeleteAsync(id);
         }
 
+
+        
+
         //public async Task<CategorieDto> AuthenticateCategorie(LoginEntity login)
         //{
         //    //return await this.CategorieRepository.AuthenticateCategorie(login);

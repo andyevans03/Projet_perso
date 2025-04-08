@@ -16,7 +16,7 @@ namespace Sortie.Application
 
         Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto);
 
-        Task<SignalementSortieDto> UpdateSignalement(int id, String statut);
+        Task<SignalementSortieDto> UpdateSignalement(int id);
 
         Task<SignalementSortieDto> DeleteSortie(int id);
 
