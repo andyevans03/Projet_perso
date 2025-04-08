@@ -42,8 +42,6 @@ namespace Sortie.Domain.Models
         public string Genre { get; set; } = null!;
 
         public string StatutUtilisateur { get; set; } = null!;
-        public string? Role { get; set; }
-
         public DateTime? DateEmbauche { get; set; }
 
         public string? AdressePostale { get; set; }

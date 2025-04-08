@@ -33,9 +33,6 @@ public partial class Utilisateur
 
     public string StatutUtilisateur { get; set; } = null!;
 
-    public string? Role { get; set; }
-
-
     public DateTime? DateEmbauche { get; set; }
 
     public bool EstSupprime { get; set; }

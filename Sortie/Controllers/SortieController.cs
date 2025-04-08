@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 using MediatR;
 using Sortie.Application.Usecases;
 using Sortie.Application.Dtos;
-using Microsoft.AspNetCore.Authorization;
 
 namespace Sortie.API.Controllers
 {
@@ -31,7 +30,6 @@ namespace Sortie.API.Controllers
 
         // GET: api/<SortieController>
         [HttpGet]
-        [Authorize(Policy = "RequireVisiteurRole")]
         [ProducesResponseType(typeof(IEnumerable<SortieDto>), (int)HttpStatusCode.OK)]
         public async Task<ActionResult<IList<SortieDto>>> GetAll()
         {
@@ -41,7 +39,6 @@ namespace Sortie.API.Controllers
 
 
         [HttpGet("{id}")]
-        [Authorize(Policy = "RequireVisiteurRole")]
         [ProducesResponseType(typeof(SortieDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
         public async Task<ActionResult<SortieDto>> GetById(int id)
@@ -247,7 +244,6 @@ namespace Sortie.API.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Policy = "RequireModerateurRole")]
         public async Task<IActionResult> SupprimerSortieBrouillon(int id)
         {
             var result = await this.SortieService.SupprimerBrouillonsAsync(id);
@@ -269,7 +265,6 @@ namespace Sortie.API.Controllers
         }
 
         [HttpPost("{id}/publier")]
-        [Authorize(Policy = "RequireOrganisateurRole")]
         public async Task<IActionResult> PublierSortie(int id)
         {
             var result = await this.SortieService.PublierSorties(id);
@@ -280,7 +275,6 @@ namespace Sortie.API.Controllers
         }
 
         [HttpPut("{id}/changer-statut")]
-        [Authorize(Policy = "RequireModerateurRole")]
         public async Task<IActionResult> ChangerStatut(int id, [FromBody] StatutSortieEnum statut)
         {
             var resultat = await this.SortieService.ChangerStatutAsync(id, statut);
