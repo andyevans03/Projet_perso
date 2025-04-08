@@ -49,6 +49,9 @@ namespace Sortie.Application
         Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top);
 
 
+        Task<int> GetTotalParticipantsAcrossSorties();
+
+
 
 
     }

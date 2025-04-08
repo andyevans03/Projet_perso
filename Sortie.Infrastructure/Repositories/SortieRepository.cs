@@ -526,6 +526,11 @@ namespace Sortie.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<int> GetTotalParticipantsAcrossSorties()
+        {
+            return await _dbContext.Sorties.SumAsync(s => s.NbrParticipant);
+        }
+
 
 
 

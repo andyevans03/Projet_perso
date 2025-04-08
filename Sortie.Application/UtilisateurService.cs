@@ -10,6 +10,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
+using System.Data;
+using Microsoft.AspNetCore.Identity;
 
 namespace Sortie.Application
 {
@@ -311,6 +313,18 @@ namespace Sortie.Application
         {
             return await UtilisateurRepository.GetUsersByName(nom);
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetTop10RecentUsers()
+        {
+            // Récupère tous les utilisateurs triés par date de création, du plus récent au plus ancien
+            var utilisateurs = await this.UtilisateurRepository.GetAllAsync();
+
+            // Trie par DateCreation en ordre décroissant et récupère les 10 premiers
+            return utilisateurs.OrderByDescending(u => u.DateCreation).Take(10).ToList();
+        }
+
+
+
 
     }
 }

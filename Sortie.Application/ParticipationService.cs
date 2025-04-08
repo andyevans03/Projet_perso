@@ -16,6 +16,7 @@ namespace Sortie.Application
         public ParticipationService(IParticipationRepository ParticipationRepository)
         {
             this.ParticipationRepository = ParticipationRepository;
+           
         }
 
         public async Task<bool> DecideParticipationSortie(int idSortie, int idUtilisateur, bool decision)
@@ -40,6 +41,6 @@ namespace Sortie.Application
 
             return await this.ParticipationRepository.AddParticipation(participation);
         }
-
+       
     }
 }
