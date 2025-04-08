@@ -10,6 +10,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
+using Google.Apis.Auth;
+
 
 namespace Sortie.Application
 {
@@ -50,6 +52,14 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.ChangeMail(id, email);
 
+        }
+
+        // Méthode pour créer un utilisateur
+        public async Task<UtilisateurDto> CreateFromGoogleAsync(GoogleJsonWebSignature.Payload payload)
+        {
+            // Appeler la méthode du repository pour créer l'utilisateur à partir de Google
+            var utilisateurDto = await this.UtilisateurRepository.CreateFromGoogleAsync(payload);
+            return utilisateurDto;
         }
 
         public async Task<bool> AddUser(CreationUtilisateurDto utilisateurdto)
@@ -196,6 +206,12 @@ namespace Sortie.Application
                 return false;
             }
         }
+
+        public async Task<UtilisateurDto> GetByEmailAsync(string email)
+        {
+            return await this.UtilisateurRepository.GetByEmail(email);
+        }
+
         public async Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId)
         {
             return await this.UtilisateurRepository.GetSortiesByUtilisateurId(utilisateurId);

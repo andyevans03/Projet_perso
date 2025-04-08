@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
+using Sortie.Application.Services;
 using System.Text.Json;
 
 internal class Program
@@ -41,6 +42,16 @@ internal class Program
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
+
+        builder.Services.AddScoped<TokenService>();
+        builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();  // exemple pour UtilisateurService
+        builder.Services.AddControllers();
+
+        builder.Services.AddScoped(provider =>
+{
+    var config = provider.GetRequiredService<IConfiguration>();
+    return new TokenService(config);
+});
 
         // Configure JWT authentication
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
