@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
+using Sortie.Application.Dtos;
 
 
 namespace Sortie.Infrastructure.Repositories
@@ -222,67 +223,67 @@ namespace Sortie.Infrastructure.Repositories
 
 
         public async Task<bool> AddSortie(SortieDto sortieDto)
-{
-    using var transaction = await _dbContext.Database.BeginTransactionAsync();
-    
-    try
-    {
-        // Vérifier si l'utilisateur existe
-        var utilisateur = await _dbContext.Utilisateurs.FindAsync(sortieDto.IdUtilisateurDto);
-        if (utilisateur == null) return false;
-
-        // Créer la nouvelle sortie
-        var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
         {
-            Titre = sortieDto.Titre,
-            Description = sortieDto.Description,
-            DateSortie = sortieDto.DateSortie,
-            Latitude = sortieDto.Latitude,
-            Longitude = sortieDto.Longitude,
-            GooglePlaceId = sortieDto.GooglePlaceId,
-            Lieu = sortieDto.Lieu,
-            MaxParticipant = sortieDto.MaxParticipant,
-            DateCreation = DateTime.UtcNow,
-            ImageUrl = sortieDto.ImageUrl,
-            Image1 = sortieDto.Image1,
-            Image2 = sortieDto.Image2,
-            Image3 = sortieDto.Image3,
-            Image4 = sortieDto.Image4,
-            Image5 = sortieDto.Image5,
-            Actif = sortieDto.Actif,
-            Prix = sortieDto.Prix,
-            IdUtilisateur = sortieDto.IdUtilisateurDto,
-            StatutSortie = sortieDto.StatutSortie
-        };
+            using var transaction = await _dbContext.Database.BeginTransactionAsync();
 
-        // Ajouter la sortie
-        await _dbContext.Sorties.AddAsync(sortie);
-        await _dbContext.SaveChangesAsync();
-
-        // Gestion des catégories
-        if (sortieDto.CategoryIds != null && sortieDto.CategoryIds.Any())
-        {
-            foreach (var categoryId in sortieDto.CategoryIds)
+            try
             {
-                var category = await _dbContext.Categories.FindAsync(categoryId);
-                if (category != null)
-                {
-                    sortie.Categories.Add(category);
-                }
-            }
-            await _dbContext.SaveChangesAsync();
-        }
+                // Vérifier si l'utilisateur existe
+                var utilisateur = await _dbContext.Utilisateurs.FindAsync(sortieDto.IdUtilisateurDto);
+                if (utilisateur == null) return false;
 
-        await transaction.CommitAsync();
-        return true;
-    }
-    catch (Exception ex)
-    {
-        await transaction.RollbackAsync();
-        // Log l'erreur (ex)
-        return false;
-    }
-}
+                // Créer la nouvelle sortie
+                var sortie = new Sortie.Infrastructure.Persistence.Entities.Sortie
+                {
+                    Titre = sortieDto.Titre,
+                    Description = sortieDto.Description,
+                    DateSortie = sortieDto.DateSortie,
+                    Latitude = sortieDto.Latitude,
+                    Longitude = sortieDto.Longitude,
+                    GooglePlaceId = sortieDto.GooglePlaceId,
+                    Lieu = sortieDto.Lieu,
+                    MaxParticipant = sortieDto.MaxParticipant,
+                    DateCreation = DateTime.UtcNow,
+                    ImageUrl = sortieDto.ImageUrl,
+                    Image1 = sortieDto.Image1,
+                    Image2 = sortieDto.Image2,
+                    Image3 = sortieDto.Image3,
+                    Image4 = sortieDto.Image4,
+                    Image5 = sortieDto.Image5,
+                    Actif = sortieDto.Actif,
+                    Prix = sortieDto.Prix,
+                    IdUtilisateur = sortieDto.IdUtilisateurDto,
+                    StatutSortie = sortieDto.StatutSortie
+                };
+
+                // Ajouter la sortie
+                await _dbContext.Sorties.AddAsync(sortie);
+                await _dbContext.SaveChangesAsync();
+
+                // Gestion des catégories
+                if (sortieDto.CategoryIds != null && sortieDto.CategoryIds.Any())
+                {
+                    foreach (var categoryId in sortieDto.CategoryIds)
+                    {
+                        var category = await _dbContext.Categories.FindAsync(categoryId);
+                        if (category != null)
+                        {
+                            sortie.Categories.Add(category);
+                        }
+                    }
+                    await _dbContext.SaveChangesAsync();
+                }
+
+                await transaction.CommitAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                // Log l'erreur (ex)
+                return false;
+            }
+        }
 
         public async Task UpdateAsync(SortieDto sortieDto)
         {
@@ -357,7 +358,7 @@ namespace Sortie.Infrastructure.Repositories
                 Statut = sortie.Statut,
                 StatutSortie = sortie.StatutSortie,
                 IdUtilisateurDto = sortie.IdUtilisateur,
-                Categories = sortie.Categories?.Select(c => new CategorieDto 
+                Categories = sortie.Categories?.Select(c => new CategorieDto
                 {
                     Id = c.Id,
                     Titre = c.Titre
@@ -525,6 +526,24 @@ namespace Sortie.Infrastructure.Repositories
                 })
                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie()
+        {
+            var result = await _dbContext.Sorties
+                .Include(s => s.Categories)
+                .SelectMany(s => s.Categories)
+                .GroupBy(c => new { c.Id, c.Titre })
+                .Select(g => new CategorieStatDto
+                {
+                    Id = g.Key.Id,
+                    Titre = g.Key.Titre,
+                    NombreSorties = g.Count()
+                })
+                .ToListAsync();
+
+            return result;
+        }
+
 
 
 

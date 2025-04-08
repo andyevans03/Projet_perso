@@ -201,7 +201,7 @@ namespace Sortie.API.Controllers
                 return StatusCode(500, $"Erreur interne: {ex.Message}");
             }
         }
-        
+
         [HttpGet("sortie/{id}")]
         public async Task<ActionResult<SortieDto>> GetSortieById(int id)
         {
@@ -332,6 +332,15 @@ namespace Sortie.API.Controllers
             var sorties = await this.SortieService.GetPopularSortiesAsync(5);
             return Ok(sorties);
         }
+
+        [HttpGet("statistiques/categorie")]
+        [ProducesResponseType(typeof(IEnumerable<CategorieStatDto>), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult<IEnumerable<CategorieStatDto>>> GetSortiesParCategorie()
+        {
+            var stats = await this.SortieService.GetNombreSortiesParCategorie();
+            return Ok(stats);
+        }
+
 
 
     }

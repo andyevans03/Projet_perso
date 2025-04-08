@@ -16,5 +16,7 @@ namespace Sortie.Application
         Task<CategorieDto?> Update(int id, CategorieDto categorieDto);
         Task<bool> DeleteAsync(int id);
 
+        
+
     }
 }

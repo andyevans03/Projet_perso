@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Enums;
+using Sortie.Application.Dtos;
 
 
 
@@ -48,6 +49,8 @@ namespace Sortie.Application.Contracts
 
 
         Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top);
+
+        Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie();
 
 
     }

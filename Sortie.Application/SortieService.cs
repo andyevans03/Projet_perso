@@ -119,7 +119,7 @@ namespace Sortie.Application
                     IdUtilisateurDto = sortiedto.IdUtilisateurDto,
                     CategoryIds = sortiedto.CategoryIds,
                 };
-                
+
                 // Ajouter la sortie à la base de données
                 var createdSortie = await this.SortieRepository.AddSortie(sortieDto);
 
@@ -132,7 +132,7 @@ namespace Sortie.Application
             }
             catch (Exception ex)
             {
-               
+
                 throw new ApplicationException("Une erreur interne est survenue lors de l'ajout de la sortie.");
             }
         }
@@ -188,6 +188,11 @@ namespace Sortie.Application
         public async Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top)
         {
             return await SortieRepository.GetPopularSortiesAsync(top);
+        }
+
+        public async Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie()
+        {
+            return await SortieRepository.GetNombreSortiesParCategorie();
         }
 
 
