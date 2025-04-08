@@ -52,6 +52,7 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie();
 
+        Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId);
 
     }
 }

@@ -195,7 +195,10 @@ namespace Sortie.Application
             return await SortieRepository.GetNombreSortiesParCategorie();
         }
 
-
+        public async Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
+        {
+            return await SortieRepository.EstReserveeParUtilisateur(sortieId, utilisateurId);
+        }
 
 
 

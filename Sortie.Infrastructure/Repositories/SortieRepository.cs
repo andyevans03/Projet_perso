@@ -544,7 +544,11 @@ namespace Sortie.Infrastructure.Repositories
             return result;
         }
 
-
+        public async Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
+        {
+            return await _dbContext.Participations
+                .AnyAsync(p => p.IdSortie == sortieId && p.IdUtilisateur == utilisateurId);
+        }
 
 
 
