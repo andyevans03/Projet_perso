@@ -35,7 +35,8 @@ namespace Sortie.Application
             {
                 IdSortie = IdSortie,
                 IdUtilisateur = IdUtilisateur,
-                DateParticipation = DateTime.Now
+                DateParticipation = DateTime.Now,
+                StatutParticipation = "Validé"
             };
 
             return await this.ParticipationRepository.AddParticipation(participation);

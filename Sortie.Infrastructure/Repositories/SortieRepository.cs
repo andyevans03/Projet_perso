@@ -277,7 +277,7 @@ namespace Sortie.Infrastructure.Repositories
                 await transaction.CommitAsync();
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 await transaction.RollbackAsync();
                 // Log l'erreur (ex)

@@ -93,7 +93,7 @@ namespace Sortie.Application
                 }
 
                 sortiedto.DateCreation = DateTime.Now;
-                sortiedto.StatutSortie = "En Attente";
+                sortiedto.StatutSortie = "Publié";
                 sortiedto.IdUtilisateurDto = utilisateur.Id;
                 // Création de la sortie
                 var sortieDto = new SortieDto
@@ -130,7 +130,7 @@ namespace Sortie.Application
                 // Log exception et retourner un message d'erreur
                 throw new ApplicationException(ex.Message);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
                 throw new ApplicationException("Une erreur interne est survenue lors de l'ajout de la sortie.");
