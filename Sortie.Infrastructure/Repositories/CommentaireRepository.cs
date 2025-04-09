@@ -26,6 +26,7 @@ namespace Sortie.Infrastructure.Repositories
         {
             var CommentaireList = await _dbContext.Commentaires
             .Include(s => s.SignalementCommentaires)
+            .Include(s=> s.IdUtilisateurNavigation)
             .ToListAsync();
 
             var CommentaireEntityList = _mapper.Map<List<CommentaireDto>>(CommentaireList);
