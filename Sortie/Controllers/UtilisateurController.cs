@@ -176,37 +176,47 @@ namespace Sortie.API.Controllers
             return Ok(changePassword);
         }
 
-        [HttpPost("login")]
-        public async Task<IActionResult> LoginAsync(LoginEntity login)
+       // Dans UtilisateurController.cs, modifiez la méthode LoginAsync
+[HttpPost("login")]
+public async Task<IActionResult> LoginAsync(LoginEntity login)
+{
+    var utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
+
+    if (utilisateur != null)
+    {
+        // Debug: Vérifier le rôle de l'utilisateur avant de générer le token
+        _logger.LogInformation($"Login réussi pour {utilisateur.Email} avec le rôle: {utilisateur.StatutUtilisateur}");
+        
+        // Generate JWT token
+        var token = GenerateJwtToken(utilisateur);
+        
+        // Debug: Décoder le token pour vérifier
+        var handler = new JwtSecurityTokenHandler();
+        var decodedToken = handler.ReadJwtToken(token);
+        var roleClaim = decodedToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role);
+        _logger.LogInformation($"Token généré avec rôle: {roleClaim?.Value}");
+
+        return Ok(new
         {
-            var utilisateur = await UtilisateurService.AuthenticateUtilisateur(login);
-
-            if (utilisateur != null)
+            token = token,
+            user = new
             {
-                // Generate JWT token
-                var token = GenerateJwtToken(utilisateur);
-
-                return Ok(new
-                {
-                    token = token,
-                    user = new
-                    {
-                        id = utilisateur.Id,
-                        email = utilisateur.Email,
-                        nom = utilisateur.Nom,
-                        prenom = utilisateur.Prenom
-                        // Add other needed user properties
-                    }
-                });
+                id = utilisateur.Id,
+                email = utilisateur.Email,
+                nom = utilisateur.Nom,
+                prenom = utilisateur.Prenom,
+                role = utilisateur.StatutUtilisateur // Inclure le rôle dans la réponse
             }
-            else
-            {
-                return Unauthorized(new
-                {
-                    error = "Email ou mot de passe incorrect"
-                });
-            }
-        }
+        });
+    }
+    else
+    {
+        return Unauthorized(new
+        {
+            error = "Email ou mot de passe incorrect"
+        });
+    }
+}
 
         private string GenerateJwtToken(UtilisateurDto user)
         {
@@ -215,6 +225,7 @@ namespace Sortie.API.Controllers
             var claims = new[]
             {
                     new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                    new Claim(ClaimTypes.Role, user.StatutUtilisateur)  // Assuming StatutUtilisateur is the role
             };
 
             var token = new JwtSecurityToken(
@@ -290,20 +301,20 @@ namespace Sortie.API.Controllers
         }
 
 
-        [HttpGet("moderators")]
-        [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
-        [ProducesResponseType((int)HttpStatusCode.NotFound)]
-        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetModerators()
-        {
-            var moderators = await this.UtilisateurService.GetModerators();
-
-            if (moderators == null || !moderators.Any())
+            [HttpGet("moderators")]
+            [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
+            [ProducesResponseType((int)HttpStatusCode.NotFound)]
+            public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetModerators()
             {
-                return NotFound("No moderators found.");
-            }
+                var moderators = await this.UtilisateurService.GetModerators();
 
-            return Ok(moderators);
-        }
+                if (moderators == null || !moderators.Any())
+                {
+                    return NotFound("No moderators found.");
+                }
+
+                return Ok(moderators);
+            }
 
         [HttpGet("moderators/{id}")]
         [ProducesResponseType(typeof(UtilisateurDto), (int)HttpStatusCode.OK)]
@@ -371,6 +382,7 @@ namespace Sortie.API.Controllers
 
 
         [HttpPut("{id}")]
+
         public async Task<IActionResult> ArchiverUtilisateur(int id)
         {
             var success = await this.UtilisateurService.ArchiverUtilisateur(id);
@@ -382,6 +394,7 @@ namespace Sortie.API.Controllers
         }
 
         [HttpGet("par-date")]
+
         [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetUtilisateursParDate(

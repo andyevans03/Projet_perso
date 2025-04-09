@@ -9,6 +9,7 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
 using System.Text.Json;
+using System.Security.Claims;
 
 internal class Program
 {
@@ -54,11 +55,19 @@ internal class Program
                     ValidateIssuerSigningKey = true,
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
                     ValidAudience = builder.Configuration["Jwt:Audience"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"]))
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"])),
+                    RoleClaimType = ClaimTypes.Role
                 };
             });
-
-
+ 
+ 
+        builder.Services.AddAuthorization(options =>
+        {
+            options.AddPolicy("RequireAdministrateur", policy => policy.RequireRole("Administrateur"));
+            options.AddPolicy("RequireModerateur", policy => policy.RequireRole("Modérateur"));
+            options.AddPolicy("RequireAdminOuModerateur", policy => 
+                policy.RequireRole("Administrateur", "Modérateur"));
+        });
 
 
         var app = builder.Build();
@@ -80,7 +89,6 @@ internal class Program
         app.UseHttpsRedirection();
 
         app.UseRouting();
-
 
         app.UseCors(opt => opt.AllowAnyOrigin()
                               .AllowAnyMethod()
