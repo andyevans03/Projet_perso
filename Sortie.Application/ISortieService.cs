@@ -31,7 +31,6 @@ namespace Sortie.Application
         Task<bool> AddSortie(CreationSortieDto sortiedto);
 
         Task<bool> DeleteAsync(int id);
-
         Task<bool> PublierSorties(int id);
 
         Task<bool> EnregistrerBrouillonAsync(int id);
@@ -48,16 +47,9 @@ namespace Sortie.Application
 
         Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top);
 
-
-<<<<<<< HEAD
         Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie();
         Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId);
-=======
         Task<int> GetTotalParticipantsAcrossSorties();
-
-
-
->>>>>>> 124-statistiques
 
     }
 }

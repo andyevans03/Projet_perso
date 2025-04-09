@@ -10,13 +10,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
-<<<<<<< HEAD
+
 using Google.Apis.Auth;
 
-=======
+
 using System.Data;
 using Microsoft.AspNetCore.Identity;
->>>>>>> 124-statistiques
+
 
 namespace Sortie.Application
 {

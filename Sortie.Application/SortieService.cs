@@ -198,18 +198,17 @@ namespace Sortie.Application
             return await SortieRepository.GetNombreSortiesParCategorie();
         }
 
-<<<<<<< HEAD
+
         public async Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
         {
             return await SortieRepository.EstReserveeParUtilisateur(sortieId, utilisateurId);
         }
-=======
+
         public async Task<int> GetTotalParticipantsAcrossSorties()
         {
             return await SortieRepository.GetTotalParticipantsAcrossSorties();
         }
 
->>>>>>> 124-statistiques
 
 
 
