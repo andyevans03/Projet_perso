@@ -2,7 +2,7 @@
 using System.Net;
 using Sortie.Application;
 using Sortie.Domain.Enums;
-using Sortie.API.Models;  // ✅ Import du DTO que tu as créé
+using Sortie.API.Models; 
 
 namespace Sortie.API.Controllers
 {
@@ -23,7 +23,7 @@ namespace Sortie.API.Controllers
 
         }
 
-        // ✅ Ton nouveau endpoint regroupé ici
+      
         [HttpGet]
         [ProducesResponseType(typeof(StatistiquesDto), (int)HttpStatusCode.OK)]
         public async Task<ActionResult<StatistiquesDto>> GetStatistiques()
