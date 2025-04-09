@@ -11,6 +11,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 
+using Google.Apis.Auth;
+
+
+using System.Data;
+using Microsoft.AspNetCore.Identity;
+
+
 namespace Sortie.Application
 {
     public class UtilisateurService : IUtilisateurService
@@ -50,6 +57,14 @@ namespace Sortie.Application
         {
             return await this.UtilisateurRepository.ChangeMail(id, email);
 
+        }
+
+        // Méthode pour créer un utilisateur
+        public async Task<UtilisateurDto> CreateFromGoogleAsync(GoogleJsonWebSignature.Payload payload)
+        {
+            // Appeler la méthode du repository pour créer l'utilisateur à partir de Google
+            var utilisateurDto = await this.UtilisateurRepository.CreateFromGoogleAsync(payload);
+            return utilisateurDto;
         }
 
         public async Task<bool> AddUser(CreationUtilisateurDto utilisateurdto)
@@ -196,6 +211,12 @@ namespace Sortie.Application
                 return false;
             }
         }
+
+        public async Task<UtilisateurDto> GetByEmailAsync(string email)
+        {
+            return await this.UtilisateurRepository.GetByEmail(email);
+        }
+
         public async Task<List<SortieDto>> GetSortiesUtilisateur(int utilisateurId)
         {
             return await this.UtilisateurRepository.GetSortiesByUtilisateurId(utilisateurId);
@@ -311,6 +332,18 @@ namespace Sortie.Application
         {
             return await UtilisateurRepository.GetUsersByName(nom);
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetTop10RecentUsers()
+        {
+            // Récupère tous les utilisateurs triés par date de création, du plus récent au plus ancien
+            var utilisateurs = await this.UtilisateurRepository.GetAllAsync();
+
+            // Trie par DateCreation en ordre décroissant et récupère les 10 premiers
+            return utilisateurs.OrderByDescending(u => u.DateCreation).Take(10).ToList();
+        }
+
+
+
 
     }
 }

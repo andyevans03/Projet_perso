@@ -277,7 +277,7 @@ namespace Sortie.Infrastructure.Repositories
                 await transaction.CommitAsync();
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 await transaction.RollbackAsync();
                 // Log l'erreur (ex)
@@ -527,6 +527,7 @@ namespace Sortie.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+
         public async Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie()
         {
             var result = await _dbContext.Sorties
@@ -542,6 +543,17 @@ namespace Sortie.Infrastructure.Repositories
                 .ToListAsync();
 
             return result;
+        }
+
+        public async Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
+        {
+            return await _dbContext.Participations
+                .AnyAsync(p => p.IdSortie == sortieId && p.IdUtilisateur == utilisateurId);
+        }
+
+        public async Task<int> GetTotalParticipantsAcrossSorties()
+        {
+            return await _dbContext.Sorties.SumAsync(s => s.NbrParticipant);
         }
 
 

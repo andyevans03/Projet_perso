@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
+using Sortie.Application.Services;
 using System.Text.Json;
 using System.Security.Claims;
 
@@ -43,6 +44,16 @@ internal class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
+        builder.Services.AddScoped<TokenService>();
+        builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();  // exemple pour UtilisateurService
+        builder.Services.AddControllers();
+
+        builder.Services.AddScoped(provider =>
+{
+    var config = provider.GetRequiredService<IConfiguration>();
+    return new TokenService(config);
+});
+
         // Configure JWT authentication
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
@@ -58,8 +69,7 @@ internal class Program
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"])),
                     RoleClaimType = ClaimTypes.Role
                 };
-            });
- 
+            }); 
  
         builder.Services.AddAuthorization(options =>
         {
@@ -71,6 +81,19 @@ internal class Program
 
 
         var app = builder.Build();
+
+         using (var scope = app.Services.CreateScope())
+        {
+            try
+            {
+                var tokenService = scope.ServiceProvider.GetRequiredService<TokenService>();
+                Console.WriteLine("TokenService est correctement enregistré");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Erreur: {ex.Message}");
+            }
+        }
 
         if (app.Environment.IsProduction())
         {

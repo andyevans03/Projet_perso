@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Sortie.Application.Usecases;
 using System.Security.Cryptography;
+using Google.Apis.Auth;
 
 
 
@@ -64,8 +65,31 @@ namespace Sortie.Infrastructure.Repositories
         }
 
 
-    
-          
+        public async Task<UtilisateurDto> CreateFromGoogleAsync(GoogleJsonWebSignature.Payload payload)
+        {
+            var utilisateur = new Sortie.Infrastructure.Persistence.Entities.Utilisateur
+            {
+                Email = payload.Email,
+                Nom = payload.FamilyName,
+                Prenom = payload.GivenName,
+                ImageUrl = payload.Picture,
+                DateCreation = DateTime.UtcNow
+            };
+
+            await _dbContext.Utilisateurs.AddAsync(utilisateur);
+            await _dbContext.SaveChangesAsync();
+
+            return new UtilisateurDto
+            {
+                Id = utilisateur.Id,
+                Email = utilisateur.Email,
+                Nom = utilisateur.Nom,
+                Prenom = utilisateur.Prenom,
+                ImageUrl = utilisateur.ImageUrl,
+                DateCreation = utilisateur.DateCreation
+            };
+        }
+
 
 
         public async Task<UtilisateurDto> ChangeMail(int id, string email)
@@ -228,7 +252,7 @@ namespace Sortie.Infrastructure.Repositories
                 {
                     utilisateur.Latitude = updateDto.Latitude.Value;
                 }
-                
+
                 // Mise à jour du Téléphone si fourni
                 if (!string.IsNullOrEmpty(updateDto.Telephone))
                 {
@@ -241,8 +265,8 @@ namespace Sortie.Infrastructure.Repositories
                 {
                     utilisateur.AdressePostale = updateDto.AdressePostale;
                 }
-                
-                
+
+
                 // Mise à jour du Code Postal
                 if (!string.IsNullOrEmpty(updateDto.CP))
                 {
@@ -305,41 +329,41 @@ namespace Sortie.Infrastructure.Repositories
         }
 
 
-    public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
-    {
-        // Find user by email only first
-        var utilisateur = await _dbContext.Utilisateurs
-            .FirstOrDefaultAsync(u => u.Email == login.Email);
-
-        if (utilisateur == null) 
+        public async Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login)
         {
-            return null;
+            // Find user by email only first
+            var utilisateur = await _dbContext.Utilisateurs
+                .FirstOrDefaultAsync(u => u.Email == login.Email);
+
+            if (utilisateur == null)
+            {
+                return null;
+            }
+
+            // Verify the hashed password
+            if (!VerifyPassword(login.Password, utilisateur.MotDePasse))
+            {
+                return null;
+            }
+
+            return _mapper.Map<UtilisateurDto>(utilisateur);
         }
 
-        // Verify the hashed password
-        if (!VerifyPassword(login.Password, utilisateur.MotDePasse))
+        private bool VerifyPassword(string inputPassword, string storedHash)
         {
-            return null;
-        }
+            try
+            {
+                // Hash the input password using the same method as registration
+                var hashedInput = HashPassword(inputPassword);
 
-        return _mapper.Map<UtilisateurDto>(utilisateur);
-    }
-
-    private bool VerifyPassword(string inputPassword, string storedHash)
-    {
-        try
-        {
-            // Hash the input password using the same method as registration
-            var hashedInput = HashPassword(inputPassword);
-            
-            // Compare the hashes
-            return hashedInput == storedHash;
+                // Compare the hashes
+                return hashedInput == storedHash;
+            }
+            catch
+            {
+                return false;
+            }
         }
-        catch
-        {
-            return false;
-        }
-    }
 
         //public async Task<UtilisateurDto> BlockUser(int id)
         //{

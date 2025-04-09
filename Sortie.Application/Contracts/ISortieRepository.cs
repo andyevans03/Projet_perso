@@ -50,7 +50,13 @@ namespace Sortie.Application.Contracts
 
         Task<IEnumerable<SortieDto>> GetPopularSortiesAsync(int top);
 
+
         Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie();
+
+        Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId);
+
+        Task<int> GetTotalParticipantsAcrossSorties();
+
 
 
     }

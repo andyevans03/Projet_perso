@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Application.Dtos;
+using Google.Apis.Auth;
 
 namespace Sortie.Application
 {
@@ -46,6 +47,10 @@ namespace Sortie.Application
 
         Task<UtilisateurDto?> GetModeratorById(int id);
 
+        Task<UtilisateurDto> GetByEmailAsync(string email);
+
+        Task<UtilisateurDto> CreateFromGoogleAsync(GoogleJsonWebSignature.Payload payload);
+
 
         Task<bool> UpdateModerator(int id, UtilisateurDto updatedModerator);
 
@@ -56,6 +61,14 @@ namespace Sortie.Application
         Task<bool> RestaurerUtilisateurAsync(int id);
         Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
         Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
+
+
+        Task<IEnumerable<UtilisateurDto>> GetTop10RecentUsers();
+
+
+
+
+
 
     }
 

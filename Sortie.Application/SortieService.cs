@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using Sortie.Domain.Enums;
 using Sortie.Application.Dtos;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Sortie.Application
 {
@@ -16,6 +18,7 @@ namespace Sortie.Application
     {
         private readonly ISortieRepository SortieRepository;
         private readonly IUtilisateurRepository UtilisateurRepository;
+       
 
         public SortieService(ISortieRepository SortieRepository, IUtilisateurRepository UtilisateurRepository)
         {
@@ -93,7 +96,7 @@ namespace Sortie.Application
                 }
 
                 sortiedto.DateCreation = DateTime.Now;
-                sortiedto.StatutSortie = "En Attente";
+                sortiedto.StatutSortie = "Publié";
                 sortiedto.IdUtilisateurDto = utilisateur.Id;
                 // Création de la sortie
                 var sortieDto = new SortieDto
@@ -130,7 +133,7 @@ namespace Sortie.Application
                 // Log exception et retourner un message d'erreur
                 throw new ApplicationException(ex.Message);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
                 throw new ApplicationException("Une erreur interne est survenue lors de l'ajout de la sortie.");
@@ -195,6 +198,16 @@ namespace Sortie.Application
             return await SortieRepository.GetNombreSortiesParCategorie();
         }
 
+
+        public async Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
+        {
+            return await SortieRepository.EstReserveeParUtilisateur(sortieId, utilisateurId);
+        }
+
+        public async Task<int> GetTotalParticipantsAcrossSorties()
+        {
+            return await SortieRepository.GetTotalParticipantsAcrossSorties();
+        }
 
 
 

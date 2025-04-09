@@ -1,6 +1,7 @@
 ﻿using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using Sortie.Domain.Enums;
+using Google.Apis.Auth;
 
 namespace Sortie.Application.Contracts
 {
@@ -12,6 +13,8 @@ namespace Sortie.Application.Contracts
         Task<UtilisateurDto> GetById(int id);
 
         Task<bool> EmailExistsAsync(string email);
+
+        Task<UtilisateurDto> CreateFromGoogleAsync(GoogleJsonWebSignature.Payload payload);
 
         Task<UtilisateurDto> GetByEmail(string email);
         Task<UtilisateurDto> AuthenticateUtilisateur(LoginEntity login);

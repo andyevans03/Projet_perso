@@ -342,6 +342,22 @@ namespace Sortie.API.Controllers
             return Ok(stats);
         }
 
+        [HttpGet("{sortieId}/estReserveePar/{utilisateurId}")]
+        [ProducesResponseType(typeof(bool), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<ActionResult<bool>> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
+        {
+            try
+            {
+                var estReservee = await SortieService.EstReserveeParUtilisateur(sortieId, utilisateurId);
+                return Ok(estReservee);
+            }
+            catch (Exception ex)
+            {
+                // Log l'erreur si nécessaire
+                return StatusCode(StatusCodes.Status500InternalServerError, "Une erreur est survenue lors de la vérification de la réservation");
+            }
+        }
 
 
     }

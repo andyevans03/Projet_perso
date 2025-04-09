@@ -14,6 +14,9 @@ using MediatR;
 using Sortie.Application.Usecases;
 using Sortie.Application.Dtos;
 using Microsoft.Extensions.Logging;
+using Google.Apis.Auth;
+using Sortie.Application.Services;
+
 namespace Sortie.API.Controllers
 {
     [Route("api/[controller]")]
@@ -25,10 +28,13 @@ namespace Sortie.API.Controllers
         private readonly ILogger<UtilisateurController> _logger;
         private readonly IMediator Mediator;
 
-        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration, IMediator mediator, ILogger<UtilisateurController> logger)
+        private readonly TokenService _tokenService;
+
+        public UtilisateurController(IUtilisateurService UtilisateurService, IConfiguration configuration, IMediator mediator, ILogger<UtilisateurController> logger, TokenService tokenService)
         {
             this.UtilisateurService = UtilisateurService;
             _logger = logger;
+            _tokenService = tokenService;
 
             this.Configuration = configuration;
             this.Mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
@@ -121,6 +127,32 @@ namespace Sortie.API.Controllers
                 });
             }
         }
+
+        [HttpPost("google")]
+        public async Task<IActionResult> LoginWithGoogle([FromBody] GoogleAuthDto dto)
+        {
+            if (dto == null || string.IsNullOrEmpty(dto.Token))
+            {
+                return BadRequest("Token Google manquant.");
+            }
+
+            try
+            {
+                // Valider le token Google et récupérer les informations de l'utilisateur
+                var payload = await GoogleJsonWebSignature.ValidateAsync(dto.Token);
+
+                // Utiliser le service pour créer ou récupérer l'utilisateur
+                var utilisateurDto = await this.UtilisateurService.CreateFromGoogleAsync(payload);
+
+                // Retourner un code HTTP 200 OK avec les données de l'utilisateur
+                return Ok(utilisateurDto);
+            }
+            catch (InvalidJwtException ex)
+            {
+                return Unauthorized($"Erreur d'authentification avec Google : {ex.Message}");
+            }
+        }
+
         [HttpPatch("{id}/ModificationUser")]
         public async Task<IActionResult> UpdateUtilisateur(int id, [FromBody] UpdateUtilisateurDto utilisateurDto)
         {
