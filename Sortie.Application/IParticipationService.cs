@@ -14,5 +14,8 @@ namespace Sortie.Application
         public Task<ParticipationDto> ReserverSortie(int IdSortie, int IdUtilisateur);
 
         public Task<bool> DecideParticipationSortie(int idSortie, int idUtilisateur, bool decision);
+
+
+       
     }
 }

@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using Sortie.Domain.Enums;
 using Sortie.Application.Dtos;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Sortie.Application
 {
@@ -16,6 +18,7 @@ namespace Sortie.Application
     {
         private readonly ISortieRepository SortieRepository;
         private readonly IUtilisateurRepository UtilisateurRepository;
+       
 
         public SortieService(ISortieRepository SortieRepository, IUtilisateurRepository UtilisateurRepository)
         {
@@ -195,10 +198,17 @@ namespace Sortie.Application
             return await SortieRepository.GetNombreSortiesParCategorie();
         }
 
+
         public async Task<bool> EstReserveeParUtilisateur(int sortieId, int utilisateurId)
         {
             return await SortieRepository.EstReserveeParUtilisateur(sortieId, utilisateurId);
         }
+
+        public async Task<int> GetTotalParticipantsAcrossSorties()
+        {
+            return await SortieRepository.GetTotalParticipantsAcrossSorties();
+        }
+
 
 
 
