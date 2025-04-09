@@ -2,6 +2,7 @@ using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using Sortie.Infrastructure.Persistence.Entities;
 using System;
@@ -43,6 +44,33 @@ namespace Sortie.Infrastructure.Repositories
             
             return _mapper.Map<SignalementCommentaireDto>(signalementCom);
         }
+
+
+        public async Task<SignalementCommentaireDto> Create(SignalementCommentaireDto signalemenCommentaireDto)
+        {
+        if (signalemenCommentaireDto == null)
+        {
+            throw new ArgumentNullException(nameof(signalemenCommentaireDto));
+        }
+
+        // Applique les valeurs par défaut si non fournies
+        signalemenCommentaireDto.Date = DateTime.Now;
+        signalemenCommentaireDto.StatutSignalementCommentaire = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
+
+        var entity = new SignalementCommentaire
+        {
+            Raison = signalemenCommentaireDto.Raison,
+            IdCommentaire = signalemenCommentaireDto.IdCommentaire,
+            IdUtilisateur = signalemenCommentaireDto.IdUtilisateur,
+            Date = signalemenCommentaireDto.Date.Value,
+            StatutSignalementCommentaire = signalemenCommentaireDto.StatutSignalementCommentaire
+        };
+
+        _dbContext.SignalementCommentaires.Add(entity);
+        await _dbContext.SaveChangesAsync();
+
+        return _mapper.Map<SignalementCommentaireDto>(entity);
+    }
 
         public async Task<SignalementCommentaireDto> UpdateSignalement(int id,String statut)
         {

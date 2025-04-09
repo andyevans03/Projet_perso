@@ -71,6 +71,7 @@ namespace Sortie.Infrastructure.Repositories
     return _mapper.Map<SignalementSortieDto>(entity);
 }
 
+
         public async Task<SignalementSortieDto> UpdateSignalement(int id)
         {
             var signalementSortie = await _dbContext.SignalementSorties.FirstOrDefaultAsync(x => x.Id == id);

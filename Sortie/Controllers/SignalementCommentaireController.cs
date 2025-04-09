@@ -41,6 +41,27 @@ namespace Sortie.API.Controllers
             return Ok(signalementCom);
         }
 
+        [HttpPost]
+        [ProducesResponseType(typeof(SignalementCommentaireDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        public async Task<ActionResult<SignalementCommentaireDto>> CreateSignalement([FromBody] SignalementCommentaireDto signalementCommentaire)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var signalement = await SignalementCommentaireService.Create(signalementCommentaire);
+                return CreatedAtAction(nameof(GetById), new { id = signalement.Id }, signalement);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(SignalementCommentaireDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
