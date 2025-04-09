@@ -30,11 +30,15 @@ namespace Sortie.API.Controllers
         {
             try
             {
+                
                 var sorties = await _sortieService.GetAll();
                 var moderateurs = await _utilisateurService.GetModerators();
                 var utilisateurs = await _utilisateurService.GetAll();
                 var totalParticipants = await _sortieService.GetTotalParticipantsAcrossSorties();
                 var utilisateursRecents = await _utilisateurService.GetTop10RecentUsers();
+
+                var sortiesPayantes = sorties?.Count(s => s.Prix.HasValue && s.Prix > 0) ?? 0;
+                var sortiesGratuites = sorties?.Count(s => !s.Prix.HasValue || s.Prix == 0) ?? 0;
 
                 var result = new StatistiquesDto
                 {
@@ -42,7 +46,11 @@ namespace Sortie.API.Controllers
                     TotalModerateurs = moderateurs?.Count() ?? 0,
                     TotalUtilisateurs = utilisateurs?.Count() ?? 0,
                     totalParticipants = totalParticipants,
-                    Utilisateurs = utilisateursRecents.ToList()
+                    Utilisateurs = utilisateursRecents.ToList(),
+
+                    TotalSortiesPayantes = sortiesPayantes,
+                    TotalSortiesGratuites = sortiesGratuites,
+
                 };
 
                 return Ok(result);

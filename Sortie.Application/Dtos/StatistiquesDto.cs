@@ -10,5 +10,8 @@ namespace Sortie.API.Models
 
         public int totalParticipants { get; set; }
         public List<UtilisateurDto> Utilisateurs { get; set; }
+
+        public int TotalSortiesPayantes { get; set; }
+        public int TotalSortiesGratuites { get; set; }
     }
 }
