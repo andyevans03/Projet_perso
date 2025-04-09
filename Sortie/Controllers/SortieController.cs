@@ -78,7 +78,6 @@ namespace Sortie.API.Controllers
         }
 
         [HttpGet("{id}/participants")]
-        [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Administrateur,Modérateur")]
         [ProducesResponseType(typeof(IEnumerable<UtilisateurDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
         public async Task<ActionResult<IList<UtilisateurDto>>> GetParticipants(int id)
