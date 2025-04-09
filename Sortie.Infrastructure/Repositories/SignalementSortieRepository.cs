@@ -46,22 +46,30 @@ namespace Sortie.Infrastructure.Repositories
         }
 
         public async Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto)
-        {
-            if (signalementSortieDto == null)
-            {
-                throw new ArgumentNullException(nameof(signalementSortieDto), "SignalementSortieDto cannot be null.");
-            }
+{
+    if (signalementSortieDto == null)
+    {
+        throw new ArgumentNullException(nameof(signalementSortieDto));
+    }
 
-            var signalementSortieEntity = _mapper.Map<SignalementSortie>(signalementSortieDto);
+    // Applique les valeurs par défaut si non fournies
+    signalementSortieDto.DateSignalement = DateTime.Now;
+    signalementSortieDto.StatutSignalementSortie = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
 
-            _dbContext.SignalementSorties.Add(signalementSortieEntity);
+    var entity = new SignalementSortie
+    {
+        Raison = signalementSortieDto.Raison,
+        IdSortie = signalementSortieDto.IdSortie,
+        IdUtilisateur = signalementSortieDto.IdUtilisateur,
+        DateSignalement = signalementSortieDto.DateSignalement.Value,
+        StatutSignalementSortie = signalementSortieDto.StatutSignalementSortie
+    };
 
-            await _dbContext.SaveChangesAsync();
+    _dbContext.SignalementSorties.Add(entity);
+    await _dbContext.SaveChangesAsync();
 
-            var createdSignalementSortieDto = _mapper.Map<SignalementSortieDto>(signalementSortieEntity);
-
-            return createdSignalementSortieDto;
-        }
+    return _mapper.Map<SignalementSortieDto>(entity);
+}
 
         public async Task<SignalementSortieDto> UpdateSignalement(int id)
         {

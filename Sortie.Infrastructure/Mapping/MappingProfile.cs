@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Routing.Constraints;
+using Sortie.Domain.Enums;
 using Sortie.Domain.Models;
 using Sortie.Infrastructure.Persistence.Entities;
 using System;
@@ -64,6 +65,8 @@ namespace Sortie.Infrastructure.Mapping
                 .ForMember(s => s.LieuSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.Lieu))
                 .ForMember(s => s.StatutSortie, opt => opt.MapFrom(src => src.IdSortieNavigation.StatutSortie))
                 .ForMember(s => s.NomUtilisateur, opt => opt.MapFrom(src => src.IdUtilisateurNavigation.Nom))
+                 .ForMember(dest => dest.StatutSignalementSortie,opt => opt.MapFrom(src => src.StatutSignalementSortie ?? StatutSignalementSortieEnum.EnAttente.ToFriendlyString()))
+    .ForMember(dest => dest.DateSignalement,opt => opt.MapFrom(src => src.DateSignalement ?? DateTime.Now))
                 .ReverseMap();
 
 
