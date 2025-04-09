@@ -10,5 +10,7 @@ namespace Sortie.Application.Contracts
         public Task<ParticipationDto> AddParticipation(ParticipationDto participationDto);
 
         Task<bool> DecideParticipationSortie(int idSortie, int idUtilisateur, bool decision);
+
+
     }
 }

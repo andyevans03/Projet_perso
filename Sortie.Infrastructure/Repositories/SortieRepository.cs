@@ -527,6 +527,7 @@ namespace Sortie.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+<<<<<<< HEAD
         public async Task<IEnumerable<CategorieStatDto>> GetNombreSortiesParCategorie()
         {
             var result = await _dbContext.Sorties
@@ -549,6 +550,13 @@ namespace Sortie.Infrastructure.Repositories
             return await _dbContext.Participations
                 .AnyAsync(p => p.IdSortie == sortieId && p.IdUtilisateur == utilisateurId);
         }
+=======
+        public async Task<int> GetTotalParticipantsAcrossSorties()
+        {
+            return await _dbContext.Sorties.SumAsync(s => s.NbrParticipant);
+        }
+
+>>>>>>> 124-statistiques
 
 
 
