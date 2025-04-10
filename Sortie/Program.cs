@@ -63,14 +63,24 @@ internal class Program
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"])),
                     RoleClaimType = ClaimTypes.Role
                 };
-            }); 
- 
+            });
+
         builder.Services.AddAuthorization(options =>
         {
             options.AddPolicy("RequireAdministrateur", policy => policy.RequireRole("Administrateur"));
             options.AddPolicy("RequireModerateur", policy => policy.RequireRole("Modérateur"));
-            options.AddPolicy("RequireAdminOuModerateur", policy => 
+            options.AddPolicy("RequireAdminOuModerateur", policy =>
                 policy.RequireRole("Administrateur", "Modérateur"));
+        });
+
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowAll", builder =>
+            {
+                builder.AllowAnyOrigin()
+                       .AllowAnyMethod()
+                       .AllowAnyHeader();
+            });
         });
 
         var app = builder.Build();
@@ -120,12 +130,14 @@ internal class Program
         {
             FileProvider = new PhysicalFileProvider(
         Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "uploads")),
-            RequestPath = "/uploads"
+            RequestPath = "/uploads",
+            ServeUnknownFileTypes = true
         });
 
         // Middleware restants
         app.UseHttpsRedirection();
         app.UseRouting();
+        app.UseCors("AllowAll");
 
         app.UseCors(opt => opt.AllowAnyOrigin()
                             .AllowAnyMethod()
