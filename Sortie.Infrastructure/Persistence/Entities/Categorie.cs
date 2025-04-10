@@ -9,5 +9,7 @@ public partial class Categorie
 
     public string Titre { get; set; } = null!;
 
+    public string? Image { get; set; }
+
     public virtual ICollection<Sortie> IdSorties { get; set; } = new List<Sortie>();
 }

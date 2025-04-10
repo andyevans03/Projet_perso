@@ -43,6 +43,8 @@ public partial class Utilisateur
 
     public string? CP { get; set; }
 
+    public string? Role { get; set; }
+
     public virtual ICollection<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
 
     public virtual ICollection<NoterSortie> NoterSorties { get; set; } = new List<NoterSortie>();
@@ -56,4 +58,6 @@ public partial class Utilisateur
     public virtual ICollection<SortieFavorite> SortieFavorites { get; set; } = new List<SortieFavorite>();
 
     public virtual ICollection<Sortie> Sorties { get; set; } = new List<Sortie>();
+
+    public virtual ICollection<Interest> Interests { get; set; } = new List<Interest>();
 }

@@ -10,7 +10,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
+
 using Google.Apis.Auth;
+
+
+using System.Data;
+using Microsoft.AspNetCore.Identity;
 
 
 namespace Sortie.Application
@@ -74,12 +79,6 @@ namespace Sortie.Application
                 string.IsNullOrEmpty(utilisateurdto.Genre))
                 {
                     throw new ArgumentException("Tous les champs avec (*) doivent être remplis.");
-                }
-
-                // Validation de la date de naissance
-                if (utilisateurdto.DateDeNaissance == DateTime.MinValue)
-                {
-                    throw new ArgumentException("La date de naissance est obligatoire.");
                 }
 
                 // Vérifier que la date de naissance est dans le passé
@@ -327,6 +326,18 @@ namespace Sortie.Application
         {
             return await UtilisateurRepository.GetUsersByName(nom);
         }
+
+        public async Task<IEnumerable<UtilisateurDto>> GetTop10RecentUsers()
+        {
+            // Récupère tous les utilisateurs triés par date de création, du plus récent au plus ancien
+            var utilisateurs = await this.UtilisateurRepository.GetAllAsync();
+
+            // Trie par DateCreation en ordre décroissant et récupère les 10 premiers
+            return utilisateurs.OrderByDescending(u => u.DateCreation).Take(10).ToList();
+        }
+
+
+
 
     }
 }

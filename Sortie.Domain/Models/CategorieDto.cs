@@ -9,5 +9,7 @@ namespace Sortie.Domain.Models
         public int Id { get; set; }
 
         public string Titre { get; set; } = null!;
+
+        public string? Image { get; set; }
     }
 }

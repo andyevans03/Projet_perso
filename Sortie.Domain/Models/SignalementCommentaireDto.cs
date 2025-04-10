@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Sortie.Domain.Common;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Domain.Models;
 
@@ -16,7 +17,7 @@ public partial class SignalementCommentaireDto : BaseDto
 
     public int IdUtilisateur { get; set; }
 
-    public string StatutSignalementCommentaire { get; set; } = null!;
+    public string StatutSignalementCommentaire { get; set; } = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
 
     //public virtual CommentaireDto IdCommentaireNavigation { get; set; } = null!;
     public string? ContentCommentaire { get; set; }

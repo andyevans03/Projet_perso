@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Sortie.Domain.Common;
+using Sortie.Domain.Enums;
 
 namespace Sortie.Domain.Models
 {
@@ -19,8 +20,7 @@ namespace Sortie.Domain.Models
 
         public int IdUtilisateur { get; set; }
 
-        public string StatutSignalementSortie { get; set; } = null!;
-
+public string StatutSignalementSortie { get; set; } = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
         //public virtual SortieDto Sortie { get; set; } = null!;
         //public virtual UtilisateurDto Utilisateur { get; set; } = null!;
         public string? TitreSortie { get; set; }

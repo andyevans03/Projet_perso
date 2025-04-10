@@ -62,6 +62,14 @@ namespace Sortie.Application
         Task<IEnumerable<UtilisateurDto>> GetUtilisateursParDate(DateTime dateDebut, DateTime dateFin);
         Task<IEnumerable<UtilisateurDto>> GetUsersByName(string nom);
 
+
+        Task<IEnumerable<UtilisateurDto>> GetTop10RecentUsers();
+
+
+
+
+
+
     }
 
 }
