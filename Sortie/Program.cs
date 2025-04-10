@@ -117,7 +117,7 @@ internal class Program
                               .AllowAnyMethod()
                               .AllowAnyHeader());
 
-
+        app.UseAuthentication();
         app.UseAuthorization();
 
 
