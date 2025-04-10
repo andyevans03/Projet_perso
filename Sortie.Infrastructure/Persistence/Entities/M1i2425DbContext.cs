@@ -21,6 +21,8 @@ public partial class M1i2425DbContext : DbContext
 
     public virtual DbSet<Contact> Contacts { get; set; }
 
+    public virtual DbSet<Interest> Interests { get; set; }
+
     public virtual DbSet<NoterSortie> NoterSorties { get; set; }
 
     public virtual DbSet<Participation> Participations { get; set; }
@@ -50,6 +52,7 @@ public partial class M1i2425DbContext : DbContext
             entity.ToTable("Categorie");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Image).HasColumnName("image");
             entity.Property(e => e.Titre)
                 .HasMaxLength(50)
                 .HasColumnName("titre");
@@ -128,6 +131,16 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.Telephone)
                 .HasMaxLength(20)
                 .HasColumnName("telephone");
+        });
+
+        modelBuilder.Entity<Interest>(entity =>
+        {
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.Name)
+                .IsUnicode(false)
+                .HasColumnName("name");
         });
 
         modelBuilder.Entity<NoterSortie>(entity =>
@@ -281,7 +294,7 @@ public partial class M1i2425DbContext : DbContext
                 .HasMaxLength(2083)
                 .HasColumnName("image5");
             entity.Property(e => e.ImageUrl)
-                .HasMaxLength(10000)
+                .IsUnicode(false)
                 .HasColumnName("imageUrl");
             entity.Property(e => e.Latitude).HasColumnName("latitude");
             entity.Property(e => e.Lieu)
@@ -368,6 +381,14 @@ public partial class M1i2425DbContext : DbContext
             entity.HasIndex(e => e.Email, "UQ__Utilisat__AB6E61643F6CC15F").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AdressePostale)
+                .HasMaxLength(50)
+                .IsFixedLength()
+                .HasColumnName("adressePostale");
+            entity.Property(e => e.CP)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("cP");
             entity.Property(e => e.DateCreation)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime")
@@ -392,9 +413,7 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.GooglePlaceId)
                 .HasMaxLength(255)
                 .HasColumnName("googlePlaceId");
-            entity.Property(e => e.ImageUrl)
-                .HasMaxLength(500)
-                .HasColumnName("imageUrl");
+            entity.Property(e => e.ImageUrl).HasColumnName("imageUrl");
             entity.Property(e => e.Latitude).HasColumnName("latitude");
             entity.Property(e => e.Longitude).HasColumnName("longitude");
             entity.Property(e => e.MotDePasse)
@@ -406,19 +425,36 @@ public partial class M1i2425DbContext : DbContext
             entity.Property(e => e.Prenom)
                 .HasMaxLength(255)
                 .HasColumnName("prenom");
-            entity.Property(e => e.Telephone)
-                .HasMaxLength(25)
-                .HasColumnName("telephone");
-            entity.Property(e => e.CP)
-                .HasMaxLength(10)
-                .HasColumnName("cP");
-            entity.Property(e => e.AdressePostale)
-                .HasMaxLength(255)
-                .HasColumnName("adressePostale");
+            entity.Property(e => e.Role)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('Utilisateur')");
             entity.Property(e => e.StatutUtilisateur)
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('Utilisateur')")
                 .HasColumnName("statutUtilisateur");
+            entity.Property(e => e.Telephone)
+                .HasMaxLength(25)
+                .IsFixedLength()
+                .HasColumnName("telephone");
+
+            entity.HasMany(d => d.Interests).WithMany(p => p.Users)
+                .UsingEntity<Dictionary<string, object>>(
+                    "UserInterest",
+                    r => r.HasOne<Interest>().WithMany()
+                        .HasForeignKey("InterestId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__user_inte__inter__3C89F72A"),
+                    l => l.HasOne<Utilisateur>().WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__user_inte__user___3B95D2F1"),
+                    j =>
+                    {
+                        j.HasKey("UserId", "InterestId").HasName("PK__user_int__794B96F5469CFA1C");
+                        j.ToTable("user_interests");
+                        j.IndexerProperty<int>("UserId").HasColumnName("user_id");
+                        j.IndexerProperty<int>("InterestId").HasColumnName("interest_id");
+                    });
         });
 
         OnModelCreatingPartial(modelBuilder);
