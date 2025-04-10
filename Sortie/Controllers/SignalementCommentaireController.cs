@@ -43,7 +43,6 @@ namespace Sortie.API.Controllers
 
         [HttpPost]
         [ProducesResponseType(typeof(SignalementCommentaireDto), (int)HttpStatusCode.Created)]
-        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         public async Task<ActionResult<SignalementCommentaireDto>> CreateSignalement([FromBody] SignalementCommentaireDto signalementCommentaire)
         {
             if (!ModelState.IsValid)
@@ -55,6 +54,10 @@ namespace Sortie.API.Controllers
             {
                 var signalement = await SignalementCommentaireService.Create(signalementCommentaire);
                 return CreatedAtAction(nameof(GetById), new { id = signalement.Id }, signalement);
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
+            {
+                return Conflict(ex.Message);
             }
             catch (Exception ex)
             {
