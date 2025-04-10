@@ -81,12 +81,6 @@ namespace Sortie.Application
                     throw new ArgumentException("Tous les champs avec (*) doivent être remplis.");
                 }
 
-                // Validation de la date de naissance
-                if (utilisateurdto.DateDeNaissance == DateTime.MinValue)
-                {
-                    throw new ArgumentException("La date de naissance est obligatoire.");
-                }
-
                 // Vérifier que la date de naissance est dans le passé
                 if (utilisateurdto.DateDeNaissance >= DateTime.Now)
                 {
