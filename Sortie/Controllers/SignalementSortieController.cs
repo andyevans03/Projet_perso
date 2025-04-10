@@ -73,7 +73,7 @@ namespace Sortie.API.Controllers
             return Ok();
         }
 
-        [HttpPut("{id}/supprimersortie")]
+        [HttpPatch("{id}/supprimersortie")]
         [ProducesResponseType(typeof(SignalementSortieDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
         public async Task<ActionResult<SignalementSortieDto>> DeleteSortie(int id)
