@@ -54,9 +54,18 @@ namespace Sortie.API.Controllers
                 return BadRequest("Données invalides.");
             }
 
-            var createdSignalementSortie = await this.SignalementSortieService.Create(signalementSortieDto);
-
-            return CreatedAtAction(nameof(GetAll), new { id = createdSignalementSortie.Id }, createdSignalementSortie);
+            try{
+                var createdSignalementSortie = await this.SignalementSortieService.Create(signalementSortieDto);
+                return CreatedAtAction(nameof(GetAll), new { id = createdSignalementSortie.Id }, createdSignalementSortie);
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
+            {
+                return Conflict(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPatch("{id}")]

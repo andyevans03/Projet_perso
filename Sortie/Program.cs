@@ -138,8 +138,11 @@ internal class Program
         app.UseCors("AllowAll");
 
         app.UseCors(opt => opt.AllowAnyOrigin()
-                            .AllowAnyMethod()
-                            .AllowAnyHeader());
+                              .AllowAnyMethod()
+                              .AllowAnyHeader());
+
+
+                            
         app.UseAuthentication();
         app.UseAuthorization();
         app.MapControllers();

@@ -264,7 +264,7 @@ public async Task<IActionResult> LoginAsync(LoginEntity login)
                 issuer: Configuration["Jwt:Issuer"],
                 audience: Configuration["Jwt:Audience"],
                 claims: claims,
-                expires: DateTime.UtcNow.AddHours(1),
+                expires: DateTime.UtcNow.AddMinutes(20),// se deconnecte dans 20 min
                 signingCredentials: credentials
             );
 
