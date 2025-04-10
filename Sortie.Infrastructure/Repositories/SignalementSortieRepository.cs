@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
@@ -45,32 +46,41 @@ namespace Sortie.Infrastructure.Repositories
             return _mapper.Map<SignalementSortieDto>(signalementSortie);
         }
 
-        public async Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto)
-{
-    if (signalementSortieDto == null)
-    {
-        throw new ArgumentNullException(nameof(signalementSortieDto));
-    }
+       public async Task<SignalementSortieDto> Create(SignalementSortieDto signalementSortieDto)
+        {
+            if (signalementSortieDto == null)
+            {
+                throw new ArgumentNullException(nameof(signalementSortieDto));
+            }
 
-    // Applique les valeurs par défaut si non fournies
-    signalementSortieDto.DateSignalement = DateTime.Now;
-    signalementSortieDto.StatutSignalementSortie = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
+            // Vérifie si un signalement existe déjà pour cette combinaison utilisateur/sortie
+            bool signalementExiste = await _dbContext.SignalementSorties
+                .AnyAsync(s => s.IdUtilisateur == signalementSortieDto.IdUtilisateur 
+                            && s.IdSortie == signalementSortieDto.IdSortie);
 
-    var entity = new SignalementSortie
-    {
-        Raison = signalementSortieDto.Raison,
-        IdSortie = signalementSortieDto.IdSortie,
-        IdUtilisateur = signalementSortieDto.IdUtilisateur,
-        DateSignalement = signalementSortieDto.DateSignalement.Value,
-        StatutSignalementSortie = signalementSortieDto.StatutSignalementSortie
-    };
+            if (signalementExiste)
+            {
+                throw new HttpRequestException("Un signalement existe déjà pour cet utilisateur et cette sortie", null, HttpStatusCode.Conflict);
+            }
 
-    _dbContext.SignalementSorties.Add(entity);
-    await _dbContext.SaveChangesAsync();
+            // Applique les valeurs par défaut si non fournies
+            signalementSortieDto.DateSignalement = DateTime.Now;
+            signalementSortieDto.StatutSignalementSortie = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
 
-    return _mapper.Map<SignalementSortieDto>(entity);
-}
+            var entity = new SignalementSortie
+            {
+                Raison = signalementSortieDto.Raison,
+                IdSortie = signalementSortieDto.IdSortie,
+                IdUtilisateur = signalementSortieDto.IdUtilisateur,
+                DateSignalement = signalementSortieDto.DateSignalement.Value,
+                StatutSignalementSortie = signalementSortieDto.StatutSignalementSortie
+            };
 
+            _dbContext.SignalementSorties.Add(entity);
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<SignalementSortieDto>(entity);
+        }
 
         public async Task<SignalementSortieDto> UpdateSignalement(int id)
         {
