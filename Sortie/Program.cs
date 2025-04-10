@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using MediatR;
 using Sortie.Application.Services;
 using System.Text.Json;
+using Microsoft.Extensions.FileProviders;
 
 internal class Program
 {
@@ -18,42 +19,33 @@ internal class Program
         var builder = WebApplication.CreateBuilder(args);
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-        // Add services to the container.
+        // Configuration initiale
         builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Sortie.Application.Usecases.UpdateSortieCommandHandler).Assembly));
-
         builder.Services.AddApplicationServices();
-
         builder.Services.AddInfrastructureServices(builder.Configuration);
-
         builder.Services.AddAutoMapper(Assembly.GetExecutingAssembly());
-
         builder.Services.AddControllers();
 
-
+        // Configuration de la journalisation
         builder.Services.AddLogging(builder =>
-        builder.AddConsole()
-           .AddDebug()
-           .SetMinimumLevel(LogLevel.Debug));
+            builder.AddConsole()
+                   .AddDebug()
+                   .SetMinimumLevel(LogLevel.Debug));
 
+        // Configuration de la base de données
         builder.Services.AddDbContext<Sortie.Infrastructure.Persistence.Entities.M1i2425DbContext>(options =>
             options.UseSqlServer(connectionString)
                    .LogTo(Console.WriteLine, LogLevel.Error));
 
-        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+        // Configuration Swagger
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
+        // Configuration des services
         builder.Services.AddScoped<TokenService>();
-        builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();  // exemple pour UtilisateurService
-        builder.Services.AddControllers();
+        builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
 
-        builder.Services.AddScoped(provider =>
-{
-    var config = provider.GetRequiredService<IConfiguration>();
-    return new TokenService(config);
-});
-
-        // Configure JWT authentication
+        // Configuration JWT
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
@@ -69,10 +61,10 @@ internal class Program
                 };
             });
 
-
         var app = builder.Build();
 
-         using (var scope = app.Services.CreateScope())
+        // Vérification des services
+        using (var scope = app.Services.CreateScope())
         {
             try
             {
@@ -85,13 +77,13 @@ internal class Program
             }
         }
 
+        // Configuration de l'environnement
         if (app.Environment.IsProduction())
         {
-            app.UseExceptionHandler("/Home/Error");  // Redirige vers une page d'erreur en production
+            app.UseExceptionHandler("/Home/Error");
             app.UseHsts();
         }
 
-        // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
@@ -99,19 +91,34 @@ internal class Program
             app.UseDeveloperExceptionPage();
         }
 
+        // Configuration des fichiers statiques - SOLUTION CORRIGEE
+        var webRootPath = builder.Environment.WebRootPath;
+        if (string.IsNullOrEmpty(webRootPath))
+        {
+            webRootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        }
+
+        var uploadsPath = Path.Combine(webRootPath, "uploads");
+        if (!Directory.Exists(uploadsPath))
+        {
+            Directory.CreateDirectory(uploadsPath);
+        }
+
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "uploads")),
+            RequestPath = "/uploads"
+        });
+
+        // Middleware restants
         app.UseHttpsRedirection();
-
         app.UseRouting();
-
-
         app.UseCors(opt => opt.AllowAnyOrigin()
-                              .AllowAnyMethod()
-                              .AllowAnyHeader());
-
-
+                            .AllowAnyMethod()
+                            .AllowAnyHeader());
+        app.UseAuthentication();
         app.UseAuthorization();
-
-
         app.MapControllers();
 
         app.Run();
