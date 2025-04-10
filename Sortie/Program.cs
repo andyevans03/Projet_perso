@@ -129,11 +129,9 @@ internal class Program
         app.UseStaticFiles(new StaticFileOptions
         {
             FileProvider = new PhysicalFileProvider(
-        Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "uploads")),
-            RequestPath = "/uploads",
-            ServeUnknownFileTypes = true
+        Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads")),
+            RequestPath = "/uploads"
         });
-
         // Middleware restants
         app.UseHttpsRedirection();
         app.UseRouting();
