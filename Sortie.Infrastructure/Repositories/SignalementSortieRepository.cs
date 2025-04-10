@@ -98,6 +98,7 @@ namespace Sortie.Infrastructure.Repositories
             }
  
             signalementSortie.IdSortieNavigation.StatutSortie = StatutSortieEnum.Refuse.ToFriendlyString();
+            signalementSortie.StatutSignalementSortie = StatutSignalementSortieEnum.Resolu.ToFriendlyString();
             await _dbContext.SaveChangesAsync();
 
             return _mapper.Map<SignalementSortieDto>(signalementSortie);
