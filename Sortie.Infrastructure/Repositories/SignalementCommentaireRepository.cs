@@ -8,6 +8,7 @@ using Sortie.Infrastructure.Persistence.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -46,32 +47,41 @@ namespace Sortie.Infrastructure.Repositories
         }
 
 
-        public async Task<SignalementCommentaireDto> Create(SignalementCommentaireDto signalemenCommentaireDto)
+        public async Task<SignalementCommentaireDto> Create(SignalementCommentaireDto signalementCommentaireDto)
         {
-        if (signalemenCommentaireDto == null)
-        {
-            throw new ArgumentNullException(nameof(signalemenCommentaireDto));
+            if (signalementCommentaireDto == null)
+            {
+                throw new ArgumentNullException(nameof(signalementCommentaireDto));
+            }
+
+            // Vérifie si un signalement existe déjà pour cette combinaison utilisateur/commentaire
+            bool signalementExiste = await _dbContext.SignalementCommentaires
+                .AnyAsync(s => s.IdUtilisateur == signalementCommentaireDto.IdUtilisateur 
+                            && s.IdCommentaire == signalementCommentaireDto.IdCommentaire);
+
+            if (signalementExiste)
+            {
+                throw new HttpRequestException("Vous avez déjà signalé ce commentaire.", null, HttpStatusCode.Conflict);
+            }
+
+            // Applique les valeurs par défaut si non fournies
+            signalementCommentaireDto.Date = DateTime.Now;
+            signalementCommentaireDto.StatutSignalementCommentaire = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
+
+            var entity = new SignalementCommentaire
+            {
+                Raison = signalementCommentaireDto.Raison,
+                IdCommentaire = signalementCommentaireDto.IdCommentaire,
+                IdUtilisateur = signalementCommentaireDto.IdUtilisateur,
+                Date = signalementCommentaireDto.Date.Value,
+                StatutSignalementCommentaire = signalementCommentaireDto.StatutSignalementCommentaire
+            };
+
+            _dbContext.SignalementCommentaires.Add(entity);
+            await _dbContext.SaveChangesAsync();
+
+            return _mapper.Map<SignalementCommentaireDto>(entity);
         }
-
-        // Applique les valeurs par défaut si non fournies
-        signalemenCommentaireDto.Date = DateTime.Now;
-        signalemenCommentaireDto.StatutSignalementCommentaire = StatutSignalementSortieEnum.EnAttente.ToFriendlyString();
-
-        var entity = new SignalementCommentaire
-        {
-            Raison = signalemenCommentaireDto.Raison,
-            IdCommentaire = signalemenCommentaireDto.IdCommentaire,
-            IdUtilisateur = signalemenCommentaireDto.IdUtilisateur,
-            Date = signalemenCommentaireDto.Date.Value,
-            StatutSignalementCommentaire = signalemenCommentaireDto.StatutSignalementCommentaire
-        };
-
-        _dbContext.SignalementCommentaires.Add(entity);
-        await _dbContext.SaveChangesAsync();
-
-        return _mapper.Map<SignalementCommentaireDto>(entity);
-    }
-
         public async Task<SignalementCommentaireDto> UpdateSignalement(int id,String statut)
         {
             var signalementCom = await _dbContext.SignalementCommentaires.FirstOrDefaultAsync(x=>x.Id == id);
