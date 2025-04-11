@@ -96,7 +96,7 @@ namespace Sortie.Application
                 }
 
                 sortiedto.DateCreation = DateTime.Now;
-                sortiedto.StatutSortie = "En Attente";
+                sortiedto.StatutSortie = "Publié";
                 sortiedto.IdUtilisateurDto = utilisateur.Id;
                 // Création de la sortie
                 var sortieDto = new SortieDto
