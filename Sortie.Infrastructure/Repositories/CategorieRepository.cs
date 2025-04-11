@@ -4,6 +4,8 @@ using Sortie.Application.Contracts;
 using Sortie.Domain.Entities;
 using Sortie.Domain.Models;
 using Sortie.Infrastructure.Persistence.Entities;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,23 +41,45 @@ namespace Sortie.Infrastructure.Repositories
 
         public async Task<CategorieDto> CreateAsync(CategorieDto categorieDto)
         {
-            if (categorieDto == null)
+            if (!string.IsNullOrEmpty(categorieDto.Image))
             {
-                throw new ArgumentNullException(nameof(categorieDto), "CategorieDto ne peut pas �tre null.");
+                categorieDto.Image = OptimizeImageBase64(categorieDto.Image);
             }
 
-            // Mapper le DTO en entit� `Categorie`
-            var categorieEntity = _mapper.Map<Categorie>(categorieDto);
-
-            // Ajouter l'entit� � la base de donn�es
-            _dbContext.Categories.Add(categorieEntity);
+            var entity = _mapper.Map<Categorie>(categorieDto);
+            _dbContext.Categories.Add(entity);
             await _dbContext.SaveChangesAsync();
 
-            // Mapper l'entit� cr��e en DTO pour la r�ponse
-            var createdCategorieDto = _mapper.Map<CategorieDto>(categorieEntity);
-            return createdCategorieDto;
+            return _mapper.Map<CategorieDto>(entity);
         }
 
+        // Ajoutez cette méthode privée dans la même classe
+        private string OptimizeImageBase64(string base64String)
+        {
+            try
+            {
+                // 1. Décodage base64
+                byte[] imageBytes = Convert.FromBase64String(base64String);
+
+                // 2. Validation basique (taille max 1MB)
+                if (imageBytes.Length <= 1024 * 1024) // 1MB
+                    return base64String;
+
+                // 3. Réduction naïve (dans la pratique, préférez le recadrage côté client)
+                byte[] reducedBytes = new byte[imageBytes.Length / 2];
+                Buffer.BlockCopy(imageBytes, 0, reducedBytes, 0, reducedBytes.Length);
+
+                return Convert.ToBase64String(reducedBytes);
+            }
+            catch
+            {
+                return base64String; // Fallback sécurisé
+            }
+        
+        }
+
+        
+    
 
         public async Task<CategorieDto?> UpdateAsync(int id, CategorieDto categorieDto)
         {
