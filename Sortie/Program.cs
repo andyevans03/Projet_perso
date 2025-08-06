@@ -44,6 +44,12 @@ internal class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
+        builder.Services.AddResponseCompression(options => {
+            options.EnableForHttps = true;
+            options.Providers.Add<BrotliCompressionProvider>();
+            options.Providers.Add<GzipCompressionProvider>();
+        });
+
         // Configuration des services
         builder.Services.AddScoped<TokenService>();
         builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
